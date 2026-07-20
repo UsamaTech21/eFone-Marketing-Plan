@@ -586,183 +586,99 @@ tbody td b { color: var(--text); font-weight: 700; }
   section { display: block !important; page-break-inside: avoid; margin-bottom: 32px; }
 }
 /* ============================================================
-   TASK MANAGEMENT — Kanban, Cards, Modal, Calendar
+   TASK MANAGEMENT — Professional Kanban + Calendar
    ============================================================ */
-
-/* Role tabs */
-.role-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-.role-tab {
-  padding: 8px 18px; border-radius: 99px; border: 2px solid var(--border);
-  background: var(--surface); cursor: pointer; font-size: 13px; font-weight: 600;
-  color: var(--muted); transition: all .15s; white-space: nowrap;
-}
-.role-tab:hover { border-color: var(--accent); color: var(--accent); }
-.role-tab.active[data-role="designer"]  { background:#ec4899; border-color:#ec4899; color:#fff; }
-.role-tab.active[data-role="writer"]    { background:var(--green); border-color:var(--green); color:#fff; }
-.role-tab.active[data-role="marketer"]  { background:#ea580c; border-color:#ea580c; color:#fff; }
-.role-tab.active[data-role="seo_dev"]  { background:#7c3aed; border-color:#7c3aed; color:#fff; }
-
-/* Add task button */
-.add-task-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 9px 20px; background: var(--accent); color: #fff;
-  border: none; border-radius: var(--r-sm); font-size: 13.5px; font-weight: 600;
-  cursor: pointer; margin-bottom: 20px; transition: background .15s;
-}
-.add-task-btn:hover { background: var(--accent-dark); }
-
-/* Kanban board */
-.kanban { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 12px; align-items: flex-start; }
-.k-col { min-width: 220px; flex: 1; }
-.k-head {
-  font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
-  padding: 8px 12px; border-radius: var(--r-sm); margin-bottom: 10px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.k-head.todo       { background:#f1f5f9; color:#475569; }
-.k-head.in_progress{ background:#dbeafe; color:#1d4ed8; }
-.k-head.review     { background:#fef9c3; color:#92400e; }
-.k-head.done       { background:#dcfce7; color:#15803d; }
-.k-head.blocked    { background:#fee2e2; color:#991b1b; }
-.k-count {
-  width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700;
-  background: rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center;
-}
-
-/* Task cards */
-.task-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r-sm); padding: 12px 13px; margin-bottom: 8px;
-  box-shadow: var(--shadow-sm); position: relative;
-  transition: transform .12s, box-shadow .12s; cursor: pointer;
-}
-.task-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-.task-card.designer { border-top: 3px solid #ec4899; }
-.task-card.writer   { border-top: 3px solid var(--green); }
-.task-card.marketer { border-top: 3px solid #ea580c; }
-.task-card.seo_dev  { border-top: 3px solid #7c3aed; }
-.tc-title { font-size: 13px; font-weight: 600; color: var(--text); margin: 0 20px 7px 0; line-height: 1.4; }
-.tc-meta  { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
-.tc-type  {
-  font-size: 10.5px; padding: 2px 7px; border-radius: 99px; font-weight: 600;
-  background: var(--accent-bg); color: var(--accent-dark); white-space: nowrap;
-}
-.tc-pri   { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.tc-pri.critical { background:#ef4444; }
-.tc-pri.high     { background:#f97316; }
-.tc-pri.medium   { background:#eab308; }
-.tc-pri.low      { background:#94a3b8; }
-.tc-date  { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
-.tc-week  { font-size: 10.5px; color: var(--muted); background: var(--bg); border-radius: 4px; padding: 1px 5px; }
-.tc-del   {
-  position: absolute; top: 7px; right: 7px; background: none; border: none;
-  font-size: 13px; cursor: pointer; color: var(--muted); opacity: 0;
-  transition: opacity .15s; padding: 2px; border-radius: 4px; line-height: 1;
-}
-.task-card:hover .tc-del { opacity: 1; }
-.tc-del:hover { background: #fee2e2; color: #991b1b; opacity: 1; }
-.empty-col {
-  border: 2px dashed var(--border); border-radius: var(--r-sm);
-  padding: 24px 12px; text-align: center; color: var(--muted); font-size: 12px;
-}
-
-/* Status change select inside card */
-.tc-status-sel {
-  font-size: 11px; border: 1px solid var(--border); border-radius: 6px;
-  padding: 2px 4px; background: var(--bg); color: var(--text);
-  cursor: pointer; margin-top: 6px; width: 100%;
-}
-
-/* Modal */
-.modal-overlay {
-  position: fixed; inset: 0; background: rgba(15,23,42,.4); z-index: 9998;
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none; transition: opacity .2s;
-}
-.modal-overlay.open { opacity: 1; pointer-events: all; }
-.modal {
-  background: var(--surface); border-radius: var(--r); padding: 28px 30px;
-  width: min(500px, 95vw); box-shadow: 0 20px 60px rgba(0,0,0,.18);
-  transform: translateY(14px); transition: transform .2s;
-  max-height: 90vh; overflow-y: auto;
-}
-.modal-overlay.open .modal { transform: translateY(0); }
-.modal h2 { margin: 0 0 20px; font-size: 18px; color: var(--text); }
-.modal label {
-  display: block; font-size: 11.5px; font-weight: 700; color: var(--muted);
-  text-transform: uppercase; letter-spacing: .05em; margin: 14px 0 5px;
-}
-.modal label:first-of-type { margin-top: 0; }
-.modal input, .modal textarea, .modal select {
-  width: 100%; padding: 9px 12px; border: 1.5px solid var(--border);
-  border-radius: var(--r-sm); font-size: 13.5px; font-family: inherit;
-  background: var(--bg); color: var(--text); box-sizing: border-box;
-  transition: border-color .15s;
-}
-.modal input:focus, .modal textarea:focus, .modal select:focus {
-  outline: none; border-color: var(--accent); background: var(--surface);
-}
-.modal textarea { resize: vertical; min-height: 60px; }
-.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.modal-row > div { display: flex; flex-direction: column; }
-.modal-row label { margin-top: 0; }
-.modal-actions { display: flex; gap: 10px; margin-top: 22px; justify-content: flex-end; }
-.btn-modal-save {
-  background: var(--accent); color: #fff; border: none; padding: 9px 24px;
-  border-radius: var(--r-sm); font-size: 13.5px; font-weight: 600; cursor: pointer;
-  transition: background .15s;
-}
-.btn-modal-save:hover { background: var(--accent-dark); }
-.btn-modal-cancel {
-  background: var(--bg); color: var(--text); border: 1.5px solid var(--border);
-  padding: 9px 18px; border-radius: var(--r-sm); font-size: 13.5px; cursor: pointer;
-  transition: border-color .15s;
-}
-.btn-modal-cancel:hover { border-color: var(--accent); }
-
-/* Content Calendar */
-.cal-filter { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-.cal-pill {
-  padding: 6px 14px; border-radius: 99px; border: 1.5px solid var(--border);
-  font-size: 12px; font-weight: 600; cursor: pointer; background: var(--surface);
-  color: var(--muted); transition: all .15s; white-space: nowrap;
-}
-.cal-pill:hover { border-color: var(--accent); color: var(--accent); }
-.cal-pill.active { background: var(--text); border-color: var(--text); color: #fff; }
-.cal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.cal-week-col {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-sm);
-}
-.cal-week-head {
-  padding: 12px 14px; font-size: 13px; font-weight: 700; color: #fff;
-}
-.cal-week-head.w1 { background: linear-gradient(135deg,#7c3aed,#6d28d9); }
-.cal-week-head.w2 { background: linear-gradient(135deg,#0ea5e9,#0284c7); }
-.cal-week-head.w3 { background: linear-gradient(135deg,#059669,#047857); }
-.cal-week-head.w4 { background: linear-gradient(135deg,#ea580c,#c2410c); }
-.cal-week-head.wm2{ background: linear-gradient(135deg,#ec4899,#db2777); }
-.cal-week-head.wm3{ background: linear-gradient(135deg,#64748b,#475569); }
-.cal-week-body { padding: 10px; min-height: 80px; }
-.cal-task-item {
-  padding: 7px 10px; border-radius: var(--r-sm); margin-bottom: 6px;
-  font-size: 12px; border-left: 3px solid; cursor: pointer;
-}
-.cal-task-item:hover { opacity: .85; }
-.cal-task-item.designer { background:#fdf2f8; border-color:#ec4899; }
-.cal-task-item.writer   { background:#f0fdf4; border-color:var(--green); }
-.cal-task-item.marketer { background:#fff7ed; border-color:#ea580c; }
-.cal-task-item.seo_dev  { background:#f5f3ff; border-color:#7c3aed; }
-.ct-title { font-weight: 600; color: var(--text); }
-.ct-role  { font-size: 10px; color: var(--muted); margin-top: 2px; }
-.cal-empty { color: var(--muted); font-size: 12px; text-align: center; padding: 12px 0; }
-
-@media (max-width: 960px) {
-  .stat-row, .icp-grid { grid-template-columns: 1fr 1fr; }
-  .timeline-row { grid-template-columns: 1fr; }
-  .cal-grid { grid-template-columns: 1fr 1fr; }
-  .kanban { flex-direction: column; }
-  .k-col { min-width: unset; }
+.role-tabs{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
+.role-tab{display:flex;align-items:center;gap:7px;padding:10px 20px;border-radius:10px;border:2px solid var(--border);background:var(--surface);cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);transition:all .18s;white-space:nowrap;box-shadow:var(--shadow-sm);}
+.role-tab:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px);}
+.role-tab.active{color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(0,0,0,.18);transform:translateY(-1px);}
+.role-tab.active[data-role="designer"]{background:linear-gradient(135deg,#ec4899,#db2777);}
+.role-tab.active[data-role="writer"]  {background:linear-gradient(135deg,#059669,#047857);}
+.role-tab.active[data-role="marketer"]{background:linear-gradient(135deg,#ea580c,#c2410c);}
+.role-tab.active[data-role="seo_dev"] {background:linear-gradient(135deg,#7c3aed,#6d28d9);}
+.add-task-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:22px;transition:all .15s;box-shadow:0 3px 12px rgba(14,165,233,.3);}
+.add-task-btn:hover{background:var(--accent-dark);transform:translateY(-1px);}
+.kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:16px;align-items:flex-start;}
+.k-col{min-width:210px;flex:1;background:var(--bg-soft);border:1px solid var(--border-soft);border-radius:12px;display:flex;flex-direction:column;}
+.k-head{padding:11px 14px;border-radius:12px 12px 0 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;}
+.k-head.todo       {background:#f1f5f9;color:#475569;}
+.k-head.in_progress{background:linear-gradient(135deg,#dbeafe,#eff6ff);color:#1d4ed8;}
+.k-head.review     {background:linear-gradient(135deg,#fef9c3,#fefce8);color:#92400e;}
+.k-head.done       {background:linear-gradient(135deg,#dcfce7,#f0fdf4);color:#15803d;}
+.k-head.blocked    {background:linear-gradient(135deg,#fee2e2,#fff5f5);color:#991b1b;}
+.k-count{min-width:20px;height:20px;border-radius:99px;padding:0 5px;font-size:11px;font-weight:700;background:rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;}
+.k-body{padding:8px;min-height:120px;flex:1;}
+.task-card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:11px 12px;margin-bottom:7px;box-shadow:0 1px 4px rgba(15,23,42,.06);position:relative;transition:all .15s;cursor:pointer;}
+.task-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(15,23,42,.11);}
+.task-card.designer{border-left:4px solid #ec4899;}
+.task-card.writer  {border-left:4px solid #059669;}
+.task-card.marketer{border-left:4px solid #ea580c;}
+.task-card.seo_dev {border-left:4px solid #7c3aed;}
+.tc-title{font-size:12.5px;font-weight:600;color:var(--text);margin:0 18px 8px 0;line-height:1.45;}
+.tc-tags{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+.tc-type{font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:600;background:var(--accent-bg);color:var(--accent-dark);white-space:nowrap;}
+.tc-week{font-size:10.5px;color:var(--muted);background:#f1f5f9;border-radius:5px;padding:2px 6px;white-space:nowrap;}
+.tc-pri{display:inline-block;width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.tc-pri.critical{background:#ef4444;} .tc-pri.high{background:#f97316;}
+.tc-pri.medium{background:#eab308;} .tc-pri.low{background:#94a3b8;}
+.tc-del{position:absolute;top:8px;right:8px;background:none;border:none;font-size:12px;cursor:pointer;color:var(--muted);opacity:0;transition:opacity .15s;padding:2px 4px;border-radius:4px;line-height:1;}
+.task-card:hover .tc-del{opacity:1;}
+.tc-del:hover{background:#fee2e2;color:#991b1b;opacity:1;}
+.tc-status-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:99px;margin-top:8px;cursor:pointer;border:none;transition:all .12s;white-space:nowrap;}
+.tc-status-badge:hover{filter:brightness(.9);transform:scale(1.03);}
+.tc-status-badge.todo       {background:#f1f5f9;color:#475569;}
+.tc-status-badge.in_progress{background:#dbeafe;color:#1d4ed8;}
+.tc-status-badge.review     {background:#fef9c3;color:#92400e;}
+.tc-status-badge.done       {background:#dcfce7;color:#15803d;}
+.tc-status-badge.blocked    {background:#fee2e2;color:#991b1b;}
+.empty-col{border:2px dashed var(--border);border-radius:9px;padding:24px 10px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6;}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.44);z-index:9998;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:16px;padding:28px 30px;width:min(420px,95vw);box-shadow:0 24px 80px rgba(0,0,0,.22);transform:translateY(16px);transition:transform .22s;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal h2{margin:0 0 22px;font-size:17px;color:var(--text);font-weight:700;}
+.modal label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 5px;}
+.modal label:first-of-type{margin-top:0;}
+.modal input,.modal select{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:13.5px;font-family:inherit;background:var(--bg);color:var(--text);box-sizing:border-box;transition:border-color .15s;}
+.modal input:focus,.modal select:focus{outline:none;border-color:var(--accent);background:var(--surface);}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.modal-grid>div{display:flex;flex-direction:column;}
+.modal-grid label{margin-top:0;}
+.modal-actions{display:flex;gap:10px;margin-top:24px;justify-content:flex-end;}
+.btn-modal-save{background:var(--accent);color:#fff;border:none;padding:10px 26px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(14,165,233,.25);transition:all .15s;}
+.btn-modal-save:hover{background:var(--accent-dark);transform:translateY(-1px);}
+.btn-modal-cancel{background:transparent;color:var(--muted);border:1.5px solid var(--border);padding:10px 18px;border-radius:9px;font-size:13.5px;cursor:pointer;transition:all .15s;}
+.btn-modal-cancel:hover{border-color:var(--accent);color:var(--accent);}
+.cal-filter{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.cal-pill{padding:7px 16px;border-radius:99px;border:1.5px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;background:var(--surface);color:var(--muted);transition:all .15s;white-space:nowrap;}
+.cal-pill:hover{border-color:var(--accent);color:var(--accent);}
+.cal-pill.active{background:var(--text);border-color:var(--text);color:#fff;}
+.cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.cal-week-col{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.cal-week-head{padding:13px 16px;font-size:13px;font-weight:700;color:#fff;}
+.cal-week-head.w1 {background:linear-gradient(135deg,#7c3aed,#6d28d9);}
+.cal-week-head.w2 {background:linear-gradient(135deg,#0ea5e9,#0284c7);}
+.cal-week-head.w3 {background:linear-gradient(135deg,#059669,#047857);}
+.cal-week-head.w4 {background:linear-gradient(135deg,#ea580c,#c2410c);}
+.cal-week-head.wm2{background:linear-gradient(135deg,#ec4899,#db2777);}
+.cal-week-head.wm3{background:linear-gradient(135deg,#64748b,#475569);}
+.cal-week-body{padding:10px;min-height:80px;}
+.cal-task-item{padding:7px 10px;border-radius:7px;margin-bottom:6px;font-size:12px;border-left:3px solid;cursor:pointer;transition:opacity .12s;}
+.cal-task-item:hover{opacity:.8;}
+.cal-task-item.designer{background:#fdf2f8;border-color:#ec4899;}
+.cal-task-item.writer  {background:#f0fdf4;border-color:#059669;}
+.cal-task-item.marketer{background:#fff7ed;border-color:#ea580c;}
+.cal-task-item.seo_dev {background:#f5f3ff;border-color:#7c3aed;}
+.ct-title{font-weight:600;color:var(--text);line-height:1.35;}
+.ct-role{font-size:10px;color:var(--muted);margin-top:2px;}
+.cal-empty{color:var(--muted);font-size:12px;text-align:center;padding:16px 0;}
+@media (max-width:960px){
+  .stat-row,.icp-grid{grid-template-columns:1fr 1fr;}
+  .timeline-row{grid-template-columns:1fr;}
+  .cal-grid{grid-template-columns:1fr 1fr;}
+  .kanban{flex-direction:column;}
+  .k-col{min-width:unset;}
+  .modal-grid{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -1554,32 +1470,29 @@ tbody td b { color: var(--text); font-weight: 700; }
     <button class="role-tab" data-role="seo_dev">🔧 SEO + Web Dev</button>
   </div>
 
-  <!-- Role description row -->
-  <div id="roleDesc" style="font-size:13px;color:var(--muted);margin-bottom:16px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);"></div>
-
   <button class="add-task-btn" id="addTaskBtn">+ Add Task</button>
 
   <!-- Kanban Columns -->
   <div class="kanban">
     <div class="k-col">
       <div class="k-head todo">📋 Todo <span class="k-count" id="cnt-todo">0</span></div>
-      <div id="col-todo"></div>
+      <div id="col-todo" class="k-body"></div>
     </div>
     <div class="k-col">
       <div class="k-head in_progress">⚡ In Progress <span class="k-count" id="cnt-in_progress">0</span></div>
-      <div id="col-in_progress"></div>
+      <div id="col-in_progress" class="k-body"></div>
     </div>
     <div class="k-col">
       <div class="k-head review">👀 Review <span class="k-count" id="cnt-review">0</span></div>
-      <div id="col-review"></div>
+      <div id="col-review" class="k-body"></div>
     </div>
     <div class="k-col">
       <div class="k-head done">✅ Done <span class="k-count" id="cnt-done">0</span></div>
-      <div id="col-done"></div>
+      <div id="col-done" class="k-body"></div>
     </div>
     <div class="k-col">
       <div class="k-head blocked">🚫 Blocked <span class="k-count" id="cnt-blocked">0</span></div>
-      <div id="col-blocked"></div>
+      <div id="col-blocked" class="k-body"></div>
     </div>
   </div>
 </section>
@@ -1608,25 +1521,22 @@ tbody td b { color: var(--text); font-weight: 700; }
      ============================================================ -->
 <div class="modal-overlay" id="taskModal">
   <div class="modal">
-    <h2 id="modalTitle">Add Task</h2>
+    <h2 id="modalTitle">+ Add Task</h2>
     <input type="hidden" id="taskEditId">
 
     <label>Task Title *</label>
     <input type="text" id="taskTitle" placeholder="e.g. Design Week 1 Instagram carousel">
 
-    <label>Description</label>
-    <textarea id="taskDesc" placeholder="Optional details, links, notes..."></textarea>
-
-    <div class="modal-row">
+    <div class="modal-grid">
       <div>
-        <label>Task Type</label>
+        <label>Type</label>
         <select id="taskType">
-          <option value="task">📋 General Task</option>
+          <option value="task">📋 General</option>
           <option value="design">🎨 Post Design</option>
           <option value="carousel">📑 Carousel</option>
           <option value="reel">🎬 Reel / Video</option>
           <option value="blog">✍️ Blog Post</option>
-          <option value="content">📝 Website Content</option>
+          <option value="content">📝 Web Content</option>
           <option value="seo">🔍 SEO Page</option>
           <option value="dev">💻 Web Dev</option>
           <option value="ads">📢 Ad Creative</option>
@@ -1642,9 +1552,6 @@ tbody td b { color: var(--text); font-weight: 700; }
           <option value="critical">🔴 Critical</option>
         </select>
       </div>
-    </div>
-
-    <div class="modal-row">
       <div>
         <label>Status</label>
         <select id="taskStatus">
@@ -1656,21 +1563,18 @@ tbody td b { color: var(--text); font-weight: 700; }
         </select>
       </div>
       <div>
-        <label>Week / Month</label>
+        <label>Week</label>
         <select id="taskWeek">
-          <option value="">No week set</option>
-          <option value="1">📅 Week 1 — Month 1</option>
-          <option value="2">📅 Week 2 — Month 1</option>
-          <option value="3">📅 Week 3 — Month 1</option>
-          <option value="4">📅 Week 4 — Month 1</option>
-          <option value="5">📅 Month 2</option>
-          <option value="9">📅 Month 3</option>
+          <option value="">— No week —</option>
+          <option value="1">Week 1</option>
+          <option value="2">Week 2</option>
+          <option value="3">Week 3</option>
+          <option value="4">Week 4</option>
+          <option value="5">Month 2</option>
+          <option value="9">Month 3</option>
         </select>
       </div>
     </div>
-
-    <label>Due Date (optional)</label>
-    <input type="date" id="taskDue">
 
     <div class="modal-actions">
       <button class="btn-modal-cancel" id="modalCancel">Cancel</button>
@@ -1955,10 +1859,10 @@ if(supabaseReady){
    ============================================================ */
 
 const ROLES = {
-  designer: { label: '🎨 Designer',         color: '#ec4899', desc: 'Post designs, carousels, Instagram graphics, brand visuals' },
-  writer:   { label: '✍️ Content Writer',    color: '#059669', desc: 'Blog posts, website copy, ad copy, captions, email sequences' },
-  marketer: { label: '📹 Marketer / Video',  color: '#ea580c', desc: 'Reels, video editing, paid ads management, campaign planning' },
-  seo_dev:  { label: '🔧 SEO + Web Dev',     color: '#7c3aed', desc: 'SEO pages, technical fixes, website changes, landing pages' }
+  designer: { label: '🎨 Designer',        color: '#ec4899' },
+  writer:   { label: '✍️ Content Writer',   color: '#059669' },
+  marketer: { label: '📹 Marketer/Video',   color: '#ea580c' },
+  seo_dev:  { label: '🔧 SEO + Web Dev',    color: '#7c3aed' }
 };
 
 const WEEK_LABELS = {
@@ -1973,281 +1877,165 @@ let currentRole = 'designer';
 let allTasks    = [];
 let editingId   = null;
 let calFilter   = 'all';
+const STATUS_CYCLE = ['todo','in_progress','review','done','blocked'];
+const STATUS_ICONS = { todo:'📋', in_progress:'⚡', review:'👀', done:'✅', blocked:'🚫' };
+const TYPE_ICONS   = { task:'📋', design:'🎨', carousel:'📑', reel:'🎬', blog:'✍️', content:'📝', seo:'🔍', dev:'💻', ads:'📢', email:'📧' };
 
-/* ---- Load tasks from Supabase ---- */
+/* ---- Load tasks ---- */
 async function loadTasks() {
   if (!supabaseReady) { allTasks = []; renderBoard(); renderCalendar(); return; }
   const { data, error } = await sb.from('tasks').select('*').order('created_at', { ascending: false });
-  if (!error) { allTasks = data || []; }
-  renderBoard();
-  renderCalendar();
+  if (!error) allTasks = data || [];
+  renderBoard(); renderCalendar();
 }
 
-/* ---- Render Kanban board for currentRole ---- */
+/* ---- Render Kanban ---- */
 function renderBoard() {
   const statuses = ['todo','in_progress','review','done','blocked'];
   const roleTasks = allTasks.filter(t => t.team_role === currentRole);
-
   statuses.forEach(st => {
-    const col = document.getElementById('col-' + st);
-    const cnt = document.getElementById('cnt-' + st);
-    if (!col) return;
+    const body = document.getElementById('col-' + st);
+    const cnt  = document.getElementById('cnt-' + st);
+    if (!body) return;
     const filtered = roleTasks.filter(t => t.status === st);
     cnt.textContent = filtered.length;
-
     if (!filtered.length) {
-      col.innerHTML = '<div class="empty-col">No tasks yet</div>';
+      body.innerHTML = '<div class="empty-col">No tasks yet<br><small>Click + Add Task</small></div>';
       return;
     }
-    col.innerHTML = filtered.map(t => taskCardHTML(t)).join('');
-    // bind status selects
-    col.querySelectorAll('.tc-status-sel').forEach(sel => {
-      sel.onchange = async e => {
+    body.innerHTML = filtered.map(taskCardHTML).join('');
+    body.querySelectorAll('.tc-del').forEach(btn => {
+      btn.onclick = async e => { e.stopPropagation(); if (confirm('Delete?')) await deleteTask(btn.dataset.id); };
+    });
+    body.querySelectorAll('.tc-status-badge').forEach(badge => {
+      badge.onclick = async e => {
         e.stopPropagation();
-        await updateTaskField(sel.dataset.id, { status: sel.value, updated_at: new Date().toISOString() });
+        const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(badge.dataset.status) + 1) % STATUS_CYCLE.length];
+        await updateTaskField(badge.dataset.id, { status: next, updated_at: new Date().toISOString() });
       };
     });
-    // bind delete buttons
-    col.querySelectorAll('.tc-del').forEach(btn => {
-      btn.onclick = async e => {
-        e.stopPropagation();
-        if (confirm('Delete this task?')) await deleteTask(btn.dataset.id);
-      };
-    });
-    // bind card click → edit
-    col.querySelectorAll('.task-card').forEach(card => {
-      card.onclick = () => openModal(card.dataset.id);
-    });
+    body.querySelectorAll('.task-card').forEach(card => { card.onclick = () => openModal(card.dataset.id); });
   });
-
-  // update role description
-  const desc = document.getElementById('roleDesc');
-  if (desc) {
-    const r = ROLES[currentRole];
-    desc.innerHTML = `<b style="color:${r.color}">${r.label}</b> &mdash; ${r.desc}`;
-    desc.style.borderLeft = `4px solid ${r.color}`;
-  }
 }
 
-/* ---- Build task card HTML ---- */
+/* ---- Task card HTML ---- */
 function taskCardHTML(t) {
-  const due = t.due_date ? new Date(t.due_date).toLocaleDateString('en-GB', { day:'2-digit', month:'short' }) : '';
-  const wk  = t.week_number ? WEEK_LABELS[t.week_number] || ('Wk ' + t.week_number) : '';
-  const typeLabel = t.task_type.replace('_',' ');
-  const statusOpts = ['todo','in_progress','review','done','blocked']
-    .map(s => `<option value="${s}"${s===t.status?' selected':''}>${s.replace('_',' ')}</option>`)
-    .join('');
-
+  const wk = t.week_number ? (WEEK_LABELS[t.week_number] || 'Wk'+t.week_number) : null;
+  const icon = TYPE_ICONS[t.task_type] || '📋';
   return `<div class="task-card ${t.team_role}" data-id="${t.id}">
     <button class="tc-del" data-id="${t.id}" title="Delete">✕</button>
     <div class="tc-title">${escHtml(t.title)}</div>
-    <div class="tc-meta">
-      <span class="tc-type">${typeLabel}</span>
-      <span class="tc-pri ${t.priority}" title="${t.priority}"></span>
-      ${due ? `<span class="tc-date">📅 ${due}</span>` : ''}
-      ${wk  ? `<span class="tc-week">${wk}</span>` : ''}
+    <div class="tc-tags">
+      <span class="tc-type">${icon} ${t.task_type}</span>
+      <span class="tc-pri ${t.priority}"></span>
+      ${wk ? `<span class="tc-week">${wk}</span>` : ''}
     </div>
-    <select class="tc-status-sel" data-id="${t.id}" onclick="event.stopPropagation()">
-      ${statusOpts}
-    </select>
+    <button class="tc-status-badge ${t.status}" data-id="${t.id}" data-status="${t.status}">
+      ${STATUS_ICONS[t.status]} ${t.status.replace('_',' ')}
+    </button>
   </div>`;
 }
 
-/* ---- Render Content Calendar ---- */
+/* ---- Render Calendar ---- */
 function renderCalendar() {
   const grid = document.getElementById('calGrid');
   if (!grid) return;
-  const weeks = [1, 2, 3, 4, 5, 9];
-
-  grid.innerHTML = weeks.map(wk => {
-    const tasks = allTasks.filter(t => {
-      const roleOk = calFilter === 'all' || t.team_role === calFilter;
-      return roleOk && Number(t.week_number) === wk;
-    });
-    const cls = WEEK_CLASSES[wk] || 'w1';
-    const label = WEEK_LABELS[wk] || ('Week ' + wk);
-
-    const items = tasks.length
-      ? tasks.map(t => `
-          <div class="cal-task-item ${t.team_role}">
-            <div class="ct-title">${escHtml(t.title)}</div>
-            <div class="ct-role">${ROLES[t.team_role]?.label || t.team_role} · ${t.task_type}</div>
-          </div>`).join('')
-      : '<div class="cal-empty">No tasks</div>';
-
+  grid.innerHTML = [1,2,3,4,5,9].map(wk => {
+    const tasks = allTasks.filter(t => (calFilter === 'all' || t.team_role === calFilter) && Number(t.week_number) === wk);
+    const cls = WEEK_CLASSES[wk] || 'w1', label = WEEK_LABELS[wk] || 'Wk'+wk;
     return `<div class="cal-week-col">
-      <div class="cal-week-head ${cls}">${label}</div>
-      <div class="cal-week-body">${items}</div>
+      <div class="cal-week-head ${cls}">${label} <small style="opacity:.75;font-weight:500">(${tasks.length})</small></div>
+      <div class="cal-week-body">${tasks.length ? tasks.map(t =>
+        `<div class="cal-task-item ${t.team_role}">
+          <div class="ct-title">${escHtml(t.title)}</div>
+          <div class="ct-role">${ROLES[t.team_role]?.label}</div>
+        </div>`).join('') : '<div class="cal-empty">No tasks</div>'}</div>
     </div>`;
   }).join('');
 }
 
-/* ---- Open modal (add or edit) ---- */
+/* ---- Modal open/close ---- */
 function openModal(id) {
   editingId = id || null;
-  const modal = document.getElementById('taskModal');
-  document.getElementById('modalTitle').textContent = id ? 'Edit Task' : 'Add Task';
+  document.getElementById('modalTitle').textContent = id ? '✏️ Edit Task' : '+ Add Task';
   document.getElementById('taskEditId').value = id || '';
-
-  if (id) {
-    const t = allTasks.find(x => x.id === id);
-    if (!t) return;
-    document.getElementById('taskTitle').value    = t.title;
-    document.getElementById('taskDesc').value     = t.description || '';
-    document.getElementById('taskType').value     = t.task_type;
-    document.getElementById('taskPriority').value = t.priority;
-    document.getElementById('taskStatus').value   = t.status;
-    document.getElementById('taskWeek').value     = t.week_number || '';
-    document.getElementById('taskDue').value      = t.due_date || '';
-  } else {
-    document.getElementById('taskTitle').value    = '';
-    document.getElementById('taskDesc').value     = '';
-    document.getElementById('taskType').value     = 'task';
-    document.getElementById('taskPriority').value = 'medium';
-    document.getElementById('taskStatus').value   = 'todo';
-    document.getElementById('taskWeek').value     = '';
-    document.getElementById('taskDue').value      = '';
-  }
-  modal.classList.add('open');
-  document.getElementById('taskTitle').focus();
+  const t = id ? allTasks.find(x => x.id === id) : null;
+  document.getElementById('taskTitle').value    = t?.title || '';
+  document.getElementById('taskType').value     = t?.task_type || 'task';
+  document.getElementById('taskPriority').value = t?.priority || 'medium';
+  document.getElementById('taskStatus').value   = t?.status || 'todo';
+  document.getElementById('taskWeek').value     = t?.week_number || '';
+  document.getElementById('taskModal').classList.add('open');
+  setTimeout(() => document.getElementById('taskTitle').focus(), 50);
 }
+function closeModal() { document.getElementById('taskModal').classList.remove('open'); editingId = null; }
 
-function closeModal() {
-  document.getElementById('taskModal').classList.remove('open');
-  editingId = null;
-}
-
-/* ---- Save task (insert or update) ---- */
+/* ---- Save task ---- */
 async function saveTask() {
   const title = document.getElementById('taskTitle').value.trim();
   if (!title) { document.getElementById('taskTitle').focus(); return; }
-
   const payload = {
-    team_role:   currentRole,
-    title,
-    description: document.getElementById('taskDesc').value.trim(),
+    team_role:   currentRole, title,
     task_type:   document.getElementById('taskType').value,
     priority:    document.getElementById('taskPriority').value,
     status:      document.getElementById('taskStatus').value,
     week_number: document.getElementById('taskWeek').value ? Number(document.getElementById('taskWeek').value) : null,
-    due_date:    document.getElementById('taskDue').value || null,
     updated_at:  new Date().toISOString()
   };
-
   showSync('Saving…', '#7c3aed');
   if (editingId) {
-    if (supabaseReady) {
-      const { error } = await sb.from('tasks').update(payload).eq('id', editingId);
-      if (error) { showSync('Error ✗', '#dc2626'); return; }
-      const idx = allTasks.findIndex(t => t.id === editingId);
-      if (idx > -1) allTasks[idx] = { ...allTasks[idx], ...payload };
-    }
+    if (supabaseReady) { const {error} = await sb.from('tasks').update(payload).eq('id', editingId); if(error){showSync('Error ✗','#dc2626');return;} }
+    const idx = allTasks.findIndex(t => t.id === editingId); if(idx>-1) allTasks[idx]={...allTasks[idx],...payload};
   } else {
-    if (supabaseReady) {
-      const { data, error } = await sb.from('tasks').insert(payload).select().single();
-      if (error) { showSync('Error ✗', '#dc2626'); return; }
-      allTasks.unshift(data);
-    } else {
-      allTasks.unshift({ id: 'local-' + Date.now(), ...payload, created_at: new Date().toISOString() });
-    }
+    if (supabaseReady) { const {data,error} = await sb.from('tasks').insert(payload).select().single(); if(error){showSync('Error ✗','#dc2626');return;} allTasks.unshift(data); }
+    else allTasks.unshift({ id:'local-'+Date.now(), ...payload, created_at:new Date().toISOString() });
   }
-
-  showSync('Saved ✓', '#059669');
-  closeModal();
-  renderBoard();
-  renderCalendar();
+  showSync('Saved ✓', '#059669'); closeModal(); renderBoard(); renderCalendar();
 }
 
-/* ---- Update a single field on a task ---- */
+/* ---- Update field + Delete ---- */
 async function updateTaskField(id, fields) {
-  if (supabaseReady) {
-    const { error } = await sb.from('tasks').update(fields).eq('id', id);
-    if (error) { showSync('Error ✗', '#dc2626'); return; }
-  }
-  const idx = allTasks.findIndex(t => t.id === id);
-  if (idx > -1) allTasks[idx] = { ...allTasks[idx], ...fields };
-  showSync('Saved ✓', '#059669');
-  renderBoard();
-  renderCalendar();
+  if (supabaseReady) { const {error}=await sb.from('tasks').update(fields).eq('id',id); if(error){showSync('Error ✗','#dc2626');return;} }
+  const idx=allTasks.findIndex(t=>t.id===id); if(idx>-1) allTasks[idx]={...allTasks[idx],...fields};
+  showSync('Saved ✓','#059669'); renderBoard(); renderCalendar();
 }
-
-/* ---- Delete task ---- */
 async function deleteTask(id) {
-  if (supabaseReady) {
-    const { error } = await sb.from('tasks').delete().eq('id', id);
-    if (error) { showSync('Error ✗', '#dc2626'); return; }
-  }
-  allTasks = allTasks.filter(t => t.id !== id);
-  showSync('Deleted', '#dc2626');
-  renderBoard();
-  renderCalendar();
+  if (supabaseReady) { const {error}=await sb.from('tasks').delete().eq('id',id); if(error){showSync('Error ✗','#dc2626');return;} }
+  allTasks=allTasks.filter(t=>t.id!==id); showSync('Deleted','#dc2626'); renderBoard(); renderCalendar();
 }
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-/* ---- Escape HTML ---- */
-function escHtml(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-/* ---- Wire up role tabs ---- */
+/* ---- Events ---- */
 document.querySelectorAll('.role-tab').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentRole = btn.dataset.role;
-    renderBoard();
-  };
+  btn.onclick = () => { document.querySelectorAll('.role-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); currentRole=btn.dataset.role; renderBoard(); };
 });
-
-/* ---- Wire up calendar filter pills ---- */
 document.querySelectorAll('.cal-pill').forEach(pill => {
-  pill.onclick = () => {
-    document.querySelectorAll('.cal-pill').forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    calFilter = pill.dataset.role;
-    renderCalendar();
-  };
+  pill.onclick = () => { document.querySelectorAll('.cal-pill').forEach(p=>p.classList.remove('active')); pill.classList.add('active'); calFilter=pill.dataset.role; renderCalendar(); };
 });
-
-/* ---- Wire up modal ---- */
 document.getElementById('addTaskBtn').onclick = () => openModal(null);
 document.getElementById('modalCancel').onclick = closeModal;
 document.getElementById('modalSave').onclick = saveTask;
-document.getElementById('taskModal').onclick = e => { if(e.target.id === 'taskModal') closeModal(); };
-
-/* ---- Keyboard: Esc closes modal, Enter saves ---- */
+document.getElementById('taskModal').onclick = e => { if(e.target.id==='taskModal') closeModal(); };
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeModal();
-  if (e.key === 'Enter' && e.ctrlKey && document.getElementById('taskModal').classList.contains('open')) saveTask();
+  if(e.key==='Escape') closeModal();
+  if(e.key==='Enter' && e.ctrlKey && document.getElementById('taskModal').classList.contains('open')) saveTask();
 });
 
-/* ---- Real-time: tasks table changes ---- */
-if (supabaseReady) {
-  sb.channel('tasks-changes')
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'tasks' }, ({ new: t }) => {
-      if (!allTasks.find(x => x.id === t.id)) { allTasks.unshift(t); renderBoard(); renderCalendar(); showSync('New task added ↻', '#7c3aed'); }
-    })
-    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'tasks' }, ({ new: t }) => {
-      const idx = allTasks.findIndex(x => x.id === t.id);
-      if (idx > -1) { allTasks[idx] = t; renderBoard(); renderCalendar(); showSync('Task updated ↻', '#0ea5e9'); }
-    })
-    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'tasks' }, ({ old: t }) => {
-      allTasks = allTasks.filter(x => x.id !== t.id);
-      renderBoard(); renderCalendar(); showSync('Task removed ↻', '#dc2626');
-    })
+/* ---- Real-time ---- */
+if(supabaseReady){
+  sb.channel('tasks-rt')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'tasks'},({new:t})=>{ if(!allTasks.find(x=>x.id===t.id)){allTasks.unshift(t);renderBoard();renderCalendar();showSync('New task ↻','#7c3aed');} })
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'tasks'},({new:t})=>{ const i=allTasks.findIndex(x=>x.id===t.id);if(i>-1){allTasks[i]=t;renderBoard();renderCalendar();showSync('Updated ↻','#0ea5e9');} })
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'tasks'},({old:t})=>{ allTasks=allTasks.filter(x=>x.id!==t.id);renderBoard();renderCalendar(); })
     .subscribe();
 }
 
-/* ---- Auto-load tasks when section becomes active ---- */
-const _origNavClick = document.querySelectorAll('nav a');
-document.querySelectorAll('nav a').forEach(a => {
-  const origOnclick = a.onclick;
-  a.onclick = e => {
-    if (origOnclick) origOnclick.call(a, e);
-    if (a.dataset.s === 'team-tasks' || a.dataset.s === 'content-cal') loadTasks();
-  };
+/* ---- Nav auto-load ---- */
+document.querySelectorAll('nav a').forEach(a=>{
+  const orig=a.onclick;
+  a.onclick=e=>{ if(orig) orig.call(a,e); if(a.dataset.s==='team-tasks'||a.dataset.s==='content-cal') loadTasks(); };
 });
 
-/* ---- Initial load if starting on tasks page ---- */
 loadTasks();
 </script>
 </body>
