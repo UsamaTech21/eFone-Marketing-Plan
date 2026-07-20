@@ -1,0 +1,2254 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="eFone Personal — Internal Marketing Strategy Portal. 3-month go-to-market plan for Pakistan, India, Bangladesh.">
+<title>eFone Personal | Marketing Strategy Portal</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4f8;
+  --bg-soft: #e8eef5;
+  --surface: #ffffff;
+  --surface-2: #f7fafc;
+  --border: #c5d0de;
+  --border-soft: #dce4ee;
+  --text: #0b1220;
+  --text-2: #1e293b;
+  --muted: #475569;
+  --accent: #0b5fff;
+  --accent-dark: #0847c7;
+  --accent-bg: #e8f0ff;
+  --accent-soft: #d6e6ff;
+  --teal: #0f766e;
+  --teal-bg: #e6f7f5;
+  --green: #047857;
+  --green-bg: #e8f8ef;
+  --green-border: #86efac;
+  --amber: #b45309;
+  --amber-bg: #fff7ed;
+  --amber-border: #fdba74;
+  --red: #b91c1c;
+  --red-bg: #fef2f2;
+  --red-border: #fca5a5;
+  --indigo: #3730a3;
+  --indigo-bg: #eef2ff;
+  --sidebar: 292px;
+  --r: 14px;
+  --r-sm: 10px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, .06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 500px at 100% -10%, #dbeafe 0%, transparent 55%),
+    radial-gradient(900px 420px at -5% 20%, #ccfbf1 0%, transparent 50%),
+    linear-gradient(180deg, #f5f8fc 0%, var(--bg) 40%, #eef3f8 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.65;
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: var(--sidebar);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border-right: 1px solid var(--border);
+  position: fixed; inset: 0 auto 0 0;
+  overflow-y: auto; z-index: 200;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, .04);
+}
+.sidebar-head {
+  padding: 22px 22px 18px;
+  border-bottom: 1px solid var(--border-soft);
+  background: linear-gradient(135deg, #f0e8ff 0%, #ffffff 50%, #e6f7f5 100%);
+}
+.sidebar-logo {
+  display: flex; align-items: center; gap: 11px; margin-bottom: 8px;
+}
+.sidebar-logo img {
+  width: 42px; height: 42px; border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(120, 60, 200, .22);
+  flex-shrink: 0;
+  object-fit: contain;
+  background: #fff;
+}
+.sidebar-logo-text { display: flex; flex-direction: column; }
+.sidebar-head h2 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 17px; font-weight: 700;
+  color: #5b21b6;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+.sidebar-head .sub {
+  font-size: 10.5px; color: var(--muted); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em; margin-top: 2px;
+}
+.sidebar-head p { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+.prog { padding: 16px 22px; border-bottom: 1px solid var(--border-soft); background: var(--surface); }
+.prog-top {
+  display: flex; justify-content: space-between;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px;
+}
+.prog-top span:last-child { color: var(--accent-dark); }
+.prog-bar { height: 7px; background: var(--bg-soft); border-radius: 99px; overflow: hidden; border: 1px solid var(--border-soft); }
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0b5fff, #0f766e);
+  width: 0; transition: .35s ease;
+  border-radius: 99px;
+}
+nav { padding: 10px 0 40px; }
+.ng {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .1em; color: #64748b;
+  padding: 18px 22px 8px;
+}
+nav a {
+  display: block; padding: 9px 18px 9px 22px; margin: 2px 10px;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted); text-decoration: none;
+  border-radius: 10px; border-left: none;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+nav a:hover { background: var(--accent-bg); color: var(--text); }
+nav a.on {
+  color: #5b21b6;
+  background: linear-gradient(90deg, #f0e8ff, #faf5ff);
+  box-shadow: inset 3px 0 0 #7c3aed;
+  font-weight: 700;
+}
+.main { margin-left: var(--sidebar); flex: 1; min-width: 0; }
+.bar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,.88); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8);
+}
+.bar span { font-size: 13px; color: var(--text-2); font-weight: 600; }
+.bar-logo { display: flex; align-items: center; gap: 9px; }
+.bar-logo img { width: 28px; height: 28px; border-radius: 8px; object-fit: contain; box-shadow: 0 1px 6px rgba(120,60,200,.2); }
+.btn {
+  font: 600 12px "DM Sans", sans-serif; padding: 8px 14px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: var(--surface); color: var(--text-2); cursor: pointer;
+  box-shadow: var(--shadow-sm); transition: .15s;
+}
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  background: var(--accent-bg);
+}
+.menu-btn { display: none; }
+.wrap { padding: 32px 36px 72px; max-width: 1120px; }
+section { display: none; animation: fadeIn .28s ease; }
+section.on { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.sec-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--accent-dark);
+  background: var(--accent-bg); border: 1px solid var(--accent-soft);
+  padding: 5px 10px; border-radius: 99px; margin-bottom: 12px;
+}
+h1 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 30px; font-weight: 700; letter-spacing: -.03em;
+  margin-bottom: 8px; color: var(--text);
+  line-height: 1.2;
+}
+.lead {
+  color: var(--muted); font-size: 15.5px; max-width: 740px;
+  margin-bottom: 28px; font-weight: 400;
+}
+h2 {
+  font-size: 17px; font-weight: 700; margin: 32px 0 14px;
+  color: var(--text);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent-soft);
+  display: flex; align-items: center; gap: 8px;
+}
+h2::before {
+  content: "";
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-bg);
+  flex-shrink: 0;
+}
+h3 { font-size: 14.5px; font-weight: 700; margin: 20px 0 10px; color: var(--text-2); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform .15s, box-shadow .15s;
+}
+.card::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+}
+.card:nth-child(2)::before { background: linear-gradient(90deg, var(--teal), #059669); }
+.card:nth-child(3)::before { background: linear-gradient(90deg, #ea580c, #f59e0b); }
+.card:nth-child(4)::before { background: linear-gradient(90deg, var(--indigo), var(--accent)); }
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(15,23,42,.1); }
+.card b {
+  display: block; font-size: 24px; font-weight: 700;
+  letter-spacing: -.03em; color: var(--accent-dark);
+  font-family: Fraunces, Georgia, serif;
+}
+.card small { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 4px; display: block; }
+.hero {
+  background: linear-gradient(135deg, #ffffff 0%, #eef4ff 55%, #e8faf7 100%);
+  border: 1px solid var(--accent-soft);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--r);
+  padding: 22px 26px;
+  font-size: 16px; font-weight: 500; line-height: 1.6;
+  margin-bottom: 26px;
+  color: var(--text-2);
+  box-shadow: var(--shadow);
+}
+.hero b { color: var(--accent-dark); }
+.tbl-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin: 12px 0 22px;
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+thead th {
+  background: linear-gradient(180deg, #e8f0ff 0%, #dce8ff 100%);
+  color: #0f274f;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em;
+  padding: 13px 16px; text-align: left;
+  border-bottom: 2px solid var(--accent-soft);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  color: var(--text-2);
+}
+tbody tr:nth-child(even) td { background: var(--surface-2); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td {
+  background: var(--accent-bg);
+  color: var(--text);
+}
+tbody td b { color: var(--text); font-weight: 700; }
+.tag {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 4px 9px; border-radius: 6px;
+  text-transform: uppercase; letter-spacing: .03em;
+  border: 1px solid transparent;
+}
+.tag-ig { background: #fce7f3; color: #9d174d; border-color: #f9a8d4; }
+.tag-fb { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.tag-tt { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+.tag-yt { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.tag-li { background: #e0e7ff; color: #312e81; border-color: #a5b4fc; }
+.tag-all { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+.tag-gg { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+.fmt {
+  font-size: 10px; font-weight: 700; padding: 4px 9px;
+  border-radius: 6px; border: 1px solid transparent;
+}
+.fmt-car { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+.fmt-reel { background: #fce7f3; color: #9d174d; border-color: #f9a8d4; }
+.fmt-post { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+.fmt-story { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.fmt-email { background: #e0e7ff; color: #312e81; border-color: #a5b4fc; }
+.fmt-seo { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+.pillar { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.win { color: var(--green); font-weight: 700; }
+.note {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--r-sm);
+  padding: 16px 18px; font-size: 13.5px; margin: 18px 0;
+  color: #7c2d12; box-shadow: var(--shadow-sm);
+}
+.note b { color: #9a3412; }
+.info {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--r-sm);
+  padding: 16px 18px; font-size: 13.5px; margin: 18px 0;
+  color: #1e3a8a; box-shadow: var(--shadow-sm);
+}
+.info b { color: var(--accent-dark); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.pillar-box, .swot-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .15s, box-shadow .15s;
+}
+.pillar-box:hover, .swot-box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.pillar-box h3, .swot-box h3 {
+  margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--text);
+}
+.pillar-box p, .swot-box p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
+.swot-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-2); }
+.swot-box ul li { margin-bottom: 6px; }
+.swot-s { border-top: 4px solid var(--green); background: linear-gradient(180deg, var(--green-bg), #fff); }
+.swot-w { border-top: 4px solid var(--amber); background: linear-gradient(180deg, var(--amber-bg), #fff); }
+.swot-o { border-top: 4px solid var(--accent); background: linear-gradient(180deg, var(--accent-bg), #fff); }
+.swot-t { border-top: 4px solid var(--red); background: linear-gradient(180deg, var(--red-bg), #fff); }
+.checklist { list-style: none; }
+.checklist li {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 13px 16px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  margin-bottom: 8px; cursor: pointer; font-size: 13.5px;
+  box-shadow: var(--shadow-sm); transition: .15s; color: var(--text-2);
+}
+.checklist li:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.checklist li.done { opacity: .55; background: var(--surface-2); }
+.checklist li.done span { text-decoration: line-through; color: var(--muted); }
+.checklist input {
+  width: 17px; height: 17px; margin-top: 2px;
+  accent-color: var(--accent); flex-shrink: 0;
+}
+.cg {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--accent-dark);
+  margin: 28px 0 10px;
+  display: inline-block;
+  background: var(--teal-bg);
+  border: 1px solid #99f6e4;
+  padding: 5px 11px; border-radius: 99px;
+}
+.cal-week {
+  font-size: 13.5px; font-weight: 700; color: #fff;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, var(--accent-dark), var(--teal));
+  border-bottom: none;
+  letter-spacing: .01em;
+}
+.platform-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--accent);
+}
+.platform-card .ph { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.platform-card h3 { margin: 0; font-size: 15.5px; color: var(--text); }
+.platform-card .meta { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.platform-card ul { margin: 10px 0 0 18px; font-size: 13px; color: var(--text-2); }
+.platform-card ul li { margin-bottom: 4px; }
+.priority {
+  font-size: 10px; font-weight: 700; padding: 3px 8px;
+  border-radius: 6px; border: 1px solid transparent;
+}
+.p-p1 { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+.p-p2 { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.p-p3 { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+.funnel { max-width: 540px; margin: 18px 0; }
+.funnel div {
+  padding: 13px 14px; text-align: center; font-size: 13.5px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-2); box-shadow: var(--shadow-sm);
+}
+.funnel div:first-child {
+  border-radius: var(--r) var(--r) 0 0;
+  background: linear-gradient(90deg, var(--accent-bg), #fff);
+  border-color: var(--accent-soft);
+  color: var(--accent-dark);
+}
+.funnel div:last-child {
+  border-radius: 0 0 var(--r) var(--r);
+  background: linear-gradient(90deg, var(--green-bg), #fff);
+  border-color: var(--green-border);
+  color: var(--green); font-weight: 700;
+}
+.funnel .arr {
+  padding: 4px; background: transparent; border: none;
+  color: var(--accent); font-size: 14px; font-weight: 700;
+  box-shadow: none;
+}
+.journey {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0 26px;
+}
+.j-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 14px;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--accent);
+  transition: transform .15s, box-shadow .15s;
+}
+.j-step:nth-child(2) { border-top-color: #0284c7; }
+.j-step:nth-child(3) { border-top-color: var(--teal); }
+.j-step:nth-child(4) { border-top-color: #ea580c; }
+.j-step:nth-child(5) { border-top-color: var(--green); }
+.j-step:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.j-step .n {
+  font-size: 11px; font-weight: 700; color: var(--accent-dark);
+  margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em;
+}
+.j-step h3 { margin: 0 0 8px; font-size: 14px; color: var(--text); }
+.j-step p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+@media (max-width: 1100px) {
+  .journey { grid-template-columns: 1fr 1fr; }
+  .grid4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+  .sidebar { transform: translateX(-100%); box-shadow: 8px 0 32px rgba(0,0,0,.12); transition: transform .25s; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .menu-btn { display: block; }
+  .cards, .grid2, .grid3, .grid4, .journey { grid-template-columns: 1fr; }
+  .wrap { padding: 22px 16px 52px; }
+  h1 { font-size: 24px; }
+}
+.flags-bar {
+  background: linear-gradient(90deg, #fff7ed, #fffbf0);
+  border: 1px solid var(--amber-border);
+  border-left: 5px solid var(--amber);
+  border-radius: var(--r-sm);
+  padding: 12px 16px; margin-bottom: 24px;
+  font-size: 12.5px; color: #7c2d12;
+  display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+.flags-bar strong { color: #9a3412; white-space: nowrap; }
+.flag-icon { font-size: 15px; flex-shrink: 0; }
+.flags-bar span { background: #fef3c7; border: 1px solid var(--amber-border); border-radius: 5px; padding: 2px 8px; font-weight: 600; }
+.flag-close {
+  margin-left: auto; background: none; border: none;
+  color: var(--amber); font-size: 14px; cursor: pointer;
+  padding: 0 4px; font-weight: 700; flex-shrink: 0;
+}
+.stat-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 26px; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px;
+  box-shadow: var(--shadow); text-align: center;
+  position: relative; overflow: hidden;
+  transition: transform .15s, box-shadow .15s;
+}
+.stat-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+}
+.stat-card:nth-child(1)::before { background: linear-gradient(90deg, #7c3aed, #a855f7); }
+.stat-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent), #38bdf8); }
+.stat-card:nth-child(3)::before { background: linear-gradient(90deg, var(--green), #22d3ee); }
+.stat-card:nth-child(4)::before { background: linear-gradient(90deg, #ea580c, #f59e0b); }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(15,23,42,.1); }
+.stat-card .sv {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 26px; font-weight: 700; letter-spacing: -.03em;
+  color: var(--text); display: block; line-height: 1.1;
+}
+.stat-card .sl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+.icp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.icp-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px;
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--accent);
+  transition: transform .15s, box-shadow .15s;
+}
+.icp-card:nth-child(2) { border-top-color: var(--teal); }
+.icp-card:nth-child(3) { border-top-color: #ea580c; }
+.icp-card:nth-child(4) { border-top-color: #7c3aed; }
+.icp-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.icp-card h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--text); }
+.icp-card p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
+.risk-box {
+  background: var(--red-bg); border: 1px solid var(--red-border);
+  border-left: 4px solid var(--red);
+  border-radius: var(--r-sm);
+  padding: 15px 18px; font-size: 13.5px; margin: 16px 0;
+  color: #7f1d1d; box-shadow: var(--shadow-sm);
+}
+.risk-box b { color: #991b1b; }
+.success-box {
+  background: var(--green-bg); border: 1px solid var(--green-border);
+  border-left: 4px solid var(--green);
+  border-radius: var(--r-sm);
+  padding: 15px 18px; font-size: 13.5px; margin: 16px 0;
+  color: #064e3b; box-shadow: var(--shadow-sm);
+}
+.success-box b { color: var(--green); }
+.week-block {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); margin-bottom: 14px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.week-block .wh {
+  background: linear-gradient(90deg, #f0e8ff, #e8f0ff);
+  padding: 10px 16px; font-size: 13px; font-weight: 700;
+  color: #5b21b6; border-bottom: 1px solid var(--border-soft);
+}
+.week-block p { padding: 12px 16px; font-size: 13.5px; color: var(--text-2); margin: 0; line-height: 1.6; }
+.timeline-row { display: grid; grid-template-columns: 120px 1fr; gap: 0; }
+.t-month {
+  background: linear-gradient(180deg, var(--accent-bg), var(--accent-soft));
+  padding: 20px 14px; text-align: center;
+  font-weight: 700; font-size: 13px; color: var(--accent-dark);
+  border-right: 2px solid var(--accent-soft);
+  display: flex; align-items: center; justify-content: center;
+}
+.t-content { padding: 18px; }
+.t-content p { font-size: 13.5px; color: var(--text-2); margin: 0 0 8px; }
+.t-content ul { margin: 0 0 0 18px; font-size: 13px; color: var(--text-2); }
+.t-content ul li { margin-bottom: 5px; }
+.flag-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 5px solid;
+  border-radius: var(--r-sm); padding: 14px 18px;
+  margin-bottom: 10px; box-shadow: var(--shadow-sm);
+}
+.flag-item:nth-child(1) { border-left-color: var(--red); }
+.flag-item:nth-child(2) { border-left-color: var(--amber); }
+.flag-item:nth-child(3) { border-left-color: var(--green); }
+.flag-item:nth-child(4) { border-left-color: var(--accent); }
+.flag-item:nth-child(5) { border-left-color: #7c3aed; }
+.flag-item h3 { margin: 0 0 5px; font-size: 13.5px; font-weight: 700; color: var(--text); }
+.flag-item p { margin: 0; font-size: 13px; color: var(--muted); }
+/* ---- Page loader ---- */
+#page-loader {
+  position: fixed; inset: 0; z-index: 99999;
+  background: #f0f4f8;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+}
+#page-loader .logo-txt {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 28px; font-weight: 700;
+  color: #7c3aed; letter-spacing: -.02em;
+}
+#page-loader .lsub {
+  font-size: 13px; color: #64748b; font-weight: 500;
+}
+#page-loader .lbar {
+  width: 180px; height: 4px;
+  background: #e2e8f0; border-radius: 99px; overflow: hidden;
+}
+#page-loader .lfill {
+  height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, #7c3aed, #0ea5e9);
+  animation: lbar 1.2s ease-in-out infinite;
+}
+@keyframes lbar {
+  0%   { width: 0%;   margin-left: 0; }
+  50%  { width: 70%;  margin-left: 0; }
+  100% { width: 0%;   margin-left: 100%; }
+}
+@media print {
+  .sidebar, .bar, .menu-btn, .btn, .flags-bar, #page-loader { display: none !important; }
+  .main { margin-left: 0; }
+  body { background: #fff; }
+  section { display: block !important; page-break-inside: avoid; margin-bottom: 32px; }
+}
+/* ============================================================
+   TASK MANAGEMENT — Kanban, Cards, Modal, Calendar
+   ============================================================ */
+
+/* Role tabs */
+.role-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.role-tab {
+  padding: 8px 18px; border-radius: 99px; border: 2px solid var(--border);
+  background: var(--surface); cursor: pointer; font-size: 13px; font-weight: 600;
+  color: var(--muted); transition: all .15s; white-space: nowrap;
+}
+.role-tab:hover { border-color: var(--accent); color: var(--accent); }
+.role-tab.active[data-role="designer"]  { background:#ec4899; border-color:#ec4899; color:#fff; }
+.role-tab.active[data-role="writer"]    { background:var(--green); border-color:var(--green); color:#fff; }
+.role-tab.active[data-role="marketer"]  { background:#ea580c; border-color:#ea580c; color:#fff; }
+.role-tab.active[data-role="seo_dev"]  { background:#7c3aed; border-color:#7c3aed; color:#fff; }
+
+/* Add task button */
+.add-task-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 20px; background: var(--accent); color: #fff;
+  border: none; border-radius: var(--r-sm); font-size: 13.5px; font-weight: 600;
+  cursor: pointer; margin-bottom: 20px; transition: background .15s;
+}
+.add-task-btn:hover { background: var(--accent-dark); }
+
+/* Kanban board */
+.kanban { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 12px; align-items: flex-start; }
+.k-col { min-width: 220px; flex: 1; }
+.k-head {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  padding: 8px 12px; border-radius: var(--r-sm); margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.k-head.todo       { background:#f1f5f9; color:#475569; }
+.k-head.in_progress{ background:#dbeafe; color:#1d4ed8; }
+.k-head.review     { background:#fef9c3; color:#92400e; }
+.k-head.done       { background:#dcfce7; color:#15803d; }
+.k-head.blocked    { background:#fee2e2; color:#991b1b; }
+.k-count {
+  width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700;
+  background: rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center;
+}
+
+/* Task cards */
+.task-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 12px 13px; margin-bottom: 8px;
+  box-shadow: var(--shadow-sm); position: relative;
+  transition: transform .12s, box-shadow .12s; cursor: pointer;
+}
+.task-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.task-card.designer { border-top: 3px solid #ec4899; }
+.task-card.writer   { border-top: 3px solid var(--green); }
+.task-card.marketer { border-top: 3px solid #ea580c; }
+.task-card.seo_dev  { border-top: 3px solid #7c3aed; }
+.tc-title { font-size: 13px; font-weight: 600; color: var(--text); margin: 0 20px 7px 0; line-height: 1.4; }
+.tc-meta  { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.tc-type  {
+  font-size: 10.5px; padding: 2px 7px; border-radius: 99px; font-weight: 600;
+  background: var(--accent-bg); color: var(--accent-dark); white-space: nowrap;
+}
+.tc-pri   { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.tc-pri.critical { background:#ef4444; }
+.tc-pri.high     { background:#f97316; }
+.tc-pri.medium   { background:#eab308; }
+.tc-pri.low      { background:#94a3b8; }
+.tc-date  { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.tc-week  { font-size: 10.5px; color: var(--muted); background: var(--bg); border-radius: 4px; padding: 1px 5px; }
+.tc-del   {
+  position: absolute; top: 7px; right: 7px; background: none; border: none;
+  font-size: 13px; cursor: pointer; color: var(--muted); opacity: 0;
+  transition: opacity .15s; padding: 2px; border-radius: 4px; line-height: 1;
+}
+.task-card:hover .tc-del { opacity: 1; }
+.tc-del:hover { background: #fee2e2; color: #991b1b; opacity: 1; }
+.empty-col {
+  border: 2px dashed var(--border); border-radius: var(--r-sm);
+  padding: 24px 12px; text-align: center; color: var(--muted); font-size: 12px;
+}
+
+/* Status change select inside card */
+.tc-status-sel {
+  font-size: 11px; border: 1px solid var(--border); border-radius: 6px;
+  padding: 2px 4px; background: var(--bg); color: var(--text);
+  cursor: pointer; margin-top: 6px; width: 100%;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(15,23,42,.4); z-index: 9998;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface); border-radius: var(--r); padding: 28px 30px;
+  width: min(500px, 95vw); box-shadow: 0 20px 60px rgba(0,0,0,.18);
+  transform: translateY(14px); transition: transform .2s;
+  max-height: 90vh; overflow-y: auto;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal h2 { margin: 0 0 20px; font-size: 18px; color: var(--text); }
+.modal label {
+  display: block; font-size: 11.5px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .05em; margin: 14px 0 5px;
+}
+.modal label:first-of-type { margin-top: 0; }
+.modal input, .modal textarea, .modal select {
+  width: 100%; padding: 9px 12px; border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); font-size: 13.5px; font-family: inherit;
+  background: var(--bg); color: var(--text); box-sizing: border-box;
+  transition: border-color .15s;
+}
+.modal input:focus, .modal textarea:focus, .modal select:focus {
+  outline: none; border-color: var(--accent); background: var(--surface);
+}
+.modal textarea { resize: vertical; min-height: 60px; }
+.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.modal-row > div { display: flex; flex-direction: column; }
+.modal-row label { margin-top: 0; }
+.modal-actions { display: flex; gap: 10px; margin-top: 22px; justify-content: flex-end; }
+.btn-modal-save {
+  background: var(--accent); color: #fff; border: none; padding: 9px 24px;
+  border-radius: var(--r-sm); font-size: 13.5px; font-weight: 600; cursor: pointer;
+  transition: background .15s;
+}
+.btn-modal-save:hover { background: var(--accent-dark); }
+.btn-modal-cancel {
+  background: var(--bg); color: var(--text); border: 1.5px solid var(--border);
+  padding: 9px 18px; border-radius: var(--r-sm); font-size: 13.5px; cursor: pointer;
+  transition: border-color .15s;
+}
+.btn-modal-cancel:hover { border-color: var(--accent); }
+
+/* Content Calendar */
+.cal-filter { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.cal-pill {
+  padding: 6px 14px; border-radius: 99px; border: 1.5px solid var(--border);
+  font-size: 12px; font-weight: 600; cursor: pointer; background: var(--surface);
+  color: var(--muted); transition: all .15s; white-space: nowrap;
+}
+.cal-pill:hover { border-color: var(--accent); color: var(--accent); }
+.cal-pill.active { background: var(--text); border-color: var(--text); color: #fff; }
+.cal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.cal-week-col {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.cal-week-head {
+  padding: 12px 14px; font-size: 13px; font-weight: 700; color: #fff;
+}
+.cal-week-head.w1 { background: linear-gradient(135deg,#7c3aed,#6d28d9); }
+.cal-week-head.w2 { background: linear-gradient(135deg,#0ea5e9,#0284c7); }
+.cal-week-head.w3 { background: linear-gradient(135deg,#059669,#047857); }
+.cal-week-head.w4 { background: linear-gradient(135deg,#ea580c,#c2410c); }
+.cal-week-head.wm2{ background: linear-gradient(135deg,#ec4899,#db2777); }
+.cal-week-head.wm3{ background: linear-gradient(135deg,#64748b,#475569); }
+.cal-week-body { padding: 10px; min-height: 80px; }
+.cal-task-item {
+  padding: 7px 10px; border-radius: var(--r-sm); margin-bottom: 6px;
+  font-size: 12px; border-left: 3px solid; cursor: pointer;
+}
+.cal-task-item:hover { opacity: .85; }
+.cal-task-item.designer { background:#fdf2f8; border-color:#ec4899; }
+.cal-task-item.writer   { background:#f0fdf4; border-color:var(--green); }
+.cal-task-item.marketer { background:#fff7ed; border-color:#ea580c; }
+.cal-task-item.seo_dev  { background:#f5f3ff; border-color:#7c3aed; }
+.ct-title { font-weight: 600; color: var(--text); }
+.ct-role  { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.cal-empty { color: var(--muted); font-size: 12px; text-align: center; padding: 12px 0; }
+
+@media (max-width: 960px) {
+  .stat-row, .icp-grid { grid-template-columns: 1fr 1fr; }
+  .timeline-row { grid-template-columns: 1fr; }
+  .cal-grid { grid-template-columns: 1fr 1fr; }
+  .kanban { flex-direction: column; }
+  .k-col { min-width: unset; }
+}
+</style>
+</head>
+<body>
+
+<!-- Page loader — hidden once Supabase data is ready -->
+<div id="page-loader">
+  <div class="logo-txt">eFone</div>
+  <div class="lsub">Marketing Strategy Portal</div>
+  <div class="lbar"><div class="lfill"></div></div>
+</div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <div class="sidebar-logo">
+      <img src="eFone logo.png" alt="eFone logo" onerror="this.style.display='none'">
+      <div class="sidebar-logo-text">
+        <h2>eFone Personal</h2>
+        <span class="sub">Marketing Strategy</span>
+      </div>
+    </div>
+    <p>July 2026 · Confidential</p>
+  </div>
+  <div class="prog">
+    <div class="prog-top"><span>Progress</span><span id="pct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="pfill"></div></div>
+  </div>
+  <nav>
+    <div class="ng">1 · Foundation</div>
+    <a href="#" class="on" data-s="executive">Executive Summary + Goals</a>
+    <a href="#" data-s="audience">Target Audience / ICPs</a>
+    <a href="#" data-s="competition">Competitor Research</a>
+    <a href="#" data-s="swot">SWOT Analysis</a>
+    <a href="#" data-s="positioning">Positioning &amp; Value Prop</a>
+    <a href="#" data-s="pricing">Pricing &amp; Costing</a>
+    <a href="#" data-s="journey">Customer Journey / Funnel</a>
+    <div class="ng">2 · Go-to-Market</div>
+    <a href="#" data-s="organic">Organic Marketing</a>
+    <a href="#" data-s="paid">Paid Marketing</a>
+    <a href="#" data-s="budget">Budget &amp; Resource Plan</a>
+    <a href="#" data-s="timeline">Timeline / Roadmap</a>
+    <a href="#" data-s="kpis">KPIs &amp; Measurement</a>
+    <a href="#" data-s="growth">Growth Plan</a>
+    <div class="ng">3 · Team Board</div>
+    <a href="#" data-s="team-tasks">Team Tasks (Kanban)</a>
+    <a href="#" data-s="content-cal">Content Calendar</a>
+    <div class="ng">4 · Track</div>
+    <a href="#" data-s="flags">Key Findings &amp; Flags</a>
+    <a href="#" data-s="checklist">Progress Checklist</a>
+    <a href="#" data-s="actions">Next Actions</a>
+  </nav>
+</aside>
+
+<div class="main">
+<div class="bar">
+  <button class="btn menu-btn" id="menuBtn">Menu</button>
+  <div class="bar-logo">
+    <img src="eFone logo.png" alt="eFone" onerror="this.style.display='none'">
+    <span>eFone Personal — Marketing Strategy</span>
+  </div>
+  <button class="btn" id="resetBtn">Reset checklist</button>
+</div>
+<div class="wrap">
+
+<!-- ======= KEY FLAGS BANNER ======= -->
+<div class="flags-bar" id="flagsBar">
+  <span class="flag-icon">🚩</span>
+  <strong>5 Key Flags:</strong>
+  <span>Website messaging conflict (Business vs Personal)</span> ·
+  <span>Brand confusion risk (efon.io)</span> ·
+  <span>efone.ca = same company (leverage for SEO)</span> ·
+  <span>Broken funnel link = Install → Purchase</span> ·
+  <span>No quarterly/yearly pricing yet</span>
+  <button onclick="document.getElementById('flagsBar').style.display='none'" class="flag-close">✕</button>
+</div>
+
+<!-- 1. EXECUTIVE SUMMARY + GOALS -->
+<section id="executive" class="on">
+  <div class="sec-label">01 · Executive Summary + Goals</div>
+  <h1>Executive Summary + Goals</h1>
+  <p class="lead">Two years live, 5,000+ installs, inconsistent results — this strategy resets around a focused audience, a proven price advantage, and a structured organic-to-paid motion.</p>
+
+  <div class="hero"><b>"A real US/CA number. $3.99/month. No games."</b><br>Win freelancers, small businesses, outreach agencies, and US e-commerce / LLC owners across Pakistan, India, and Bangladesh — at half the price of the nearest direct competitor (2SIM), with no ads, no VPN tricks, and no confusing credit system.</div>
+
+  <div class="stat-row">
+    <div class="stat-card"><span class="sv">5,000+</span><span class="sl">Existing installs (reactivation potential)</span></div>
+    <div class="stat-card"><span class="sv">3–5K</span><span class="sl">New installs target (3 months)</span></div>
+    <div class="stat-card"><span class="sv">250–400</span><span class="sl">Number purchase target</span></div>
+    <div class="stat-card"><span class="sv">$1,200–$2,100</span><span class="sl">Target new MRR by Month 3</span></div>
+  </div>
+
+  <div class="risk-box"><b>⚠ Prerequisite (before ads):</b> Website homepage leads with Business/Enterprise messaging — conflicts with Personal target. This must be fixed first. It directly kills install quality and purchase conversion once paid traffic starts.</div>
+
+  <h2>Goals — Next 3 Months</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Area</th><th>Target / Decision</th></tr></thead>
+      <tbody>
+        <tr><td><b>North Star (dual, equal)</b></td><td>App Installs + Revenue — both tracked weekly</td></tr>
+        <tr><td><b>Month 1</b></td><td>100% organic. Fix messaging conflict, ASO, SEO base, content calendar, email capture. <b>No ad spend.</b></td></tr>
+        <tr><td><b>Month 2</b></td><td>Small test budget (~$750–$1,200 total Meta + Google) — validate funnel before committing real spend.</td></tr>
+        <tr><td><b>Month 3</b></td><td>Scale budget only behind what's proven to convert in Month 2.</td></tr>
+        <tr><td><b>Installs (3-month net new)</b></td><td class="win">3,000–5,000</td></tr>
+        <tr><td><b>Number purchases</b></td><td class="win">250–400</td></tr>
+        <tr><td><b>MRR by end of Month 3</b></td><td class="win">~$1,200–$2,100 new MRR</td></tr>
+        <tr><td><b>Ad budget (Month 2 test)</b></td><td>~$750–$1,200 total</td></tr>
+        <tr><td><b>Scope</b></td><td>eFone Personal only — second/business number, calls, SMS, voicemail, international. <b>NOT</b> Business PBX / enterprise.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Diagnosis: Where 2 years went wrong</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Funnel stage</th><th>Status</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Awareness → Install</td><td class="win">Working</td><td>5,000+ Play Store installs, some keyword rankings</td></tr>
+        <tr><td><b>Install → Purchase</b></td><td style="color:var(--red);font-weight:700">⚠ Broken</td><td>Most usage from internal accounts, not paying customers — 2 years, multiple marketers, no consistent revenue</td></tr>
+        <tr><td>Purchase → Add-on</td><td style="color:var(--muted);">Never designed</td><td>Pure upside — has not been intentionally built</td></tr>
+        <tr><td>Retention / Referral</td><td style="color:var(--muted);">Never designed</td><td>Pure upside — has not been intentionally built</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="success-box"><b>This strategy's #1 priority:</b> Fix Install → Purchase. Likely causes: website messaging conflict, no trust signals at the purchase screen, no clear value at decision point. Everything else is secondary until this link is fixed.</div>
+</section>
+
+<!-- 2. AUDIENCE -->
+<section id="audience">
+  <div class="sec-label">02 · Target Audience / ICPs</div>
+  <h1>Target Audience / ICPs</h1>
+  <p class="lead">4 high-intent segments — all run in parallel. Markets sequenced Phase 1 → 2.</p>
+
+  <h2>Market phases</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Market</th><th>Why now</th><th>Language</th></tr></thead>
+      <tbody>
+        <tr><td><b>Phase 1</b></td><td>Pakistan</td><td>Acute pain, tight communities, 2SIM just started here, lowest CAC, TextNow banned</td><td>Urdu/English mix hooks</td></tr>
+        <tr><td><b>Phase 1</b></td><td>India</td><td>Massive freelancer base, same US/CA client pain</td><td>English-first</td></tr>
+        <tr><td><b>Phase 1</b></td><td>Bangladesh</td><td>138% freelance revenue growth, underserved, same playbook</td><td>English-first</td></tr>
+        <tr><td><b>Phase 2</b></td><td>UAE + Arab countries</td><td>Higher-value SMB / ecommerce after PK proof</td><td>English + Arabic later</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Ideal customer profiles</h2>
+  <div class="icp-grid">
+    <div class="icp-card">
+      <h3>1 · Freelancers</h3>
+      <p>Upwork, Fiverr, Toptal, PeoplePerHour — devs, designers, writers, VAs, accountants. Need a US/CA number as their main client contact point and for cold outreach. Local PK/IN/BD numbers get ignored or flagged as spam by US, UK, CA clients.</p>
+    </div>
+    <div class="icp-card">
+      <h3>2 · Small Business Owners</h3>
+      <p>Owners dealing with international clients or suppliers who want a professional US/CA line without a second phone or exposing their personal number.</p>
+    </div>
+    <div class="icp-card">
+      <h3>3 · Marketing / Outreach Agencies</h3>
+      <p>Small agencies doing outbound sales, cold calling, SMS outreach. Need multiple numbers, reliable delivery, and low per-number cost — eFone's price advantage compounds fast at volume.</p>
+    </div>
+    <div class="icp-card">
+      <h3>4 · US E-commerce / LLC Owners</h3>
+      <p>Entrepreneurs running US LLCs, Amazon/Shopify stores from PK/IN/BD. A US number is often required for LLC registration, supplier calls, Amazon Seller verification, and customer trust. High intent, high willingness to pay.</p>
+    </div>
+  </div>
+
+  <h2>Feature → audience mapping</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Primary audience</th></tr></thead>
+      <tbody>
+        <tr><td>Second Number (US/CA)</td><td><b>All four segments — core hook</b></td></tr>
+        <tr><td>International Calling</td><td>Freelancers, agencies, e-commerce</td></tr>
+        <tr><td>SMS &amp; MMS</td><td>Agencies, e-commerce, freelancers</td></tr>
+        <tr><td>Call Forwarding &amp; Routing</td><td>Small business, agencies</td></tr>
+        <tr><td>SMS Scheduling</td><td>Agencies, e-commerce</td></tr>
+        <tr><td>Group &amp; Conference</td><td>Small business, agencies</td></tr>
+        <tr><td>Flexible Calling Plans</td><td>All — price-sensitive audience</td></tr>
+        <tr><td>Voice Transcription / Home Phone (Coming Soon)</td><td>Roadmap credibility mention only — not core pitch</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3. COMPETITOR -->
+<section id="competition">
+  <div class="sec-label">03 · Competitor Research</div>
+  <h1>Competitor Research</h1>
+  <p class="lead">Direct paid competitors, free/indirect threats, brand confusion risk, and the reseller market.</p>
+
+  <h2>Direct competitors (paid, same use case)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>App</th><th>Price</th><th>Note / eFone angle</th></tr></thead>
+      <tbody>
+        <tr><td><b>2SIM</b> (primary)</td><td>$7.99/mo · $5.00/mo quarterly · $4.17/mo yearly</td><td>Live and marketing in Pakistan; generic privacy/OTP positioning — not freelancer-specific. <b>eFone wins on monthly price and outreach positioning.</b></td></tr>
+        <tr><td>2ndLine</td><td>~$9.99/mo</td><td>Closest feature match; freelancer/business-positioned</td></tr>
+        <tr><td>Hushed</td><td>$1.99–$6.99/number</td><td>Privacy-focused, 300+ area codes</td></tr>
+        <tr><td>Google Voice</td><td>Free (limited)</td><td>Reliable but no real international support, not built for South Asia. "Google Voice alternative Pakistan" displacement content.</td></tr>
+        <tr><td>OpenPhone / Quo</td><td>$15/seat</td><td>$105M funded, zero South Asia presence — first-mover window is open now.</td></tr>
+        <tr><td>JustCall</td><td>$29 min, 2-seat floor</td><td>Priced out of solo freelancers/small agencies</td></tr>
+        <tr><td>Grasshopper</td><td>$14/mo</td><td>Not true VoIP, no international numbers for South Asia</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Indirect / free competitors</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>App</th><th>Model</th><th>eFone angle</th></tr></thead>
+      <tbody>
+        <tr><td><b>TextNow</b></td><td>Free (ads)</td><td><b style="color:var(--green);">Banned in Pakistan</b> — accessed via VPN with friction. Major opportunity for a legal, reliable paid alternative. Lead with this in PK content.</td></tr>
+        <tr><td>Talkatone</td><td>Free (ads) + credits</td><td>Free US/CA number, ads-supported — no professional use case pitch</td></tr>
+        <tr><td>Dingtone</td><td>Free (credits)</td><td>Multi-country, confusing credit-based pricing</td></tr>
+        <tr><td>Gray-market resellers</td><td>~Rs. 2,000 packages</td><td>Local agents selling TextNow-style numbers; no app, no reliability</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="risk-box">
+    <b>⚠ Brand Confusion Risk — efon.io:</b> An unrelated competitor with a near-identical name. Real risk of installs and searches leaking to them. Fix: clear "eFone.app — the official app" framing in ASO and all content. Also note: <b>efone.ca = same company</b> (older domain) — can be leveraged for backlink/SEO history value.
+  </div>
+
+  <div class="info">
+    <b>Wholesale / Reseller Market (observed via Facebook Ads Library):</b> Several sellers (E-Tech, Dialers Hub, Dex VoIP Solutions) are actively reselling bulk VoIP numbers to call centers. Potential secondary B2B channel — see Growth Plan. Kept separate from core Personal marketing due to spam/reputation risk if resold numbers are used for high-volume outbound.
+  </div>
+</section>
+
+<!-- 4. SWOT -->
+<section id="swot">
+  <div class="sec-label">04 · SWOT Analysis</div>
+  <h1>SWOT Analysis</h1>
+  <p class="lead">Internal strengths/weaknesses vs external opportunities/threats — updated with real product history and market data.</p>
+
+  <div class="grid2">
+    <div class="swot-box swot-s">
+      <h3>✅ Strengths</h3>
+      <ul>
+        <li>$3.99/mo — ~50% cheaper than nearest direct rival (2SIM at $7.99)</li>
+        <li>One app: number + calls + SMS + voicemail + international calling</li>
+        <li>Two years of operating history — stable infrastructure, not an unproven build</li>
+        <li>5,000+ Play Store installs — real reactivation potential</li>
+        <li>efone.app + efone.ca — domain history and backlinks</li>
+        <li>Unlimited US/CA add-on ($9.99) + packages for ARPU expansion</li>
+      </ul>
+    </div>
+    <div class="swot-box swot-w">
+      <h3>⚠ Weaknesses</h3>
+      <ul>
+        <li>2 years, multiple marketers, no consistent revenue — messaging/targeting problem</li>
+        <li>Website leads with Business/Enterprise ($29) — conflicts with Personal target</li>
+        <li>No quarterly/yearly pricing tier yet (2SIM undercuts on annual rate)</li>
+        <li>Low reviews/ratings — weak trust signal for users and AI search</li>
+        <li>Social presence exists but inactive/inconsistent</li>
+        <li>Most current usage from internal accounts, not paying customers</li>
+      </ul>
+    </div>
+    <div class="swot-box swot-o">
+      <h3>🚀 Opportunities</h3>
+      <ul>
+        <li><b>TextNow is banned in Pakistan</b> — real gap for a legal, ad-free paid alternative</li>
+        <li>2SIM has only just started marketing — window before it locks the market</li>
+        <li>No competitor is optimized for AI-assistant search (GEO/AEO) — first-mover advantage</li>
+        <li>US e-commerce/LLC-owner segment — untouched by any competitor's messaging</li>
+        <li>Wholesale/reseller B2B channel — secondary revenue stream</li>
+        <li>efone.ca domain = free SEO/backlink leverage</li>
+      </ul>
+    </div>
+    <div class="swot-box swot-t">
+      <h3>🔴 Threats</h3>
+      <ul>
+        <li><b>efon.io</b> — near-identical name, real install/search leak risk</li>
+        <li>Well-funded players (OpenPhone/Quo) could enter South Asia on traction signal</li>
+        <li>Gray-market resellers undercutting informally</li>
+        <li>Telecom/VoIP regulation risk (KYC, calling restrictions)</li>
+        <li>Paid CAC rises before conversion funnel is proven</li>
+        <li>Reseller/bulk numbers getting flagged as spam hurting number reputation</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Strategic responses</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>SWOT link</th><th>Action</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Strength + Opportunity</td><td>Lead every channel with $3.99 + TextNow-ban angle + "win clients" — out-focus, not outspend</td><td>Month 1</td></tr>
+        <tr><td>Weakness → fix before scale</td><td>Align /personal landing + pricing page; review campaign; quarterly/yearly plans</td><td>Week 1</td></tr>
+        <tr><td>efon.io threat</td><td>"eFone.app — Official" framing in ASO title, screenshots, bio</td><td>Week 1</td></tr>
+        <tr><td>Threat: CAC before funnel</td><td>Organic only Month 1; paid only after funnel validated</td><td>Month 1 → 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5. POSITIONING -->
+<section id="positioning">
+  <div class="sec-label">05 · Positioning &amp; Value Proposition</div>
+  <h1>Positioning &amp; Value Proposition</h1>
+  <p class="lead">One positioning statement. One headline. Four audience angles. Used consistently on every platform, ad, and page.</p>
+
+  <div class="hero">
+    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;">Positioning Statement</div>
+    "For freelancers, small businesses, agencies, and e-commerce owners across Pakistan, India, and Bangladesh, eFone is the simplest way to get a real US or Canada number — at half the price of the nearest alternative, with no ads, no VPN tricks, and no confusing credit system."
+  </div>
+
+  <div class="hero" style="border-left-color:var(--green);background:linear-gradient(135deg,#fff,#e8f8ef,#fff);">
+    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:8px;">Value Proposition Headline</div>
+    <span style="font-size:20px;color:var(--text);">"A real US/CA number. $3.99/month. No games."</span>
+  </div>
+
+  <h2>Supporting pillars</h2>
+  <div class="grid2">
+    <div class="pillar-box"><h3>💰 Price</h3><p>Half the cost of 2SIM, cheaper than every paid alternative at every tier. Use "half the cost, same real number" — not "cheapest".</p></div>
+    <div class="pillar-box"><h3>⚡ Simplicity</h3><p>One app — number, calls, SMS, voicemail, international calling. No credit systems, no VPN required.</p></div>
+    <div class="pillar-box"><h3>✅ Legitimacy</h3><p>Transparent pricing, real reviews, no ads-supported compromise. No gray-market friction.</p></div>
+    <div class="pillar-box"><h3>🎯 Purpose-built for the region</h3><p>Speaks directly to Pakistani/Indian/Bangladeshi freelancers and e-commerce sellers — not generic US SMB messaging.</p></div>
+  </div>
+
+  <h2>Message by audience</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Audience</th><th>Headline</th><th>CTA</th></tr></thead>
+      <tbody>
+        <tr><td>Freelancers</td><td>US clients ignore local numbers. Get a real US/CA number.</td><td>Get your number</td></tr>
+        <tr><td>Small business</td><td>One professional number for sales and support.</td><td>Start free</td></tr>
+        <tr><td>Agencies</td><td>Affordable outreach numbers for client acquisition.</td><td>Get a number</td></tr>
+        <tr><td>Ecommerce / LLC</td><td>US presence for your store, vendors, and customers.</td><td>Get US number</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What eFone is NOT (keeps messaging disciplined)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Not this</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Not a free/ad-supported app</td><td>Don't compete on "free" — compete on legitimate, professional, and affordable</td></tr>
+        <tr><td>Not an enterprise phone system</td><td>Business PBX, teams, extensions — out of scope</td></tr>
+        <tr><td>Not a privacy/anonymity tool</td><td>The pitch is professional use for client communication, not hiding</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. PRICING -->
+<section id="pricing">
+  <div class="sec-label">06 · Pricing &amp; Costing</div>
+  <h1>Pricing &amp; Costing</h1>
+  <p class="lead">Cost basis $1/number/month. Margin never drops below 60% even on yearly plan. Cheaper than 2SIM at every tier.</p>
+
+  <h2>Pricing tiers (recommended)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Plan</th><th>Price</th><th>Billed</th><th>Margin</th><th>vs 2SIM</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Monthly</b></td><td class="win">$3.99/mo</td><td>Monthly</td><td class="win">$2.99 (75%)</td><td>vs $7.99 ✅ win</td><td><span class="priority p-p1">Live</span></td></tr>
+        <tr><td><b>Quarterly</b></td><td class="win">$2.99/mo ($8.97 billed)</td><td>Every 3 months</td><td class="win">$1.99 (67%)</td><td>vs ~$5.00 ✅ win</td><td><span class="priority p-p2">Recommended to add</span></td></tr>
+        <tr><td><b>Yearly</b></td><td class="win">$2.49/mo ($29.88 billed)</td><td>Annually</td><td class="win">$1.49 (60%)</td><td>vs ~$4.17 ✅ win</td><td><span class="priority p-p2">Recommended to add</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note"><b>Messaging note:</b> "Not looking cheap" is a messaging problem, not a price problem. Avoid "cheapest/lowest price" — use <b>"half the cost, same real number"</b> instead. The review campaign fixes the cheap-quality perception faster than raising the price would.</div>
+
+  <h2>Upsell bundle</h2>
+  <div class="info"><b>Bundle recommendation:</b> Offer number + $9.99 Unlimited Calling add-on at a small discount (e.g., $12.99 combined instead of $13.98 separately) to raise revenue per user and increase add-on attach rate.</div>
+
+  <h2>Paid acquisition cost targets</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Channel</th><th>Target CPA (number purchase)</th><th>Logic</th></tr></thead>
+      <tbody>
+        <tr><td>Meta Ads (Pakistan)</td><td class="win">Under $1.50</td><td>$2.99 margin on monthly — must stay well below margin for ads to be sustainable</td></tr>
+        <tr><td>Google Search</td><td class="win">Under $2.00</td><td>Higher intent, slightly higher acceptable CPA</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Illustrative Month 3 revenue model</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Stage</th><th>Estimate</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>Number purchases (cumulative M3)</td><td>250–400</td><td>Organic + Meta + Google</td></tr>
+        <tr><td>Base number revenue (MRR)</td><td>~$1,000–$1,600/mo</td><td>At $3.99/mo avg</td></tr>
+        <tr><td>Add-on attach (20–30%)</td><td>+$200–$500/mo</td><td>50–100 buyers × $9.99</td></tr>
+        <tr><td><b>Target new MRR by Month 3</b></td><td class="win"><b>$1,200–$2,100</b></td><td>Grows with organic compounding + paid scale</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 7. JOURNEY -->
+<section id="journey">
+  <div class="sec-label">07 · Customer Journey / Funnel</div>
+  <h1>Customer Journey / Funnel</h1>
+  <p class="lead">8 stages — from first touch to referral. The broken link is Install → Purchase. Every channel decision maps to fixing it first.</p>
+
+  <div class="journey">
+    <div class="j-step">
+      <div class="n">Stage 1</div>
+      <h3>Awareness</h3>
+      <p>User hears about eFone via Reels, FB groups, search, referral, or "TextNow ban" content.</p>
+    </div>
+    <div class="j-step">
+      <div class="n">Stage 2</div>
+      <h3>Interest</h3>
+      <p>Checks App/Play Store listing or efone.app/personal. ASO, comparison page, FAQ.</p>
+    </div>
+    <div class="j-step">
+      <div class="n">Stage 3</div>
+      <h3>Install</h3>
+      <p>Downloads the app. Clear listing, good ratings, price visible. ASO is the lever here.</p>
+    </div>
+    <div class="j-step">
+      <div class="n">Stage 4 — ⚠ Fix</div>
+      <h3>Activation</h3>
+      <p>Signs up, onboards. Must reach "see a number" within 1–2 screens. Current friction point.</p>
+    </div>
+    <div class="j-step">
+      <div class="n">Stage 5 — ⚠ Fix</div>
+      <h3>First Purchase</h3>
+      <p>Buys US/CA number at $3.99. Price clarity + trust signals at purchase screen critical.</p>
+    </div>
+  </div>
+  <div class="journey" style="margin-top:0;">
+    <div class="j-step">
+      <div class="n">Stage 6</div>
+      <h3>Add-on</h3>
+      <p>Buys unlimited calling ($9.99) or packages. Triggered by first real usage + email.</p>
+    </div>
+    <div class="j-step">
+      <div class="n">Stage 7</div>
+      <h3>Retention</h3>
+      <p>Keeps paying / renews. Email value emails + in-app usage reminders.</p>
+    </div>
+    <div class="j-step">
+      <div class="n">Stage 8</div>
+      <h3>Referral</h3>
+      <p>Refers another user. 1 free month per referral. Target 20–25% of signups by M6.</p>
+    </div>
+    <div class="j-step" style="opacity:.35;"><div class="n">—</div><h3></h3><p></p></div>
+    <div class="j-step" style="opacity:.35;"><div class="n">—</div><h3></h3><p></p></div>
+  </div>
+
+  <h2>Stage → channel map</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Stage</th><th>Primary channels</th><th>Key metric</th></tr></thead>
+      <tbody>
+        <tr><td>Aware</td><td>IG/TikTok Reels, FB groups, YouTube, Google Search, "TextNow ban" content</td><td>Reach, CTR, branded search</td></tr>
+        <tr><td>Interest</td><td>ASO listing, /personal landing, blog posts, comparison pages</td><td>Page engagement, saves, time on page</td></tr>
+        <tr><td>Install</td><td>ASO optimization, Meta install campaigns, store CTA</td><td>Installs, install→signup %</td></tr>
+        <tr><td>Activation + Purchase</td><td>In-app UX (fix onboarding), Meta conversions, email welcome</td><td>Signup→purchase %, CPA</td></tr>
+        <tr><td>Add-on + Retain</td><td>Email upsell, in-app prompts, tutorial reels</td><td>Add-on attach %, churn %</td></tr>
+        <tr><td>Referral</td><td>In-app, email, IG Stories, FB groups</td><td>Referral % of new signups</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 8. ORGANIC -->
+<section id="organic">
+  <div class="sec-label">08 · Organic Marketing</div>
+  <h1>Organic Marketing</h1>
+  <p class="lead">ASO + SEO (on/off-page) + Social + Blog (8 posts Month 1). Organic runs Month 1+ and compounds forever. No ad spend until Month 2.</p>
+
+  <h2>A · App Store Optimization (ASO)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Element</th><th>Action</th><th>Week</th></tr></thead>
+      <tbody>
+        <tr><td>Title</td><td><b>"eFone: US/Canada Number"</b> — keyword + clarity</td><td>Week 1</td></tr>
+        <tr><td>Short description</td><td>Price upfront ($3.99), core benefit in one line, "eFone.app — Official"</td><td>Week 1</td></tr>
+        <tr><td>Screenshots (P0)</td><td>First 2–3 are highest priority: "Get a real US number in 3 minutes", "$3.99/month", "Call &amp; text like you're in the US"</td><td>Week 1–2</td></tr>
+        <tr><td>In-app review prompt</td><td>Trigger after successful first call or purchase — currently weak/absent</td><td>Week 1</td></tr>
+        <tr><td>Respond to all reviews</td><td>Every existing review responded to — shows active, builds trust</td><td>Week 1</td></tr>
+        <tr><td>A/B test screenshots</td><td>Test price-first vs benefit-first variants</td><td>Week 3–4</td></tr>
+        <tr><td>Localize listing</td><td>Urdu (PK) / Hindi (IN) / Bengali (BD) — stretch target</td><td>Month 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info"><b>ASO keywords:</b> "US phone number", "Canada virtual number", "second number app", "US number for Pakistan", "freelancer phone number", "international calling app"</div>
+
+  <h2>B · SEO — On-page + Off-page + GEO/AEO/LLMO</h2>
+  <h3>On-page priority (Month 1)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Page / asset</th><th>Action</th><th>Priority</th><th>Week</th></tr></thead>
+      <tbody>
+        <tr><td>Homepage + /personal</td><td>Fix Business-led conflict — Personal value prop above the fold, $3.99 visible</td><td class="win">P0</td><td>Week 1</td></tr>
+        <tr><td>Pricing page</td><td>Clear 3-tier table (monthly/quarterly/yearly), no hidden costs</td><td class="win">P0</td><td>Week 1</td></tr>
+        <tr><td>eFone vs 2SIM</td><td>Comparison page with feature + price table + FAQ</td><td class="win">P0</td><td>Week 1</td></tr>
+        <tr><td>Country pages (PK/IN/BD)</td><td>Dedicated pages with local use cases, FAQ block, CTA</td><td>P1</td><td>Week 2–3</td></tr>
+        <tr><td>eFone vs TextNow / Google Voice</td><td>Displacement content for "banned" + "alternative" queries</td><td>P1</td><td>Week 3–4</td></tr>
+        <tr><td>FAQ schema</td><td>On every key page — feeds Google rich results + GEO/AEO</td><td>P1</td><td>Week 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Off-page + GEO/AEO</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Channel</th><th>Action</th><th>Timing</th></tr></thead>
+      <tbody>
+        <tr><td>Reviews (Trustpilot, Stores)</td><td>Launch review campaign — shared with ASO push</td><td>Week 1</td></tr>
+        <tr><td>Reddit / Quora</td><td>Genuine answers in r/pakistan, r/freelance, r/forhire, relevant Quora threads</td><td>Week 2+</td></tr>
+        <tr><td>Directories</td><td>Product Hunt, AlternativeTo, SaaS directories (3–5)</td><td>Week 3</td></tr>
+        <tr><td>Backlinks</td><td>Guest posts, "best apps for freelancers" listicles</td><td>Month 2</td></tr>
+        <tr><td>GEO/AEO</td><td>Exact quotable facts: "$3.99/month US or Canada number" — first 40–60 words of every key page</td><td>Month 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>C · Social Media</h2>
+  <div class="info"><b>Rule:</b> Instagram = master calendar. Create there first; republish to FB, TikTok, YouTube, LinkedIn same week. 3 Carousels + 2 Posts + 2 Reels/week + daily Stories.</div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Platform</th><th>Priority</th><th>Frequency</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag tag-ig">Instagram</span></td><td><span class="priority p-p1">P1 Master</span></td><td>7 feed + daily Stories</td><td>Primary awareness + tutorials + community</td></tr>
+        <tr><td><span class="tag tag-fb">Facebook</span></td><td><span class="priority p-p1">P1</span></td><td>Repost + group participation</td><td>100K–500K member freelancer groups — highest organic ROI</td></tr>
+        <tr><td><span class="tag tag-tt">TikTok</span></td><td><span class="priority p-p2">P2</span></td><td>2–3/week</td><td>Same tutorial reels repurposed — 22–35 freelancer demo</td></tr>
+        <tr><td><span class="tag tag-yt">YouTube</span></td><td><span class="priority p-p2">P2</span></td><td>Longer cuts + Shorts</td><td>SEO titles "US number Pakistan 2026" — compounds over months</td></tr>
+        <tr><td><span class="tag tag-li">LinkedIn</span></td><td><span class="priority p-p3">P3</span></td><td>Light touch</td><td>Agency + e-commerce / LLC angle only</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Month 1 — 4-week content themes</h3>
+  <div class="grid2">
+    <div class="week-block">
+      <div class="wh">Week 1 — Foundation &amp; Core Feature</div>
+      <p>Number setup, TextNow-ban angle, $3.99 vs 2SIM pricing, "Get a real US number in 3 minutes"</p>
+    </div>
+    <div class="week-block">
+      <div class="wh">Week 2 — SMS &amp; Outreach</div>
+      <p>SMS scheduling, voicemail, freelancer story (before/after), agency cold-calling workflow</p>
+    </div>
+    <div class="week-block">
+      <div class="wh">Week 3 — Business &amp; E-commerce</div>
+      <p>LLC/Amazon Seller use case, call forwarding, group calling, US presence for your store</p>
+    </div>
+    <div class="week-block">
+      <div class="wh">Week 4 — Push &amp; Consolidate</div>
+      <p>Feature recap, referral teaser, testimonials, $3.99 value stack, ads prep finalized</p>
+    </div>
+  </div>
+
+  <h3>Sample week (Instagram primary)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Day</th><th>Format</th><th>Topic</th></tr></thead>
+      <tbody>
+        <tr><td>Mon</td><td><span class="fmt fmt-car">Carousel</span></td><td>Feature tutorial (e.g. number setup)</td></tr>
+        <tr><td>Tue</td><td><span class="fmt fmt-post">Post</span></td><td>Price comparison: eFone $3.99 vs 2SIM $7.99</td></tr>
+        <tr><td>Wed</td><td><span class="fmt fmt-reel">Reel</span></td><td>Tutorial video (e.g. cold calling US client)</td></tr>
+        <tr><td>Thu</td><td><span class="fmt fmt-car">Carousel</span></td><td>Freelancer story / before-after</td></tr>
+        <tr><td>Fri</td><td><span class="fmt fmt-post">Post</span></td><td>Review / rating screenshot</td></tr>
+        <tr><td>Sat</td><td><span class="fmt fmt-reel">Reel</span></td><td>Tutorial (different feature — SMS, voicemail, etc.)</td></tr>
+        <tr><td>Sun</td><td><span class="fmt fmt-car">Carousel</span></td><td>Price &amp; plans explainer</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>D · Blog Plan — 8 posts in Month 1 (2/week)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Post title</th><th>Keyword target</th><th>ICP</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>How to Get a US Phone Number in Pakistan (2026 Guide)</td><td>US phone number Pakistan</td><td>Freelancer</td></tr>
+        <tr><td>2</td><td>eFone vs 2SIM: Full Comparison</td><td>eFone vs 2SIM</td><td>All</td></tr>
+        <tr><td>3</td><td>Why TextNow Doesn't Work in Pakistan (and What Does)</td><td>TextNow alternative Pakistan</td><td>All</td></tr>
+        <tr><td>4</td><td>How to Get Clients to Answer Your Calls on Upwork/Fiverr</td><td>US number Upwork</td><td>Freelancer</td></tr>
+        <tr><td>5</td><td>Setting Up a US Number for Your Amazon Seller Account</td><td>US number Amazon Seller</td><td>E-commerce</td></tr>
+        <tr><td>6</td><td>Google Voice Alternative for Pakistan, India, Bangladesh</td><td>Google Voice alternative</td><td>All</td></tr>
+        <tr><td>7</td><td>Cold Calling US Clients: A Setup Guide for Agencies</td><td>cold calling US clients Pakistan</td><td>Agency</td></tr>
+        <tr><td>8</td><td>US LLC Owners: Why You Need a Real US Number</td><td>US number for LLC</td><td>LLC / E-commerce</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info"><b>Post structure (every post):</b> Direct answer in first 2 lines → body → FAQ block (3–5 Q&amp;A) → comparison table where relevant → clear CTA to install / get number.</div>
+</section>
+
+<!-- 9. PAID -->
+<section id="paid">
+  <div class="sec-label">09 · Paid Marketing</div>
+  <h1>Paid Marketing — Month 2</h1>
+  <p class="lead">Budget stays small because margin is thin. Number costs $1, sells at $3.99 → $2.99 margin. Cost per number purchase must stay well below that margin.</p>
+
+  <div class="risk-box"><b>Why the budget is small:</b> At $2.99 margin per number, a $1.50 CPA (Meta) leaves $1.49 net — that pays back in month 1 of the subscription. Scale only when real data confirms this works.</div>
+
+  <h2>A · Meta Ads (Facebook + Instagram) — Pakistan first</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Objective</td><td>Conversions — optimize for number purchase (not installs alone)</td></tr>
+        <tr><td>Audience</td><td>Pakistan, age 22–38, interests: Upwork, Fiverr, freelancing, remote work, small business</td></tr>
+        <tr><td>Creative source</td><td>Top-performing organic Reels/carousels from Month 1 — not new untested creative</td></tr>
+        <tr><td>Hook</td><td>Ignored calls → US number → client picks up → $3.99 (or TextNow-ban angle for PK)</td></tr>
+        <tr><td>Test budget</td><td>$15–$25/day ($450–$750/month)</td></tr>
+        <tr><td><b>Target CPA (number purchase)</b></td><td class="win"><b>Under $1.50</b></td></tr>
+        <tr><td>Retargeting</td><td>Pricing-page visitors who didn't buy — 3–5× cheaper to convert</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>B · Google Search Ads</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Keywords</td><td>"US phone number Pakistan", "virtual number Upwork" — exact / phrase match only. No broad match.</td></tr>
+        <tr><td>Landing page</td><td>/personal landing page — never Business homepage</td></tr>
+        <tr><td>Test budget</td><td>$10–$15/day ($300–$450/month)</td></tr>
+        <tr><td><b>Target CPA (number purchase)</b></td><td class="win"><b>Under $2.00</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Month 2 total budget + Month 3 rule</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Month</th><th>Total test budget</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td><b>Month 2</b></td><td>~$750–$1,200 (Meta + Google combined)</td><td>Test — validate funnel. No scaling yet.</td></tr>
+        <tr><td><b>Month 3</b></td><td>Reallocated from Month 2 results (1.5–2× if targets met)</td><td><b>Only scale the channel/ad-set hitting target CPA. Kill or fix underperformers — never average across budget.</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 10. BUDGET -->
+<section id="budget">
+  <div class="sec-label">10 · Budget &amp; Resource Plan</div>
+  <h1>Budget &amp; Resource Plan</h1>
+  <p class="lead">Month 1 is mostly time, not cash. Paid spend only begins Month 2 once organic foundation is ready.</p>
+
+  <h2>Monthly budget</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Line item</th><th>Month 1</th><th>Month 2</th><th>Month 3</th></tr></thead>
+      <tbody>
+        <tr><td>Meta Ads</td><td>$0 (prep only)</td><td>$450–$750</td><td>Scale if CPA hit</td></tr>
+        <tr><td>Google Search Ads</td><td>$0</td><td>$300–$450</td><td>Scale if CPA hit</td></tr>
+        <tr><td>Content creation (reels, carousels)</td><td>$0–$150</td><td>$80–$200 (continued)</td><td>Ongoing</td></tr>
+        <tr><td>Blog writing (8 posts)</td><td>$0–$200</td><td>Ongoing 1/week</td><td>Ongoing</td></tr>
+        <tr><td>SEO tracking tool</td><td>~$30/mo</td><td>~$30/mo</td><td>~$30/mo</td></tr>
+        <tr><td>Review campaign incentive</td><td>~$50–$100 total</td><td>—</td><td>—</td></tr>
+        <tr><td>Scheduling tool</td><td>$0 (free tier)</td><td>$0</td><td>$0</td></tr>
+        <tr><td>Website fixes</td><td>$0 (internal dev time)</td><td>—</td><td>—</td></tr>
+        <tr><td><b>Total estimate</b></td><td class="win"><b>~$80–$350</b></td><td><b>~$850–$1,400</b></td><td><b>Reallocated from M2 data</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Roles needed</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Role</th><th>Can be</th><th>Main tasks</th></tr></thead>
+      <tbody>
+        <tr><td>Content creator</td><td>You, or freelancer</td><td>Reels, carousels, posts production</td></tr>
+        <tr><td>Blog writer</td><td>You, or freelance writer</td><td>8 posts Month 1, 1/week ongoing</td></tr>
+        <tr><td>Community manager</td><td>You — <b>must sound like a peer, native speaker</b></td><td>FB groups, Reddit/Quora, comments — not brand-speak</td></tr>
+        <tr><td>Ads manager</td><td>You, or freelancer for setup</td><td>Meta + Google — Month 2 only</td></tr>
+        <tr><td>Website / dev</td><td>Existing dev team</td><td>Landing page, pricing page, schema fixes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 11. TIMELINE -->
+<section id="timeline">
+  <div class="sec-label">11 · Timeline / Roadmap</div>
+  <h1>Timeline / Roadmap</h1>
+  <p class="lead">3-month structured plan. Organic-only Month 1. Small paid test Month 2. Scale what works Month 3.</p>
+
+  <div class="week-block">
+    <div class="wh">Month 1 — Week 1</div>
+    <p>Personal landing page live · ASO rewrite + screenshots + review prompt · Pricing page with 3 tiers · Content calendar Week 1 live · Blog posts 1–2 published · eFone vs 2SIM page up</p>
+  </div>
+  <div class="week-block">
+    <div class="wh">Month 1 — Week 2</div>
+    <p>Review campaign fully active · Facebook group participation starts · Content calendar Week 2 live · Blog posts 3–4 published · 2–3 SEO pages with FAQ live · Schema markup added</p>
+  </div>
+  <div class="week-block">
+    <div class="wh">Month 1 — Week 3</div>
+    <p>Content calendar Week 3 live · Blog posts 5–6 published · Directory submissions (Product Hunt, AlternativeTo) · Reddit/Quora participation begins · Ad creatives prepared from best organic</p>
+  </div>
+  <div class="week-block">
+    <div class="wh">Month 1 — Week 4</div>
+    <p>Content calendar Week 4 live · Blog posts 7–8 published · Full funnel review (Install → Purchase) before ads go live · Month 2 ad setup finalized, pixels verified</p>
+  </div>
+  <div class="week-block">
+    <div class="wh">Month 2 — Paid Launch + Revenue Start</div>
+    <p>Meta + Google Ads live (PK first) · Organic calendar continues at full cadence · Weekly tracking vs cost-per-purchase targets · Add-on attach campaigns via email begin</p>
+  </div>
+  <div class="week-block">
+    <div class="wh">Month 3 — Scale What Works</div>
+    <p>Reallocate budget to proven channels/ad-sets · Kill/fix underperformers · Extend content to India, Bangladesh explicitly · Referral program goes live · Reassess pricing/margin with real data</p>
+  </div>
+</section>
+
+<!-- 12. KPIs -->
+<section id="kpis">
+  <div class="sec-label">12 · KPIs &amp; Measurement</div>
+  <h1>KPIs &amp; Measurement</h1>
+  <p class="lead">Weekly review every Monday — installs, purchases, top content, ad cost-per-purchase. Adjustments weekly, not month-end.</p>
+
+  <h2>Primary KPIs</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th>Month 1</th><th>Month 3</th></tr></thead>
+      <tbody>
+        <tr><td>App installs (net new)</td><td>Baseline tracking</td><td class="win">3,000–5,000 cumulative</td></tr>
+        <tr><td>Number purchases</td><td>Funnel-fix validation</td><td class="win">250–400 cumulative</td></tr>
+        <tr><td>MRR</td><td>N/A (organic only)</td><td class="win">~$1,200–$2,100 new MRR</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Channel-level KPIs</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Channel</th><th>Metric</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>ASO</td><td>Rating</td><td class="win">4.2+</td></tr>
+        <tr><td>ASO</td><td>Review growth</td><td>+50 by Month 3</td></tr>
+        <tr><td>SEO</td><td>Organic traffic</td><td>Month-over-month growth</td></tr>
+        <tr><td>SEO</td><td>Keyword rankings</td><td>Top 10 for 3+ keywords by Month 3</td></tr>
+        <tr><td>Social</td><td>Engagement (saves/shares)</td><td>Weekly tracking — double down on top performers</td></tr>
+        <tr><td>Email</td><td>Open / click rate</td><td>25%+ open · 5%+ click</td></tr>
+        <tr><td>Meta Ads</td><td>Cost per number purchase</td><td class="win">Under $1.50</td></tr>
+        <tr><td>Google Ads</td><td>Cost per number purchase</td><td class="win">Under $2.00</td></tr>
+        <tr><td>GEO / AEO</td><td>AI assistant mentions</td><td>eFone appears in LLM answers by Month 3 (monthly spot-check)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Funnel health metrics</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Stage</th><th>Metric</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>Install → Purchase</td><td>Conversion rate</td><td class="win">8–12%</td></tr>
+        <tr><td>Purchase → Add-on</td><td>Attach rate</td><td class="win">20–30%</td></tr>
+        <tr><td>Purchase → Retained</td><td>Monthly churn</td><td class="win">Under 5%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 13. GROWTH -->
+<section id="growth">
+  <div class="sec-label">13 · Growth Plan</div>
+  <h1>Growth Plan</h1>
+  <p class="lead">Beyond Month 3 — referral, retention, geographic expansion, influencers, and the long-term north star.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Growth lever</th><th>When</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>Referral Program</b></td><td>Live Month 3</td><td>"Refer a freelancer, get 1 free month" — target 20–25% of new signups from referrals by Month 6</td></tr>
+        <tr><td>2</td><td><b>Retention + ARPU</b></td><td>Month 2+</td><td>Ongoing add-on upsell campaigns; win-back for churned users; usage-triggered email sequences</td></tr>
+        <tr><td>3</td><td><b>Geographic Expansion</b></td><td>Month 4+</td><td>India + Bangladesh get full paid campaigns using the Month 1 content library. UAE + Arab countries after PK/IN/BD are consistent.</td></tr>
+        <tr><td>4</td><td><b>Influencer Partnerships</b></td><td>Month 3–4</td><td>2–3 Pakistani freelance/earn-online micro-influencers (10K–200K followers). Authentic use required, tracked via unique codes.</td></tr>
+        <tr><td>5</td><td><b>Wholesale / Reseller Channel</b></td><td>Explore Month 4+</td><td>Bulk numbers to VoIP resellers (found in FB Ads Library). Separate from Personal consumer marketing. Spam-risk noted — kept lower priority.</td></tr>
+        <tr><td>6</td><td><b>Content Compounding</b></td><td>Month 6+</td><td>Month 1 blog posts should be ranking and pulling organic traffic without new spend.</td></tr>
+        <tr><td>7</td><td><b>Long-term North Star</b></td><td>After funnel proven</td><td>Shift from "installs + revenue" to <b>retained paying users + MRR growth rate</b>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     TEAM TASKS — Kanban Board
+     ============================================================ -->
+<section id="team-tasks">
+  <div class="sec-label">Team Board</div>
+  <h1>Team Tasks</h1>
+  <p class="lead">Apne section mein tasks add karo, status update karo — sab ko real-time dikhai dega. Trello-style.</p>
+
+  <!-- Role Tabs -->
+  <div class="role-tabs">
+    <button class="role-tab active" data-role="designer">🎨 Designer</button>
+    <button class="role-tab" data-role="writer">✍️ Content Writer</button>
+    <button class="role-tab" data-role="marketer">📹 Marketer / Video</button>
+    <button class="role-tab" data-role="seo_dev">🔧 SEO + Web Dev</button>
+  </div>
+
+  <!-- Role description row -->
+  <div id="roleDesc" style="font-size:13px;color:var(--muted);margin-bottom:16px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);"></div>
+
+  <button class="add-task-btn" id="addTaskBtn">+ Add Task</button>
+
+  <!-- Kanban Columns -->
+  <div class="kanban">
+    <div class="k-col">
+      <div class="k-head todo">📋 Todo <span class="k-count" id="cnt-todo">0</span></div>
+      <div id="col-todo"></div>
+    </div>
+    <div class="k-col">
+      <div class="k-head in_progress">⚡ In Progress <span class="k-count" id="cnt-in_progress">0</span></div>
+      <div id="col-in_progress"></div>
+    </div>
+    <div class="k-col">
+      <div class="k-head review">👀 Review <span class="k-count" id="cnt-review">0</span></div>
+      <div id="col-review"></div>
+    </div>
+    <div class="k-col">
+      <div class="k-head done">✅ Done <span class="k-count" id="cnt-done">0</span></div>
+      <div id="col-done"></div>
+    </div>
+    <div class="k-col">
+      <div class="k-head blocked">🚫 Blocked <span class="k-count" id="cnt-blocked">0</span></div>
+      <div id="col-blocked"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTENT CALENDAR — Week view
+     ============================================================ -->
+<section id="content-cal">
+  <div class="sec-label">Content Calendar</div>
+  <h1>Content Calendar</h1>
+  <p class="lead">Har task jo week number ke saath add kiya gaya — ek jagah sab dikhai dega.</p>
+
+  <div class="cal-filter">
+    <button class="cal-pill active" data-role="all">All Teams</button>
+    <button class="cal-pill" data-role="designer">🎨 Designer</button>
+    <button class="cal-pill" data-role="writer">✍️ Content Writer</button>
+    <button class="cal-pill" data-role="marketer">📹 Marketer</button>
+    <button class="cal-pill" data-role="seo_dev">🔧 SEO+Dev</button>
+  </div>
+
+  <div class="cal-grid" id="calGrid"></div>
+</section>
+
+<!-- ============================================================
+     ADD / EDIT TASK MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="taskModal">
+  <div class="modal">
+    <h2 id="modalTitle">Add Task</h2>
+    <input type="hidden" id="taskEditId">
+
+    <label>Task Title *</label>
+    <input type="text" id="taskTitle" placeholder="e.g. Design Week 1 Instagram carousel">
+
+    <label>Description</label>
+    <textarea id="taskDesc" placeholder="Optional details, links, notes..."></textarea>
+
+    <div class="modal-row">
+      <div>
+        <label>Task Type</label>
+        <select id="taskType">
+          <option value="task">📋 General Task</option>
+          <option value="design">🎨 Post Design</option>
+          <option value="carousel">📑 Carousel</option>
+          <option value="reel">🎬 Reel / Video</option>
+          <option value="blog">✍️ Blog Post</option>
+          <option value="content">📝 Website Content</option>
+          <option value="seo">🔍 SEO Page</option>
+          <option value="dev">💻 Web Dev</option>
+          <option value="ads">📢 Ad Creative</option>
+          <option value="email">📧 Email</option>
+        </select>
+      </div>
+      <div>
+        <label>Priority</label>
+        <select id="taskPriority">
+          <option value="low">🟢 Low</option>
+          <option value="medium" selected>🟡 Medium</option>
+          <option value="high">🟠 High</option>
+          <option value="critical">🔴 Critical</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="modal-row">
+      <div>
+        <label>Status</label>
+        <select id="taskStatus">
+          <option value="todo" selected>📋 Todo</option>
+          <option value="in_progress">⚡ In Progress</option>
+          <option value="review">👀 Review</option>
+          <option value="done">✅ Done</option>
+          <option value="blocked">🚫 Blocked</option>
+        </select>
+      </div>
+      <div>
+        <label>Week / Month</label>
+        <select id="taskWeek">
+          <option value="">No week set</option>
+          <option value="1">📅 Week 1 — Month 1</option>
+          <option value="2">📅 Week 2 — Month 1</option>
+          <option value="3">📅 Week 3 — Month 1</option>
+          <option value="4">📅 Week 4 — Month 1</option>
+          <option value="5">📅 Month 2</option>
+          <option value="9">📅 Month 3</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Due Date (optional)</label>
+    <input type="date" id="taskDue">
+
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" id="modalCancel">Cancel</button>
+      <button class="btn-modal-save" id="modalSave">Save Task</button>
+    </div>
+  </div>
+</div>
+
+<!-- KEY FLAGS -->
+<section id="flags">
+  <div class="sec-label">Key Findings &amp; Flags</div>
+  <h1>Key Findings &amp; Flags</h1>
+  <p class="lead">5 critical issues carried throughout this strategy — fix these first, before scaling anything.</p>
+
+  <div class="flag-item">
+    <h3>🔴 Flag 1 — Website / Messaging Conflict</h3>
+    <p>efone.app homepage currently leads with Business/Enterprise messaging ($29/user) — must be fixed before Personal campaigns scale. All Personal traffic must land on /personal or a dedicated page with $3.99 framing.</p>
+  </div>
+  <div class="flag-item">
+    <h3>🟡 Flag 2 — Brand Confusion Risk (efon.io)</h3>
+    <p>An unrelated competitor with a near-identical name. Real risk of installs and searches leaking to them. Fix in ASO title ("eFone.app — Official"), screenshots, and bio copy across all platforms.</p>
+  </div>
+  <div class="flag-item">
+    <h3>🟢 Flag 3 — efone.ca = Same Company</h3>
+    <p>Confirmed as the older domain for the same company. Can be leveraged for backlink value and SEO domain history. No risk — leverage it.</p>
+  </div>
+  <div class="flag-item">
+    <h3>🔵 Flag 4 — The Real Broken Link is Install → Purchase</h3>
+    <p>Awareness → Install is working (5,000+ installs). The 2-year revenue problem is almost certainly at the Install → Purchase stage — messaging conflict at purchase screen, no trust signals, no clear value at the decision point. This is what this strategy fixes first.</p>
+  </div>
+  <div class="flag-item">
+    <h3>🟣 Flag 5 — No Quarterly / Yearly Pricing Yet</h3>
+    <p>2SIM has step-down pricing that makes their annual rate (~$4.17/mo) competitive with eFone's $3.99 monthly. Recommended to add quarterly ($2.99) and yearly ($2.49) tiers before the pricing page becomes the centerpiece of SEO/GEO content and paid ads.</p>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <div class="sec-label">Track</div>
+  <h1>Progress Checklist</h1>
+  <p class="lead">Click to mark done. Progress saves in your browser.</p>
+
+  <div class="cg">Week 1: Fix before anything else</div>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><span>Fix /personal landing — $3.99 framing, Personal value prop, not Business</span></li>
+    <li><input type="checkbox" id="c2"><span>Publish pricing page with monthly / quarterly / yearly tiers</span></li>
+    <li><input type="checkbox" id="c3"><span>ASO: rewrite title ("eFone: US/Canada Number"), description, in-app review prompt</span></li>
+    <li><input type="checkbox" id="c4"><span>Respond to all existing app store reviews</span></li>
+    <li><input type="checkbox" id="c5"><span>Publish eFone vs 2SIM comparison page</span></li>
+    <li><input type="checkbox" id="c6"><span>Lock Week 1 content calendar + post Day 1</span></li>
+    <li><input type="checkbox" id="c7"><span>Blog posts 1–2 live</span></li>
+  </ul>
+
+  <div class="cg">Month 1: Organic foundation</div>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c8"><span>All 4 weeks of content calendar live</span></li>
+    <li><input type="checkbox" id="c9"><span>8 blog posts published (2/week)</span></li>
+    <li><input type="checkbox" id="c10"><span>Country pages (PK, IN, BD) with FAQ schema live</span></li>
+    <li><input type="checkbox" id="c11"><span>eFone vs TextNow + Google Voice displacement pages live</span></li>
+    <li><input type="checkbox" id="c12"><span>Facebook group participation started (5 groups)</span></li>
+    <li><input type="checkbox" id="c13"><span>Reddit/Quora participation started</span></li>
+    <li><input type="checkbox" id="c14"><span>3–5 directories submitted (Product Hunt, AlternativeTo)</span></li>
+    <li><input type="checkbox" id="c15"><span>Review campaign live — 50+ new reviews in progress</span></li>
+  </ul>
+
+  <div class="cg">Month 1: Ads prep (launch Month 2)</div>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c16"><span>Meta + Google pixels installed with all conversion events</span></li>
+    <li><input type="checkbox" id="c17"><span>6–10 ad creatives exported from top organic posts</span></li>
+    <li><input type="checkbox" id="c18"><span>Audiences defined (PK 22–38, Upwork/Fiverr/freelancing interests)</span></li>
+    <li><input type="checkbox" id="c19"><span>Full funnel review (Install → Purchase) done before ads go live</span></li>
+  </ul>
+
+  <div class="cg">Month 2: Paid launch</div>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c20"><span>Meta ads live in Pakistan ($15–$25/day)</span></li>
+    <li><input type="checkbox" id="c21"><span>Google Search ads live (phrase/exact match only)</span></li>
+    <li><input type="checkbox" id="c22"><span>Weekly Monday KPI review: installs, purchases, CPA</span></li>
+    <li><input type="checkbox" id="c23"><span>Kill underperforming ad sets; double budget on winners</span></li>
+  </ul>
+</section>
+
+<!-- NEXT ACTIONS -->
+<section id="actions">
+  <div class="sec-label">Track</div>
+  <h1>Next Actions</h1>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Action</th><th>Owner</th><th>Deadline</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Approve this strategy as the working plan</td><td>Leadership</td><td>This week</td></tr>
+        <tr><td>2</td><td>Fix /personal landing page — $3.99, Personal messaging only</td><td>Web / Dev</td><td>Week 1, Day 1–3</td></tr>
+        <tr><td>3</td><td>Rewrite ASO listing (title, description, screenshots)</td><td>Product / Marketing</td><td>Week 1</td></tr>
+        <tr><td>4</td><td>Publish pricing page with 3 tiers + eFone vs 2SIM comparison</td><td>Web</td><td>Week 1</td></tr>
+        <tr><td>5</td><td>Start review campaign — in-app prompt + outreach to existing users</td><td>Product / Marketing</td><td>Week 1</td></tr>
+        <tr><td>6</td><td>Lock &amp; publish Week 1 content calendar</td><td>Content</td><td>Day 1</td></tr>
+        <tr><td>7</td><td>Blog posts 1–2 live (US number PK + eFone vs 2SIM)</td><td>SEO</td><td>Week 1</td></tr>
+        <tr><td>8</td><td>Install Meta + Google conversion pixels</td><td>Tech</td><td>Week 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div></div>
+
+<!-- Supabase JS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* =============================================
+   SUPABASE CONFIG — Replace these two values
+   after creating your Supabase project.
+   See setup guide below in the code comments.
+   ============================================= */
+const SUPABASE_URL  = 'https://eiuqbgqnoawvjpzwlsvh.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVpdXFiZ3Fub2F3dmpwendsc3ZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ1MTg2MTksImV4cCI6MjEwMDA5NDYxOX0.pRe6d8wk3pmcC-UUZUjDA-q7hnRu2yoPimNB6YP6-00';
+
+/* ---- Supabase init ---- */
+const supabaseReady = SUPABASE_URL !== 'YOUR_SUPABASE_URL';
+const sb = supabaseReady
+  ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON)
+  : null;
+
+/* ---- Fallback: localStorage (used when Supabase not configured yet) ---- */
+const LS_KEY = 'efone_v4_complete';
+function lsLoad(){ try{ return JSON.parse(localStorage.getItem(LS_KEY))||{}; }catch{ return{}; } }
+function lsSave(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
+
+/* ---- Progress bar update ---- */
+function updateProgress(){
+  const all = [...document.querySelectorAll('.checklist input')];
+  const done = all.filter(x => x.checked).length;
+  const pct  = all.length ? Math.round(done / all.length * 100) : 0;
+  document.getElementById('pct').textContent  = pct + '%';
+  document.getElementById('pfill').style.width = pct + '%';
+}
+
+/* ---- Sync badge shown while saving ---- */
+function showSync(text, color){
+  let el = document.getElementById('syncBadge');
+  if(!el){ el = document.createElement('span'); el.id='syncBadge';
+    el.style.cssText='position:fixed;bottom:16px;right:16px;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;z-index:9999;transition:opacity .4s';
+    document.body.appendChild(el); }
+  el.textContent = text;
+  el.style.background = color;
+  el.style.color = '#fff';
+  el.style.opacity = '1';
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>{ el.style.opacity='0'; }, 2000);
+}
+
+/* ---- Load all checked items from Supabase OR localStorage ---- */
+async function loadProgress(){
+  if(supabaseReady){
+    try{
+      const { data, error } = await sb.from('checklist').select('item_id, checked');
+      if(error) throw error;
+      const map = {};
+      data.forEach(r => { map[r.item_id] = r.checked; });
+      return map;
+    } catch(e){
+      console.warn('Supabase load failed, using localStorage', e);
+      return lsLoad();
+    }
+  }
+  return lsLoad();
+}
+
+/* ---- Save single item to Supabase OR localStorage ---- */
+async function saveItem(itemId, checked){
+  if(supabaseReady){
+    showSync('Saving…', '#7c3aed');
+    try{
+      const { error } = await sb.from('checklist')
+        .upsert({ item_id: itemId, checked, updated_at: new Date().toISOString() },
+                 { onConflict: 'item_id' });
+      if(error) throw error;
+      showSync('Saved ✓', '#059669');
+    } catch(e){
+      console.warn('Supabase save failed, falling back to localStorage', e);
+      const d = lsLoad(); d[itemId] = checked; lsSave(d);
+      showSync('Saved locally', '#d97706');
+    }
+  } else {
+    const d = lsLoad(); d[itemId] = checked; lsSave(d);
+  }
+  updateProgress();
+}
+
+/* ---- Reset all items ---- */
+async function resetAll(){
+  if(!confirm('Reset all checklist items for everyone?')) return;
+  document.querySelectorAll('.checklist input').forEach(cb => {
+    cb.checked = false;
+    cb.closest('li').classList.remove('done');
+  });
+  if(supabaseReady){
+    showSync('Resetting…', '#dc2626');
+    await sb.from('checklist').delete().neq('item_id', '__none__');
+    showSync('Reset done ✓', '#059669');
+  } else {
+    localStorage.removeItem(LS_KEY);
+  }
+  updateProgress();
+}
+
+/* ---- Wire up checkbox interactions ---- */
+function initCheckboxes(state){
+  document.querySelectorAll('.checklist input').forEach(cb => {
+    if(state[cb.id]){
+      cb.checked = true;
+      cb.closest('li').classList.add('done');
+    }
+    cb.onchange = () => {
+      cb.closest('li').classList.toggle('done', cb.checked);
+      saveItem(cb.id, cb.checked);
+    };
+    cb.closest('li').onclick = e => {
+      if(e.target !== cb){ cb.checked = !cb.checked; cb.onchange(); }
+    };
+  });
+  updateProgress();
+}
+
+/* ---- Navigation ---- */
+document.querySelectorAll('nav a').forEach(a => {
+  a.onclick = e => {
+    e.preventDefault();
+    document.querySelectorAll('nav a').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('section').forEach(x => x.classList.remove('on'));
+    a.classList.add('on');
+    document.getElementById(a.dataset.s).classList.add('on');
+    document.getElementById('sidebar').classList.remove('open');
+    window.scrollTo(0, 0);
+  };
+});
+document.getElementById('menuBtn').onclick = () =>
+  document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('resetBtn').onclick = resetAll;
+
+/* ---- Show Supabase status in sidebar ---- */
+if(!supabaseReady){
+  const badge = document.createElement('div');
+  badge.innerHTML = '⚠ Local mode — Supabase not configured';
+  badge.style.cssText = 'font-size:10.5px;color:#d97706;background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;padding:6px 10px;margin:8px 16px 0;';
+  document.querySelector('.prog').after(badge);
+}
+
+/* ---- Boot: load state then init, then hide loader ---- */
+(async () => {
+  const state = await loadProgress();
+  initCheckboxes(state);
+  const loader = document.getElementById('page-loader');
+  if(loader){
+    loader.style.opacity = '0';
+    loader.style.transition = 'opacity .35s';
+    setTimeout(() => loader.remove(), 380);
+  }
+})();
+
+/* ---- Real-time: checklist changes ---- */
+if(supabaseReady){
+  sb.channel('checklist-changes')
+    .on('postgres_changes',
+        { event: '*', schema: 'public', table: 'checklist' },
+        payload => {
+          const cb = document.getElementById(payload.new?.item_id || payload.old?.item_id);
+          if(!cb) return;
+          const checked = payload.new?.checked ?? false;
+          if(cb.checked !== checked){
+            cb.checked = checked;
+            cb.closest('li').classList.toggle('done', checked);
+            updateProgress();
+            showSync('Updated by team ↻', '#7c3aed');
+          }
+        })
+    .subscribe();
+}
+
+/* ============================================================
+   TASK MANAGEMENT — Kanban + Content Calendar
+   ============================================================ */
+
+const ROLES = {
+  designer: { label: '🎨 Designer',         color: '#ec4899', desc: 'Post designs, carousels, Instagram graphics, brand visuals' },
+  writer:   { label: '✍️ Content Writer',    color: '#059669', desc: 'Blog posts, website copy, ad copy, captions, email sequences' },
+  marketer: { label: '📹 Marketer / Video',  color: '#ea580c', desc: 'Reels, video editing, paid ads management, campaign planning' },
+  seo_dev:  { label: '🔧 SEO + Web Dev',     color: '#7c3aed', desc: 'SEO pages, technical fixes, website changes, landing pages' }
+};
+
+const WEEK_LABELS = {
+  1: 'Week 1 — Month 1', 2: 'Week 2 — Month 1',
+  3: 'Week 3 — Month 1', 4: 'Week 4 — Month 1',
+  5: 'Month 2',           9: 'Month 3'
+};
+
+const WEEK_CLASSES = { 1:'w1', 2:'w2', 3:'w3', 4:'w4', 5:'wm2', 9:'wm3' };
+
+let currentRole = 'designer';
+let allTasks    = [];
+let editingId   = null;
+let calFilter   = 'all';
+
+/* ---- Load tasks from Supabase ---- */
+async function loadTasks() {
+  if (!supabaseReady) { allTasks = []; renderBoard(); renderCalendar(); return; }
+  const { data, error } = await sb.from('tasks').select('*').order('created_at', { ascending: false });
+  if (!error) { allTasks = data || []; }
+  renderBoard();
+  renderCalendar();
+}
+
+/* ---- Render Kanban board for currentRole ---- */
+function renderBoard() {
+  const statuses = ['todo','in_progress','review','done','blocked'];
+  const roleTasks = allTasks.filter(t => t.team_role === currentRole);
+
+  statuses.forEach(st => {
+    const col = document.getElementById('col-' + st);
+    const cnt = document.getElementById('cnt-' + st);
+    if (!col) return;
+    const filtered = roleTasks.filter(t => t.status === st);
+    cnt.textContent = filtered.length;
+
+    if (!filtered.length) {
+      col.innerHTML = '<div class="empty-col">No tasks yet</div>';
+      return;
+    }
+    col.innerHTML = filtered.map(t => taskCardHTML(t)).join('');
+    // bind status selects
+    col.querySelectorAll('.tc-status-sel').forEach(sel => {
+      sel.onchange = async e => {
+        e.stopPropagation();
+        await updateTaskField(sel.dataset.id, { status: sel.value, updated_at: new Date().toISOString() });
+      };
+    });
+    // bind delete buttons
+    col.querySelectorAll('.tc-del').forEach(btn => {
+      btn.onclick = async e => {
+        e.stopPropagation();
+        if (confirm('Delete this task?')) await deleteTask(btn.dataset.id);
+      };
+    });
+    // bind card click → edit
+    col.querySelectorAll('.task-card').forEach(card => {
+      card.onclick = () => openModal(card.dataset.id);
+    });
+  });
+
+  // update role description
+  const desc = document.getElementById('roleDesc');
+  if (desc) {
+    const r = ROLES[currentRole];
+    desc.innerHTML = `<b style="color:${r.color}">${r.label}</b> &mdash; ${r.desc}`;
+    desc.style.borderLeft = `4px solid ${r.color}`;
+  }
+}
+
+/* ---- Build task card HTML ---- */
+function taskCardHTML(t) {
+  const due = t.due_date ? new Date(t.due_date).toLocaleDateString('en-GB', { day:'2-digit', month:'short' }) : '';
+  const wk  = t.week_number ? WEEK_LABELS[t.week_number] || ('Wk ' + t.week_number) : '';
+  const typeLabel = t.task_type.replace('_',' ');
+  const statusOpts = ['todo','in_progress','review','done','blocked']
+    .map(s => `<option value="${s}"${s===t.status?' selected':''}>${s.replace('_',' ')}</option>`)
+    .join('');
+
+  return `<div class="task-card ${t.team_role}" data-id="${t.id}">
+    <button class="tc-del" data-id="${t.id}" title="Delete">✕</button>
+    <div class="tc-title">${escHtml(t.title)}</div>
+    <div class="tc-meta">
+      <span class="tc-type">${typeLabel}</span>
+      <span class="tc-pri ${t.priority}" title="${t.priority}"></span>
+      ${due ? `<span class="tc-date">📅 ${due}</span>` : ''}
+      ${wk  ? `<span class="tc-week">${wk}</span>` : ''}
+    </div>
+    <select class="tc-status-sel" data-id="${t.id}" onclick="event.stopPropagation()">
+      ${statusOpts}
+    </select>
+  </div>`;
+}
+
+/* ---- Render Content Calendar ---- */
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  if (!grid) return;
+  const weeks = [1, 2, 3, 4, 5, 9];
+
+  grid.innerHTML = weeks.map(wk => {
+    const tasks = allTasks.filter(t => {
+      const roleOk = calFilter === 'all' || t.team_role === calFilter;
+      return roleOk && Number(t.week_number) === wk;
+    });
+    const cls = WEEK_CLASSES[wk] || 'w1';
+    const label = WEEK_LABELS[wk] || ('Week ' + wk);
+
+    const items = tasks.length
+      ? tasks.map(t => `
+          <div class="cal-task-item ${t.team_role}">
+            <div class="ct-title">${escHtml(t.title)}</div>
+            <div class="ct-role">${ROLES[t.team_role]?.label || t.team_role} · ${t.task_type}</div>
+          </div>`).join('')
+      : '<div class="cal-empty">No tasks</div>';
+
+    return `<div class="cal-week-col">
+      <div class="cal-week-head ${cls}">${label}</div>
+      <div class="cal-week-body">${items}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ---- Open modal (add or edit) ---- */
+function openModal(id) {
+  editingId = id || null;
+  const modal = document.getElementById('taskModal');
+  document.getElementById('modalTitle').textContent = id ? 'Edit Task' : 'Add Task';
+  document.getElementById('taskEditId').value = id || '';
+
+  if (id) {
+    const t = allTasks.find(x => x.id === id);
+    if (!t) return;
+    document.getElementById('taskTitle').value    = t.title;
+    document.getElementById('taskDesc').value     = t.description || '';
+    document.getElementById('taskType').value     = t.task_type;
+    document.getElementById('taskPriority').value = t.priority;
+    document.getElementById('taskStatus').value   = t.status;
+    document.getElementById('taskWeek').value     = t.week_number || '';
+    document.getElementById('taskDue').value      = t.due_date || '';
+  } else {
+    document.getElementById('taskTitle').value    = '';
+    document.getElementById('taskDesc').value     = '';
+    document.getElementById('taskType').value     = 'task';
+    document.getElementById('taskPriority').value = 'medium';
+    document.getElementById('taskStatus').value   = 'todo';
+    document.getElementById('taskWeek').value     = '';
+    document.getElementById('taskDue').value      = '';
+  }
+  modal.classList.add('open');
+  document.getElementById('taskTitle').focus();
+}
+
+function closeModal() {
+  document.getElementById('taskModal').classList.remove('open');
+  editingId = null;
+}
+
+/* ---- Save task (insert or update) ---- */
+async function saveTask() {
+  const title = document.getElementById('taskTitle').value.trim();
+  if (!title) { document.getElementById('taskTitle').focus(); return; }
+
+  const payload = {
+    team_role:   currentRole,
+    title,
+    description: document.getElementById('taskDesc').value.trim(),
+    task_type:   document.getElementById('taskType').value,
+    priority:    document.getElementById('taskPriority').value,
+    status:      document.getElementById('taskStatus').value,
+    week_number: document.getElementById('taskWeek').value ? Number(document.getElementById('taskWeek').value) : null,
+    due_date:    document.getElementById('taskDue').value || null,
+    updated_at:  new Date().toISOString()
+  };
+
+  showSync('Saving…', '#7c3aed');
+  if (editingId) {
+    if (supabaseReady) {
+      const { error } = await sb.from('tasks').update(payload).eq('id', editingId);
+      if (error) { showSync('Error ✗', '#dc2626'); return; }
+      const idx = allTasks.findIndex(t => t.id === editingId);
+      if (idx > -1) allTasks[idx] = { ...allTasks[idx], ...payload };
+    }
+  } else {
+    if (supabaseReady) {
+      const { data, error } = await sb.from('tasks').insert(payload).select().single();
+      if (error) { showSync('Error ✗', '#dc2626'); return; }
+      allTasks.unshift(data);
+    } else {
+      allTasks.unshift({ id: 'local-' + Date.now(), ...payload, created_at: new Date().toISOString() });
+    }
+  }
+
+  showSync('Saved ✓', '#059669');
+  closeModal();
+  renderBoard();
+  renderCalendar();
+}
+
+/* ---- Update a single field on a task ---- */
+async function updateTaskField(id, fields) {
+  if (supabaseReady) {
+    const { error } = await sb.from('tasks').update(fields).eq('id', id);
+    if (error) { showSync('Error ✗', '#dc2626'); return; }
+  }
+  const idx = allTasks.findIndex(t => t.id === id);
+  if (idx > -1) allTasks[idx] = { ...allTasks[idx], ...fields };
+  showSync('Saved ✓', '#059669');
+  renderBoard();
+  renderCalendar();
+}
+
+/* ---- Delete task ---- */
+async function deleteTask(id) {
+  if (supabaseReady) {
+    const { error } = await sb.from('tasks').delete().eq('id', id);
+    if (error) { showSync('Error ✗', '#dc2626'); return; }
+  }
+  allTasks = allTasks.filter(t => t.id !== id);
+  showSync('Deleted', '#dc2626');
+  renderBoard();
+  renderCalendar();
+}
+
+/* ---- Escape HTML ---- */
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ---- Wire up role tabs ---- */
+document.querySelectorAll('.role-tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentRole = btn.dataset.role;
+    renderBoard();
+  };
+});
+
+/* ---- Wire up calendar filter pills ---- */
+document.querySelectorAll('.cal-pill').forEach(pill => {
+  pill.onclick = () => {
+    document.querySelectorAll('.cal-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    calFilter = pill.dataset.role;
+    renderCalendar();
+  };
+});
+
+/* ---- Wire up modal ---- */
+document.getElementById('addTaskBtn').onclick = () => openModal(null);
+document.getElementById('modalCancel').onclick = closeModal;
+document.getElementById('modalSave').onclick = saveTask;
+document.getElementById('taskModal').onclick = e => { if(e.target.id === 'taskModal') closeModal(); };
+
+/* ---- Keyboard: Esc closes modal, Enter saves ---- */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Enter' && e.ctrlKey && document.getElementById('taskModal').classList.contains('open')) saveTask();
+});
+
+/* ---- Real-time: tasks table changes ---- */
+if (supabaseReady) {
+  sb.channel('tasks-changes')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'tasks' }, ({ new: t }) => {
+      if (!allTasks.find(x => x.id === t.id)) { allTasks.unshift(t); renderBoard(); renderCalendar(); showSync('New task added ↻', '#7c3aed'); }
+    })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'tasks' }, ({ new: t }) => {
+      const idx = allTasks.findIndex(x => x.id === t.id);
+      if (idx > -1) { allTasks[idx] = t; renderBoard(); renderCalendar(); showSync('Task updated ↻', '#0ea5e9'); }
+    })
+    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'tasks' }, ({ old: t }) => {
+      allTasks = allTasks.filter(x => x.id !== t.id);
+      renderBoard(); renderCalendar(); showSync('Task removed ↻', '#dc2626');
+    })
+    .subscribe();
+}
+
+/* ---- Auto-load tasks when section becomes active ---- */
+const _origNavClick = document.querySelectorAll('nav a');
+document.querySelectorAll('nav a').forEach(a => {
+  const origOnclick = a.onclick;
+  a.onclick = e => {
+    if (origOnclick) origOnclick.call(a, e);
+    if (a.dataset.s === 'team-tasks' || a.dataset.s === 'content-cal') loadTasks();
+  };
+});
+
+/* ---- Initial load if starting on tasks page ---- */
+loadTasks();
+</script>
+</body>
+</html>

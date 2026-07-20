@@ -1,0 +1,19 @@
+# Environment variables (contains DB credentials — NEVER commit)
+.env
+.env.*
+
+# Node dependencies
+node_modules/
+package-lock.json
+package.json
+
+# Temp migration files
+migrate*.mjs
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.suo
