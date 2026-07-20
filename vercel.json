@@ -1,5 +1,8 @@
 {
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
   "rewrites": [
-    { "source": "/", "destination": "/index.html" }
+    { "source": "/", "destination": "/eFone_Marketing_Strategy_Presentation.html" }
   ]
 }
