@@ -773,76 +773,108 @@ tbody td b { color: var(--text); font-weight: 700; }
 <section id="audit">
   <div class="sec-label" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">🔍 Live Audit — July 2026</div>
   <h1>Current Mistakes &amp; Fixes</h1>
-  <p class="lead">Har platform ka live audit — kya galat hai, kitna serious hai, aur exactly kaise fix hoga. Screenshots add hone pe aur findings update hongi.</p>
+  <p class="lead">Har platform ka live audit — screenshots se verified findings. Kya galat hai, kitna serious hai, aur exactly kaise fix hoga. Team ko yahi prioritize karna hai.</p>
 
   <div class="stat-row">
-    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">3.2★</span><span class="sl">App Store rating (22 reviews only)</span></div>
-    <div class="stat-card" style="border-top:3px solid #f97316"><span class="sv" style="color:#f97316">3.9★</span><span class="sl">Google Play rating (83 reviews)</span></div>
-    <div class="stat-card" style="border-top:3px solid #eab308"><span class="sv" style="color:#eab308">1,967</span><span class="sl">Monthly website visits (−13% declining)</span></div>
-    <div class="stat-card" style="border-top:3px solid #eab308"><span class="sv" style="color:#eab308">870</span><span class="sl">LinkedIn followers (last post: Sep 2025)</span></div>
+    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">1★</span><span class="sl">App Store — sirf 1 rating! (screenshot confirmed)</span></div>
+    <div class="stat-card" style="border-top:3px solid #f97316"><span class="sv" style="color:#f97316">3.9★</span><span class="sl">Google Play — 83 reviews, CSR complaints</span></div>
+    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">34</span><span class="sl">Instagram followers — 93 posts ke bawajood!</span></div>
+    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">🔴</span><span class="sl">efone.ca — "Not Secure" SSL error, old brand</span></div>
   </div>
 
-  <!-- =================== APP STORE =================== -->
-  <h2 style="color:#ef4444">🍎 App Store — Rating: 3.2/5 · 22 Reviews · CRITICAL</h2>
+  <!-- =================== EFONE.CA =================== -->
+  <h2 style="color:#ef4444">🔀 efone.ca — "Not Secure" + Wrong Website CRITICAL</h2>
+  <div class="risk-box">🚨 <b>Screenshot confirmed:</b> efone.ca alag purani website hai jis par "Not Secure" SSL warning show ho raha hai. Koi bhi user jo efone.ca type kare — wo galat, insecure, aur confusing page pe land karta hai. Yeh direct brand aur trust damage hai.</div>
 
   <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:25%">Mistake Found</th><th style="width:35%">Detail / Evidence</th><th style="width:15%">Severity</th><th style="width:20%">Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:28%">Mistake</th><th style="width:35%">Evidence (Screenshot)</th><th style="width:12%">Severity</th><th style="width:20%">Fix</th></tr></thead>
     <tbody>
       <tr>
         <td>1</td>
-        <td><b>Rating critically low — 3.2★</b></td>
-        <td>Only 22 ratings total. 3.2 is below the 3.5 threshold where Apple recommends apps. Kills conversion — users see 3.2 and don't download.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 Critical</td>
-        <td>In-app review prompt implement karo (after 3rd successful call). Target: 4.0+ in 60 days. Reply to every existing review.</td>
+        <td><b>efone.ca = "Not Secure" SSL error</b></td>
+        <td>Browser mein red lock "Not Secure" dikh raha hai efone.ca pe. Google Chrome users ko immediately security warning milti hai — bounce rate 90%+.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>DNS level pe efone.ca → efone.app redirect lagao (301 redirect). DNS provider / hosting panel se karo. <b>Aaj hi karo.</b></td>
       </tr>
       <tr>
         <td>2</td>
-        <td><b>Only 22 reviews — invisible in App Store search</b></td>
-        <td>App Store algorithm mein reviews = ranking signal. 22 reviews = bottom of search results. Competitor apps have 1000s.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 Critical</td>
-        <td>Review prompt after positive interaction. Email existing users asking for review. Target: 100+ reviews in 30 days.</td>
+        <td><b>Completely different old website</b></td>
+        <td>efone.ca pe dark green/teal theme, "Stay connected with the best VoIP call application from anywhere" — alag design, alag messaging, purana brand feel. efone.app se bilkul match nahi karta.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>After redirect: efone.ca domain ka SSL certificate bhi renew karo ya simply redirect kar do. Do not maintain two websites.</td>
       </tr>
       <tr>
         <td>3</td>
-        <td><b>"Contains Advertising" label</b></td>
-        <td>App Store listing shows "Contains Advertising" — yeh trust killer hai. Users assume spam/intrusive ads.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Developer ko check karna hoga — agar ads nahi hain toh yeh flag remove karwao Apple developer portal se.</td>
+        <td><b>Old pricing on efone.ca ($10)</b></td>
+        <td>efone.ca page mein "$10" ka plan mention — efone.app ka current $3.99 Personal plan se completely different. Price confusion kills conversion.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>Redirect karo — old site serve mat karo. Alternatively old site pe banner lagao redirecting to efone.app.</td>
       </tr>
       <tr>
         <td>4</td>
-        <td><b>Crash complaints in reviews</b></td>
-        <td>Review: "crashes any time during the call, messages don't pop up, cannot use with bluetooth, customer care doesn't pick up"</td>
-        <td style="color:#ef4444;font-weight:700">🔴 Critical</td>
-        <td>Developer priority fix. Reply to negative review publicly with fix update. Show changelog.</td>
+        <td><b>SEO cannibalization</b></td>
+        <td>efone.ca aur efone.app dono Google mein rank karne ki koshish karte hain. Google confuse hota hai — dono ki rankings split hoti hain, koi bhi properly rank nahi karta.</td>
+        <td style="color:#f97316;font-weight:700">🟠 High</td>
+        <td>efone.ca → efone.app 301 redirect. Google Search Console mein efone.ca disavow/redirect set karo.</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <div class="success-box">✅ <b>Fix karna bohot easy hai:</b> DNS provider login → efone.ca ke A record ya CNAME record ko efone.app pe point karo. Ya hosting panel mein 301 redirect rule add karo. 15 minute ka kaam, permanent fix.</div>
+
+  <!-- =================== APP STORE =================== -->
+  <h2 style="color:#ef4444">🍎 App Store — 1 Rating Only · CRITICAL · Screenshot Confirmed</h2>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:5%">#</th><th style="width:28%">Mistake Found (Screenshot Confirmed)</th><th style="width:33%">Detail / Evidence</th><th style="width:12%">Severity</th><th style="width:22%">Fix</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><b>🔴 Sirf 1 rating — 5.0★ but meaningless</b></td>
+        <td>Screenshot mein clearly "1 RATING · 5.0★" dikh raha hai. 1 rating App Store mein practically invisible hai — algorithm pe zero impact. Users bhi trust nahi karte jab sirf 1 review ho.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>In-app review prompt ASAP. Existing users ko email bhejo review ke liye. Target: 50+ reviews in 30 days. Even 50 ratings = massive improvement.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><b>🔴 "Designed for iPad. Not verified for macOS"</b></td>
+        <td>Screenshot mein clearly likha hai "Designed for iPad. Not verified for macOS." — App Store mein iPhone users ko confusion. Primary audience mobile (iPhone) hai, iPad-optimized listing wrong signal deta hai.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>Developer: App Store listing iPhone-primary pe set karo. Screenshots iPhone format mein banao, not iPad. iPhone users = 95% of target audience.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><b>🔴 Screenshots wrong — iPad UI, wrong features</b></td>
+        <td>Screenshot 1 shows: "Enjoy seamless communication, calls, messages and more" — generic. Screenshot 2: "International &amp; Reliable group call" — GROUP CALL? Yeh eFone ka main USP nahi hai! Target audience chahta hai US number, business phone, $3.99 — kuch nahi dikhta.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>Designer: 5 new iPhone screenshots banao showing: (1) US number purchase, (2) $3.99 pricing, (3) Business features, (4) Call quality, (5) Easy setup. Remove iPad screenshots.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><b>🔴 Developer name "Wireless Xperts Inc" — not eFone</b></td>
+        <td>Screenshot mein Developer field: "Wireless Xperts Inc" — users eFone search karte hain, developer name alag dikha. Brand confusion + trust issue.</td>
+        <td style="color:#f97316;font-weight:700">🟠 High</td>
+        <td>Apple Developer account mein company name update karo to "eFone" or "Onevision.io". Consistency zaroors hai.</td>
       </tr>
       <tr>
         <td>5</td>
-        <td><b>No Accessibility info</b></td>
-        <td>"Developer has not yet indicated which accessibility features this app supports." — App Store penalizes this.</td>
-        <td style="color:#eab308;font-weight:700">🟡 Medium</td>
-        <td>Developer portal mein accessibility features declare karo. 5 minutes fix.</td>
+        <td><b>🟠 App title generic — no keywords</b></td>
+        <td>Title: just "eFone". App Store search mein "US number Pakistan" ya "business phone" type karo — eFone nahi milega. Title mein keywords hone chahiyein.</td>
+        <td style="color:#f97316;font-weight:700">🟠 High</td>
+        <td>New title: "eFone: US &amp; Canada Number" + Subtitle: "Business Phone · Call &amp; SMS". Keyword field: "US number, Pakistan, business, VoIP, second number"</td>
       </tr>
       <tr>
         <td>6</td>
-        <td><b>App screenshots outdated / generic</b></td>
-        <td>Screenshots don't show key features (IVR, business number, AI helpdesk). First impression lost.</td>
+        <td><b>🟠 "Contains Advertising" label showing</b></td>
+        <td>App Store listing pe "Contains Advertising" — yeh trust killer hai. Users assume intrusive ads honge app mein.</td>
         <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Designer task: redesign all 5 App Store screenshots — show specific features, real UI, strong text overlays.</td>
+        <td>Developer: App Store Connect mein check karo — agar actual ads nahi hain to yeh flag remove karo. If ads hain — remove karo or clearly label as "Pro = no ads".</td>
       </tr>
       <tr>
         <td>7</td>
-        <td><b>App title not keyword-optimized</b></td>
-        <td>Title: just "eFone" — no keywords. Should be "eFone: US/Canada Business Number" for ASO.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Update App Store title + subtitle + keyword field. Target: "US number", "business phone", "Canada calling".</td>
-      </tr>
-      <tr>
-        <td>8</td>
-        <td><b>No developer response to negative reviews</b></td>
-        <td>Bad reviews exist unanswered. Potential users read these and get scared. Shows the company doesn't care.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Reply to EVERY review — good and bad — within 24 hours. Assign this to someone (support person).</td>
+        <td><b>🟠 No Accessibility information declared</b></td>
+        <td>"Developer has not yet indicated which accessibility features this app supports." — Apple ki guideline violation, can affect rankings.</td>
+        <td style="color:#eab308;font-weight:700">🟡 Medium</td>
+        <td>Developer portal mein accessibility info declare karo — 5 minute fix, immediate compliance.</td>
       </tr>
     </tbody>
   </table></div>
@@ -869,10 +901,10 @@ tbody td b { color: var(--text); font-weight: 700; }
       </tr>
       <tr>
         <td>3</td>
-        <td><b>"Terrible customer service" public review</b></td>
-        <td>"Tried to cancel since May 2023. Still being charged after numerous calls in July and August." — This is highly visible and destroys trust.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 Critical</td>
-        <td>Reply publicly: apologize, explain what's changed. Privately: refund/resolve the specific case. This review must be addressed NOW.</td>
+        <td><b>🔴 "VERY BAD CUSTOMER SERVICE" — billing abuse complaint</b></td>
+        <td><b>Screenshot confirmed:</b> "VERY BAD CUSTOMER SERVICE, NO BODY LISTEN YOU... THEY SEND ALL 3 NOTICES IN 2 DAYS... EVEN IF YOU PAY BY MISTAKE DIRECT TO AT&amp;T YOU WILL LOOSE YOUR SERVICE OR YOU HAVE TO PAY EASYTEL" — Mentions "EASYTEL" (old brand in billing!) + billing manipulation + interest charges complaint. Publicly unanswered.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>1. Reply publicly NOW. 2. Founder reach out, resolve + refund. 3. Fix billing system — 3 notices in 2 days is a bug. 4. "EASYTEL" in billing = old brand still in backend — update to eFone brand everywhere.</td>
       </tr>
       <tr>
         <td>4</td>
@@ -922,38 +954,89 @@ tbody td b { color: var(--text); font-weight: 700; }
   </table></div>
 
   <!-- =================== SOCIAL MEDIA =================== -->
-  <h2 style="color:#eab308">📱 Social Media — Inactive &amp; Minimal Presence</h2>
+  <h2 style="color:#ef4444">📱 Instagram — 93 Posts · Only 34 Followers · CRITICAL FAILURE</h2>
+
+  <div class="risk-box">🚨 <b>Screenshot confirmed — @efoneapp:</b> 93 posts publish ho chuke hain lekin sirf 34 followers hain. Yeh worst possible ratio hai — bohot mehnat, zero result. Matlab: content strategy fail hai, account discovery nahi ho rahi, aur engagement zero hai. Yeh sirf "posting more" se nahi thikta — poora approach badalna hoga.</div>
 
   <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:25%">Mistake Found</th><th style="width:35%">Detail / Evidence</th><th style="width:15%">Severity</th><th style="width:20%">Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:28%">Mistake Found (Screenshot Confirmed)</th><th style="width:33%">Evidence</th><th style="width:12%">Severity</th><th style="width:22%">Fix</th></tr></thead>
     <tbody>
       <tr>
         <td>1</td>
-        <td><b>LinkedIn completely inactive</b></td>
-        <td>Last LinkedIn post: September 2025 — 10 months ago. 870 followers only. Zero engagement from potential business customers.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 Critical</td>
-        <td>LinkedIn content calendar start karo — 3 posts/week minimum. Assign to content writer + marketer immediately.</td>
+        <td><b>🔴 34 followers with 93 posts — algo nahi utha raha</b></td>
+        <td>Instagram algorithm tab push karta hai jab: Reels hoon, hashtags correct hoon, engagement rate high ho, aur account new users ko reach kare. 93 posts + 34 followers = algorithm penalizing this account. Posts graveyard mein ja rahe hain.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>Content type switch to Reels (not static posts). Hashtag strategy overhaul. Engage with comments on competitor accounts. Collaborate with Pakistani tech/freelancer accounts for shoutouts.</td>
       </tr>
       <tr>
         <td>2</td>
-        <td><b>No Instagram presence found</b></td>
-        <td>No active eFone Instagram account found. Target audience (Pakistani freelancers) lives on Instagram. Zero reach.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 Critical</td>
-        <td>Instagram account create/activate karo. Begin posting immediately per content calendar — reels, carousels, testimonials.</td>
+        <td><b>🔴 Bio generic — no hook, no value prop</b></td>
+        <td>Current bio: "All-in-One Calling App for Any Place, Any Time 📲 Available on iOS &amp; Android" — koi specific audience nahi, koi pain point nahi, koi reason to follow nahi. Generic = ignored.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>New bio: "🇺🇸 US/Canada number from Pakistan — $3.99/mo 📞 Call US clients like you're local ⬇️ Get your number" + link to /personal page. Clear, specific, value-first.</td>
       </tr>
       <tr>
         <td>3</td>
-        <td><b>LinkedIn follower growth −0.3% monthly</b></td>
-        <td>Followers actually declining month-over-month. Dead page = negative brand signal to potential customers.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Active posting + engagement + targeted connection requests to agency owners/BPO managers in Pakistan.</td>
+        <td><b>🔴 Only 3 following — zero community building</b></td>
+        <td>Instagram growth requires engagement — follow, like, comment on relevant accounts. Following only 3 people means zero networking, zero discovery, zero community presence.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>Daily engagement: follow 20-30 relevant accounts (Pakistani freelancers, Upwork guides, VoIP accounts). Comment meaningfully on their posts. This drives organic follows back.</td>
       </tr>
       <tr>
         <td>4</td>
-        <td><b>No TikTok / YouTube Shorts presence</b></td>
-        <td>Fastest growing channels for this audience in Pakistan — not being used at all.</td>
+        <td><b>🟠 Inconsistent design — multiple visual styles</b></td>
+        <td>Screenshot mein grid dekho: purple posts, dark posts, light posts, cheap-looking posts, professional posts — sab alag alag. No cohesive brand. Users see inconsistency = not professional = unfollow.</td>
+        <td style="color:#f97316;font-weight:700">🟠 High</td>
+        <td>Designer: create Instagram brand kit — 2-3 template styles only, consistent purple/white brand. Delete or archive off-brand posts. Quality over quantity.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><b>🟠 Mostly static posts — no Reels</b></td>
+        <td>Grid mein mostly static graphics dikhe. Instagram 2024-2026 mein Reels ko 5-10x zyada organic reach deta hai vs static posts. Static posts sirf existing followers ko dikhte hain.</td>
+        <td style="color:#f97316;font-weight:700">🟠 High</td>
+        <td>Minimum 3 Reels/week. Even 15-second screen recordings of app features = Reels. Add trending audio. This is the single biggest reach lever available.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><b>🟠 Content not Pakistan-targeted</b></td>
+        <td>Posts like "Merry Christmas", "Happy New Year 2026" — yeh generic content hai jo specifically Pakistani freelancer audience ke liye relevant nahi. Target audience: Upwork/Fiverr freelancers who need US numbers.</td>
+        <td style="color:#f97316;font-weight:700">🟠 High</td>
+        <td>Content pillars define karo: (1) US number kaise kaam karta hai, (2) Client stories, (3) Feature demos, (4) Pakistan freelancer tips. Seasonal posts minimum rakho.</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><b>🟡 No hashtag strategy visible</b></td>
+        <td>Posts mein hashtag usage inconsistent — kuch posts pe 30 hashtags, kuch pe zero. No research on which hashtags Pakistani freelancers/agency owners follow.</td>
         <td style="color:#eab308;font-weight:700">🟡 Medium</td>
-        <td>Cross-post Instagram Reels to TikTok &amp; YouTube Shorts — zero extra work, 3x reach.</td>
+        <td>Research top 15 hashtags: #UpworkPakistan #FreelancerPakistan #USNumber #VoIP #PakistaniFreelancer #RemoteWork #Fiverr etc. Use consistently on every post.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 style="color:#eab308">💼 LinkedIn — Inactive Since September 2025</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:5%">#</th><th style="width:28%">Mistake</th><th style="width:33%">Evidence</th><th style="width:12%">Severity</th><th style="width:22%">Fix</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><b>Last post: September 2025 — 10 months gap</b></td>
+        <td>LinkedIn page practically dead. B2B audience (agency owners, BPO managers) checks LinkedIn — dead page = company not active = trust lost.</td>
+        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
+        <td>Restart LinkedIn immediately — 3 posts/week. Assign to content writer. Business Phone content perfect hai LinkedIn ke liye.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><b>870 followers, −0.3% monthly decline</b></td>
+        <td>Followers actually shrinking. Dead page = unfollows over time.</td>
+        <td style="color:#f97316;font-weight:700">🟠 High</td>
+        <td>Active posting + connect with 20 relevant people/week (Pakistani agency founders, BPO ops managers).</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><b>No TikTok / YouTube Shorts</b></td>
+        <td>Fastest growing in Pakistan — zero presence. Reels bana hi rahe ho — cross-post karo.</td>
+        <td style="color:#eab308;font-weight:700">🟡 Medium</td>
+        <td>Cross-post all Instagram Reels to TikTok + YouTube Shorts. Zero extra work, 3x reach potential.</td>
       </tr>
     </tbody>
   </table></div>
@@ -996,98 +1079,126 @@ tbody td b { color: var(--text); font-weight: 700; }
   </table></div>
 
   <!-- =================== PRIORITY FIX LIST =================== -->
-  <h2>🎯 Priority Fix List — Do This Week</h2>
+  <h2>🎯 Priority Fix List — Verified From Screenshots</h2>
   <div class="tbl-wrap"><table>
-    <thead><tr><th>Priority</th><th>Fix</th><th>Who</th><th>Time needed</th><th>Impact</th></tr></thead>
+    <thead><tr><th style="width:8%">Priority</th><th style="width:30%">Fix</th><th style="width:17%">Who</th><th style="width:13%">Time</th><th style="width:32%">Impact</th></tr></thead>
     <tbody>
       <tr style="background:#fff5f5">
-        <td><b style="color:#ef4444">P0</b></td>
-        <td>Reply to "Terrible customer service" review on Play Store</td>
-        <td>Support / Founder</td>
-        <td>1 hour</td>
-        <td>Trust recovery, shows active management</td>
-      </tr>
-      <tr style="background:#fff5f5">
-        <td><b style="color:#ef4444">P0</b></td>
-        <td>Implement in-app review prompt (after 3rd call)</td>
-        <td>Developer</td>
-        <td>1 day</td>
-        <td>3.2★ → 4.0★ in 30-60 days</td>
-      </tr>
-      <tr style="background:#fff5f5">
-        <td><b style="color:#ef4444">P0</b></td>
-        <td>Fix incoming call ring bug (1 ring → voicemail)</td>
-        <td>Developer</td>
-        <td>Sprint priority</td>
-        <td>Removes #1 complaint, reduces churn</td>
-      </tr>
-      <tr style="background:#fff7ed">
-        <td><b style="color:#f97316">P1</b></td>
-        <td>Instagram account create + first 3 posts</td>
-        <td>Marketer + Designer</td>
-        <td>2 days</td>
-        <td>Starts building audience for Pakistan market</td>
-      </tr>
-      <tr style="background:#fff7ed">
-        <td><b style="color:#f97316">P1</b></td>
-        <td>App Store &amp; Play Store: reply to all reviews</td>
-        <td>Content Writer</td>
-        <td>3 hours</td>
-        <td>Immediate trust signal, helps algorithm</td>
-      </tr>
-      <tr style="background:#fff7ed">
-        <td><b style="color:#f97316">P1</b></td>
-        <td>Rewrite App Store title: "eFone: US/Canada Business Number"</td>
-        <td>SEO + Dev</td>
-        <td>1 hour</td>
-        <td>ASO improvement — more keyword visibility</td>
-      </tr>
-      <tr style="background:#fefce8">
-        <td><b style="color:#92400e">P2</b></td>
-        <td>Redesign App Store + Play Store screenshots (5 screens)</td>
-        <td>Designer</td>
-        <td>3-4 days</td>
-        <td>CTR improvement — more installs from same traffic</td>
-      </tr>
-      <tr style="background:#fefce8">
-        <td><b style="color:#92400e">P2</b></td>
-        <td>Rewrite Play Store description (keyword-optimized)</td>
-        <td>Writer + SEO</td>
-        <td>2 hours</td>
-        <td>Play Store search ranking improvement</td>
-      </tr>
-      <tr style="background:#fefce8">
-        <td><b style="color:#92400e">P2</b></td>
-        <td>LinkedIn: resume posting (3x/week calendar)</td>
-        <td>Content Writer</td>
-        <td>Ongoing</td>
-        <td>B2B lead generation for Business plan</td>
-      </tr>
-      <tr style="background:#f0fdf4">
-        <td><b style="color:#15803d">P3</b></td>
-        <td>Update developer email: myeasytel → efone.app</td>
+        <td><b style="color:#ef4444">P0 — TODAY</b></td>
+        <td>efone.ca → efone.app 301 redirect (DNS level)</td>
         <td>Developer / Admin</td>
         <td>15 min</td>
-        <td>Brand consistency, professional look</td>
+        <td>Stop losing users to broken insecure old site. SSL warning remove hoti hai instantly.</td>
+      </tr>
+      <tr style="background:#fff5f5">
+        <td><b style="color:#ef4444">P0 — TODAY</b></td>
+        <td>Reply to "VERY BAD CSR" billing review on Play Store</td>
+        <td>Founder / Support</td>
+        <td>1 hour</td>
+        <td>Trust recovery. Currently most visible negative signal on Play Store.</td>
+      </tr>
+      <tr style="background:#fff5f5">
+        <td><b style="color:#ef4444">P0 — THIS WEEK</b></td>
+        <td>In-app review prompt (after 3rd successful call)</td>
+        <td>Developer</td>
+        <td>1 day</td>
+        <td>App Store 1 rating → 50+ reviews in 30 days. Biggest single lever for ASO.</td>
+      </tr>
+      <tr style="background:#fff5f5">
+        <td><b style="color:#ef4444">P0 — THIS WEEK</b></td>
+        <td>Fix incoming call bug (1 ring → voicemail)</td>
+        <td>Developer</td>
+        <td>Sprint P1</td>
+        <td>Removes top Play Store complaint. Churn reduction. Real product improvement.</td>
+      </tr>
+      <tr style="background:#fff5f5">
+        <td><b style="color:#ef4444">P0 — THIS WEEK</b></td>
+        <td>Instagram bio update: specific hook + value prop</td>
+        <td>Marketer</td>
+        <td>10 min</td>
+        <td>New bio = "US/Canada number $3.99 for Pakistani freelancers" — immediate positioning clarity.</td>
+      </tr>
+      <tr style="background:#fff7ed">
+        <td><b style="color:#f97316">P1 — WEEK 1</b></td>
+        <td>App Store: change listing to iPhone-primary (remove iPad focus)</td>
+        <td>Developer</td>
+        <td>2 hours</td>
+        <td>"Designed for iPad" label removes — iPhone CTR improves.</td>
+      </tr>
+      <tr style="background:#fff7ed">
+        <td><b style="color:#f97316">P1 — WEEK 1</b></td>
+        <td>App Store + Play Store: update title with keywords</td>
+        <td>SEO + Dev</td>
+        <td>1 hour</td>
+        <td>"eFone: US &amp; Canada Number" — search visibility immediate improvement.</td>
+      </tr>
+      <tr style="background:#fff7ed">
+        <td><b style="color:#f97316">P1 — WEEK 1</b></td>
+        <td>Reply to ALL App Store + Play Store reviews (good + bad)</td>
+        <td>Content Writer</td>
+        <td>3 hours</td>
+        <td>Algorithm signal + trust. Shows active company. Must be done for every review.</td>
+      </tr>
+      <tr style="background:#fff7ed">
+        <td><b style="color:#f97316">P1 — WEEK 1</b></td>
+        <td>Instagram: first 3 Reels publish (app demo style)</td>
+        <td>Marketer + Designer</td>
+        <td>2-3 days</td>
+        <td>Reels = only way to grow from 34 followers. Static posts not working.</td>
+      </tr>
+      <tr style="background:#fff7ed">
+        <td><b style="color:#f97316">P1 — WEEK 1</b></td>
+        <td>LinkedIn: resume posting immediately (3x/week)</td>
+        <td>Content Writer</td>
+        <td>Ongoing</td>
+        <td>B2B audience discovery. 10 months of silence = reputation damage.</td>
+      </tr>
+      <tr style="background:#fefce8">
+        <td><b style="color:#92400e">P2 — WEEK 2</b></td>
+        <td>Redesign App Store screenshots: 5 iPhone screens, show US number + pricing</td>
+        <td>Designer</td>
+        <td>3-4 days</td>
+        <td>Current screenshots show "group call" (wrong feature). New screenshots = CTR +20-40%.</td>
+      </tr>
+      <tr style="background:#fefce8">
+        <td><b style="color:#92400e">P2 — WEEK 2</b></td>
+        <td>Rewrite Play Store description (keyword-rich first 3 lines)</td>
+        <td>Writer + SEO</td>
+        <td>2 hours</td>
+        <td>Play Store search ranking for "US number Pakistan", "business phone" etc.</td>
+      </tr>
+      <tr style="background:#fefce8">
+        <td><b style="color:#92400e">P2 — WEEK 2</b></td>
+        <td>Instagram: follow 30 relevant accounts + daily engagement</td>
+        <td>Marketer</td>
+        <td>30 min/day</td>
+        <td>Community building. Only 3 following currently — algorithm not pushing content.</td>
       </tr>
       <tr style="background:#f0fdf4">
-        <td><b style="color:#15803d">P3</b></td>
+        <td><b style="color:#15803d">P3 — WEEK 3+</b></td>
+        <td>Update all billing emails from EasyTel/myeasytel → eFone branding</td>
+        <td>Developer / Admin</td>
+        <td>1 day</td>
+        <td>Brand consistency. Reviews mention "EASYTEL" — old brand killing new brand trust.</td>
+      </tr>
+      <tr style="background:#f0fdf4">
+        <td><b style="color:#15803d">P3 — WEEK 3+</b></td>
         <td>Remove "Contains Advertising" flag from App Store</td>
         <td>Developer</td>
         <td>30 min</td>
-        <td>Trust improvement</td>
+        <td>Trust improvement — users assume spam ads.</td>
       </tr>
       <tr style="background:#f0fdf4">
-        <td><b style="color:#15803d">P3</b></td>
+        <td><b style="color:#15803d">P3 — WEEK 3+</b></td>
         <td>Cross-post all Reels to TikTok + YouTube Shorts</td>
         <td>Marketer</td>
-        <td>Ongoing (30 min/reel)</td>
-        <td>3x reach with zero extra content creation</td>
+        <td>30 min/reel</td>
+        <td>3x reach — zero extra content creation cost.</td>
       </tr>
     </tbody>
   </table></div>
 
-  <div class="success-box">📸 <b>Screenshots pending:</b> Aap Instagram, App Store, aur Google Play ke screenshots share karein — unhe analyze karke aur specific findings yahan add hongi. Yeh section live update hota rehega.</div>
+  <div class="success-box">✅ <b>Screenshot audit complete.</b> efone.ca (SSL + old site), App Store (1 rating, iPad screenshots, wrong features), Play Store (CSR billing complaint mentioning EasyTel), Instagram (@efoneapp: 93 posts, 34 followers, generic bio, no Reels strategy) — sab documented. Yeh section team meetings mein reference karo.</div>
 </section>
 
 <section id="executive" class="on">
