@@ -661,12 +661,23 @@ tbody td b { color: var(--text); font-weight: 700; }
 .task-card.seo_dev {border-left:4px solid #1e40af;}
 .tc-title{font-size:12.5px;font-weight:600;color:var(--text);margin:0 18px 8px 0;line-height:1.45;}
 .tc-scope-badge{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-bottom:5px;background:var(--brand-bg);color:var(--brand-deep);border:1px solid var(--brand-soft);}
-.tc-tags{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
-.tc-type{font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:600;background:var(--accent-bg);color:var(--accent-dark);white-space:nowrap;}
-.tc-week{font-size:10.5px;color:var(--muted);background:#f1f5f9;border-radius:5px;padding:2px 6px;white-space:nowrap;}
-.tc-pri{display:inline-block;width:7px;height:7px;border-radius:50%;flex-shrink:0;}
-.tc-pri.critical{background:#ef4444;} .tc-pri.high{background:#d97706;}
-.tc-pri.medium{background:#d97706;} .tc-pri.low{background:#94a3b8;}
+.tc-tags{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:2px;}
+.tc-type{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600;background:var(--brand-bg);color:var(--brand-deep);white-space:nowrap;}
+/* Priority pill — text + color */
+.tc-pri{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;}
+.tc-pri.critical{background:#fef2f2;color:#dc2626;border:1px solid #fca5a5;}
+.tc-pri.high    {background:#fffbeb;color:#d97706;border:1px solid #fcd34d;}
+.tc-pri.medium  {background:#eff6ff;color:#2563eb;border:1px solid #dbeafe;}
+.tc-pri.low     {background:#f0fdf4;color:#16a34a;border:1px solid #86efac;}
+/* Week badge — urgency-color-coded */
+.tc-week{font-size:10px;font-weight:700;border-radius:5px;padding:2px 7px;white-space:nowrap;}
+.tc-week.uw1 {background:#fef2f2;color:#dc2626;}   /* Week 1 = critical / now */
+.tc-week.uw2 {background:#fffbeb;color:#d97706;}   /* Week 2 = soon       */
+.tc-week.uw3 {background:#eff6ff;color:#2563eb;}   /* Week 3 = upcoming   */
+.tc-week.uw4 {background:#ecfeff;color:#0891b2;}   /* Week 4 = later      */
+.tc-week.uwm2{background:#f1f5f9;color:#64748b;}   /* Month 2             */
+.tc-week.uwm3{background:#f8fafc;color:#94a3b8;}   /* Month 3             */
+.tc-week.uwno{background:#f1f5f9;color:#94a3b8;}   /* No week             */
 .tc-del{position:absolute;top:8px;right:8px;background:none;border:none;font-size:12px;cursor:pointer;color:var(--muted);opacity:0;transition:opacity .15s;padding:2px 4px;border-radius:4px;line-height:1;}
 .task-card:hover .tc-del{opacity:1;}
 .tc-del:hover{background:#fee2e2;color:#991b1b;opacity:1;}
@@ -3125,6 +3136,21 @@ const STATUS_CYCLE = ['todo','in_progress','review','done','blocked'];
 const STATUS_ICONS = { todo:'', in_progress:'', review:'', done:'', blocked:'' }; // replaced by STATUS_SVG
 const TYPE_ICONS   = {}; // replaced by TYPE_SVG
 
+/* ── Sort helpers ── */
+const PRI_ORDER  = { critical:0, high:1, medium:2, low:3 };
+const WEEK_ORDER = { 1:0, 2:1, 3:2, 4:3, 5:4, 9:5 };   /* 5=Month2, 9=Month3 */
+const WEEK_URGENCY_CLASS = { 1:'uw1', 2:'uw2', 3:'uw3', 4:'uw4', 5:'uwm2', 9:'uwm3' };
+function sortTasks(arr) {
+  return [...arr].sort((a, b) => {
+    const wa = WEEK_ORDER[a.week_number] ?? 99;
+    const wb = WEEK_ORDER[b.week_number] ?? 99;
+    if (wa !== wb) return wa - wb;
+    const pa = PRI_ORDER[a.priority] ?? 99;
+    const pb = PRI_ORDER[b.priority] ?? 99;
+    return pa - pb;
+  });
+}
+
 /* ---- Load tasks ---- */
 async function loadTasks() {
   if (!supabaseReady) { allTasks = []; renderBoard(); renderCalendar(); return; }
@@ -3141,7 +3167,7 @@ function renderBoard() {
     const body = document.getElementById('col-' + st);
     const cnt  = document.getElementById('cnt-' + st);
     if (!body) return;
-    const filtered = roleTasks.filter(t => t.status === st);
+    const filtered = sortTasks(roleTasks.filter(t => t.status === st));
     cnt.textContent = filtered.length;
     if (!filtered.length) {
       body.innerHTML = '<div class="empty-col">No tasks yet<br><small>Click + Add Task</small></div>';
@@ -3301,14 +3327,19 @@ function taskCardHTML(t) {
   const typeIcon = TYPE_SVG[t.task_type] || TYPE_SVG['task'];
   const stIcon   = STATUS_SVG[t.status]  || '';
   const { scope, title } = parseScopeTitle(t.title);
+  const cleanTitle = title.replace(/ — /g, ', '); /* strip em-dashes from DB titles */
+  const priLabel   = t.priority ? t.priority.charAt(0).toUpperCase() + t.priority.slice(1) : '';
+  const priDot     = priLabel ? `<span class="tc-pri ${t.priority}">${priLabel}</span>` : '';
+  const wkCls      = t.week_number ? (WEEK_URGENCY_CLASS[t.week_number] || 'uwno') : 'uwno';
+  const wkBadge    = wk ? `<span class="tc-week ${wkCls}">${wk}</span>` : '';
   return `<div class="task-card ${t.team_role}" data-id="${t.id}">
     <button class="tc-del" data-id="${t.id}" title="Delete">&#10005;</button>
     ${scope ? `<span class="tc-scope-badge">${escHtml(scope)}</span>` : ''}
-    <div class="tc-title">${escHtml(title)}</div>
+    <div class="tc-title">${escHtml(cleanTitle)}</div>
     <div class="tc-tags">
       <span class="tc-type">${typeIcon} ${t.task_type}</span>
-      <span class="tc-pri ${t.priority}"></span>
-      ${wk ? `<span class="tc-week">${wk}</span>` : ''}
+      ${priDot}
+      ${wkBadge}
     </div>
     <button class="tc-status-badge ${t.status}" data-id="${t.id}" data-status="${t.status}">
       ${stIcon} ${t.status.replace('_',' ')}
@@ -3321,7 +3352,7 @@ function renderCalendar() {
   const grid = document.getElementById('calGrid');
   if (!grid) return;
   grid.innerHTML = [1,2,3,4,5,9].map(wk => {
-    const tasks = allTasks.filter(t => (calFilter === 'all' || t.team_role === calFilter) && Number(t.week_number) === wk);
+    const tasks = sortTasks(allTasks.filter(t => (calFilter === 'all' || t.team_role === calFilter) && Number(t.week_number) === wk));
     const cls = WEEK_CLASSES[wk] || 'w1', label = WEEK_LABELS[wk] || 'Wk'+wk;
     return `<div class="cal-week-col">
       <div class="cal-week-head ${cls}">${label} <small style="opacity:.75;font-weight:500">(${tasks.length})</small></div>
