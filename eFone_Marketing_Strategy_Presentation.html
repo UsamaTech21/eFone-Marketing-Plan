@@ -694,6 +694,23 @@ tbody td b { color: var(--text); font-weight: 700; }
   .k-col{min-width:unset;}
   .modal-grid{grid-template-columns:1fr;}
 }
+
+/* ── Severity badges ─────────────────────────────────────────── */
+.sev-badge{display:inline-block;padding:3px 10px;border-radius:5px;font-size:11px;font-weight:700;letter-spacing:.4px;white-space:nowrap;}
+.sev-p0{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;}
+.sev-high{background:#fff7ed;color:#c2410c;border:1px solid #fdba74;}
+.sev-med{background:#fefce8;color:#92400e;border:1px solid #fde68a;}
+
+/* ── Audit alert boxes ───────────────────────────────────────── */
+.audit-alert{border-radius:10px;padding:16px 20px;font-size:14px;line-height:1.65;margin:18px 0 22px;border-left:4px solid;}
+.audit-alert strong{font-weight:700;}
+.audit-alert--critical{background:#fef2f2;border-color:#ef4444;color:#7f1d1d;}
+.audit-alert--warning{background:#fff7ed;border-color:#f97316;color:#7c2d12;}
+.audit-alert--success{background:#f0fdf4;border-color:#22c55e;color:#14532d;}
+
+/* ── Screenshot captions (overrides any Hinglish emoji style) ── */
+.ss-cap{padding:9px 14px;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--bg-soft);display:flex;align-items:center;gap:6px;font-style:normal;}
+
 </style>
 </head>
 <body>
@@ -779,478 +796,507 @@ tbody td b { color: var(--text); font-weight: 700; }
 
 <!-- 1. EXECUTIVE SUMMARY + GOALS -->
 <section id="audit">
-  <div class="sec-label" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">🔍 Live Audit — July 2026</div>
-  <h1>Current Mistakes &amp; Fixes</h1>
-  <p class="lead">Har platform ka live audit — screenshots se verified findings. Kya galat hai, kitna serious hai, aur exactly kaise fix hoga. Team ko yahi prioritize karna hai.</p>
+  <div class="sec-label" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">Live Audit — July 2026</div>
+  <h1>Current State Audit &amp; Remediation Plan</h1>
+  <p class="lead">A platform-by-platform audit of eFone's digital presence, verified against live screenshots captured in July 2026. Each finding is rated by severity and accompanied by a specific, actionable resolution. This document is prepared for internal team review and executive decision-making.</p>
 
   <div class="stat-row">
-    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">1★</span><span class="sl">App Store — sirf 1 rating! (screenshot confirmed)</span></div>
-    <div class="stat-card" style="border-top:3px solid #f97316"><span class="sv" style="color:#f97316">3.9★</span><span class="sl">Google Play — 83 reviews, CSR complaints</span></div>
-    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">34</span><span class="sl">Instagram followers — 93 posts ke bawajood!</span></div>
-    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">🔴</span><span class="sl">efone.ca — "Not Secure" SSL error, old brand</span></div>
+    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">1 ★</span><span class="sl">App Store — 1 Rating · Screenshot Verified</span></div>
+    <div class="stat-card" style="border-top:3px solid #f97316"><span class="sv" style="color:#f97316">3.9 ★</span><span class="sl">Google Play — 83 Reviews · CSR Complaints Active</span></div>
+    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">34</span><span class="sl">Instagram Followers Across 93 Published Posts</span></div>
+    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">Critical</span><span class="sl">efone.ca — SSL Failure · Outdated Brand · Duplicate Domain</span></div>
   </div>
 
-  <!-- =================== EFONE.CA =================== -->
-  <h2 style="color:#ef4444">🔀 efone.ca — "Not Secure" + Wrong Website CRITICAL</h2>
+  <!-- ── efone.ca ──────────────────────────────────────────────────────────── -->
+  <h2 style="color:#ef4444">efone.ca — Duplicate Domain: SSL Failure &amp; Brand Conflict</h2>
   <div class="ss-row">
     <div class="ss-item ss-bad">
       <img src="public/efone-ca-not-secure.png" alt="efone.ca Not Secure warning">
-      <div class="ss-cap">🔴 efone.ca — "Not Secure" SSL error Chrome mein</div>
+      <div class="ss-cap">CURRENT STATE — efone.ca displaying "Not Secure" SSL error in Chrome</div>
     </div>
     <div class="ss-item ss-bad">
       <img src="public/efone-ca-old-website.png" alt="efone.ca old website">
-      <div class="ss-cap">🔴 efone.ca — Purani website, alag design, $10 pricing</div>
+      <div class="ss-cap">CURRENT STATE — efone.ca serving outdated website: different design, $10 pricing</div>
     </div>
     <div class="ss-item ss-good">
       <img src="public/efone-app-new-website.png" alt="efone.app new website">
-      <div class="ss-cap">✅ efone.app — New website (yahan redirect hona chahiye)</div>
+      <div class="ss-cap">TARGET STATE — efone.app: the correct, updated destination all traffic must reach</div>
     </div>
   </div>
 
-  <div class="risk-box">🚨 <b>Screenshot confirmed:</b> efone.ca alag purani website hai jis par "Not Secure" SSL warning show ho raha hai. Koi bhi user jo efone.ca type kare — wo galat, insecure, aur confusing page pe land karta hai. Yeh direct brand aur trust damage hai.</div>
+  <div class="audit-alert audit-alert--critical">
+    <strong>Screenshot Verified:</strong> efone.ca is serving a completely different, outdated website with an active "Not Secure" SSL warning in Chrome. Any user who types efone.ca into their browser lands on an insecure, off-brand page with incorrect pricing. This is a direct trust and conversion failure — and it is live today.
+  </div>
 
   <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:28%">Mistake</th><th style="width:35%">Evidence (Screenshot)</th><th style="width:12%">Severity</th><th style="width:20%">Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue</th><th style="width:35%">Evidence</th><th style="width:12%">Severity</th><th style="width:20%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
         <td>1</td>
-        <td><b>efone.ca = "Not Secure" SSL error</b></td>
-        <td>Browser mein red lock "Not Secure" dikh raha hai efone.ca pe. Google Chrome users ko immediately security warning milti hai — bounce rate 90%+.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>DNS level pe efone.ca → efone.app redirect lagao (301 redirect). DNS provider / hosting panel se karo. <b>Aaj hi karo.</b></td>
+        <td><strong>SSL Certificate Failure on efone.ca</strong></td>
+        <td>Chrome displays a red "Not Secure" lock icon on efone.ca. Users receive an immediate browser security warning. Estimated bounce rate at this stage exceeds 90%. No legitimate business should be presenting this experience to a potential customer.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Configure a 301 redirect from efone.ca to efone.app at the DNS or hosting provider level. Estimated time: 15 minutes. This must be executed immediately — there is no acceptable delay.</td>
       </tr>
       <tr>
         <td>2</td>
-        <td><b>Completely different old website</b></td>
-        <td>efone.ca pe dark green/teal theme, "Stay connected with the best VoIP call application from anywhere" — alag design, alag messaging, purana brand feel. efone.app se bilkul match nahi karta.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>After redirect: efone.ca domain ka SSL certificate bhi renew karo ya simply redirect kar do. Do not maintain two websites.</td>
+        <td><strong>Duplicate Website — Inconsistent Design &amp; Messaging</strong></td>
+        <td>efone.ca displays a dark green/teal theme with the headline "Stay connected with the best VoIP call application from anywhere." This is entirely inconsistent with the efone.app brand identity, design system, and current product positioning.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Once the redirect is in place, cease maintenance of efone.ca as a standalone property. A single authoritative domain eliminates brand confusion and consolidates all SEO authority into efone.app.</td>
       </tr>
       <tr>
         <td>3</td>
-        <td><b>Old pricing on efone.ca ($10)</b></td>
-        <td>efone.ca page mein "$10" ka plan mention — efone.app ka current $3.99 Personal plan se completely different. Price confusion kills conversion.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>Redirect karo — old site serve mat karo. Alternatively old site pe banner lagao redirecting to efone.app.</td>
+        <td><strong>Price Discrepancy — $10.00 vs $3.99</strong></td>
+        <td>efone.ca promotes a $10.00 plan. The current efone.app subscription starts at $3.99/month for the Personal plan. This pricing mismatch creates confusion and erodes trust in both figures simultaneously.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>The 301 redirect resolves this automatically. Under no circumstances should two separate pricing pages remain accessible under the eFone brand.</td>
       </tr>
       <tr>
         <td>4</td>
-        <td><b>SEO cannibalization</b></td>
-        <td>efone.ca aur efone.app dono Google mein rank karne ki koshish karte hain. Google confuse hota hai — dono ki rankings split hoti hain, koi bhi properly rank nahi karta.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>efone.ca → efone.app 301 redirect. Google Search Console mein efone.ca disavow/redirect set karo.</td>
+        <td><strong>SEO Cannibalization</strong></td>
+        <td>efone.ca and efone.app are competing for identical keywords in Google Search. Google divides ranking authority between both domains — meaning neither ranks effectively. All backlink equity is split rather than consolidated.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>After redirect is live, submit an updated sitemap in Google Search Console. Review backlinks pointing to efone.ca and redirect them where possible. This consolidates all domain authority into efone.app.</td>
       </tr>
     </tbody>
   </table></div>
-  <div class="success-box">✅ <b>Fix karna bohot easy hai:</b> DNS provider login → efone.ca ke A record ya CNAME record ko efone.app pe point karo. Ya hosting panel mein 301 redirect rule add karo. 15 minute ka kaam, permanent fix.</div>
+  <div class="audit-alert audit-alert--success">
+    <strong>Resolution Effort:</strong> The DNS-level 301 redirect from efone.ca to efone.app resolves issues 1 through 3 simultaneously. This is a 15-minute task. It should be the first action assigned, completed, and checked off in the next sprint.
+  </div>
 
-  <!-- =================== APP STORE =================== -->
-  <h2 style="color:#ef4444">🍎 App Store — 1 Rating Only · CRITICAL · Screenshot Confirmed</h2>
+  <!-- ── App Store ──────────────────────────────────────────────────────────── -->
+  <h2 style="color:#ef4444">App Store — iOS Listing Audit: Critical Issues Identified</h2>
 
   <div class="ss-row">
     <div class="ss-item ss-bad">
       <img src="public/appstore-listing.png" alt="App Store listing">
-      <div class="ss-cap">🔴 App Store — 1 Rating, iPad-focused, "Designed for iPad. Not verified for macOS"</div>
+      <div class="ss-cap">CURRENT STATE — 1 Rating, iPad-focused, "Designed for iPad. Not verified for macOS"</div>
     </div>
     <div class="ss-item ss-bad">
       <img src="public/appstore-screenshots.png" alt="App Store screenshots">
-      <div class="ss-cap">🔴 Screenshots — "International Group Call" dikhate hain, US number feature nahi</div>
+      <div class="ss-cap">CURRENT STATE — Screenshots display "International Group Call" — not the primary value proposition</div>
+    </div>
+  </div>
+
+  <div class="ss-row">
+    <div class="ss-item ss-good">
+      <img src="public/ai-appstore-target.png" alt="Target App Store screenshot design">
+      <div class="ss-cap">TARGET STATE — AI-generated reference: correct iPhone screenshot design for eFone App Store listing</div>
     </div>
   </div>
 
   <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:28%">Mistake Found (Screenshot Confirmed)</th><th style="width:33%">Detail / Evidence</th><th style="width:12%">Severity</th><th style="width:22%">Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue Identified</th><th style="width:33%">Evidence &amp; Impact</th><th style="width:12%">Severity</th><th style="width:22%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
         <td>1</td>
-        <td><b>🔴 Sirf 1 rating — 5.0★ but meaningless</b></td>
-        <td>Screenshot mein clearly "1 RATING · 5.0★" dikh raha hai. 1 rating App Store mein practically invisible hai — algorithm pe zero impact. Users bhi trust nahi karte jab sirf 1 review ho.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>In-app review prompt ASAP. Existing users ko email bhejo review ke liye. Target: 50+ reviews in 30 days. Even 50 ratings = massive improvement.</td>
+        <td><strong>Only 1 Rating — App Store Effectively Invisible</strong></td>
+        <td>The listing shows "1 Rating · 5.0★". With a single rating, the app is invisible to the App Store discovery algorithm. Users do not trust apps with fewer than 10 reviews. This directly suppresses downloads from all cold traffic.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Implement an in-app review prompt triggered after the user completes their third successful call. Send a one-time email nudge to all existing users. Target: 50+ verified ratings within 30 days.</td>
       </tr>
       <tr>
         <td>2</td>
-        <td><b>🔴 "Designed for iPad. Not verified for macOS"</b></td>
-        <td>Screenshot mein clearly likha hai "Designed for iPad. Not verified for macOS." — App Store mein iPhone users ko confusion. Primary audience mobile (iPhone) hai, iPad-optimized listing wrong signal deta hai.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>Developer: App Store listing iPhone-primary pe set karo. Screenshots iPhone format mein banao, not iPad. iPhone users = 95% of target audience.</td>
+        <td><strong>"Designed for iPad. Not Verified for macOS" Label Visible</strong></td>
+        <td>This label appears prominently on the iPhone listing. It communicates to iPhone users that the app is not optimized for their device. The target audience is mobile-first — this label reduces conversion rate and signals technical neglect.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>In App Store Connect, set the primary device target to iPhone. Submit all new screenshots in iPhone format exclusively. Remove the iPad primary SKU designation.</td>
       </tr>
       <tr>
         <td>3</td>
-        <td><b>🔴 Screenshots wrong — iPad UI, wrong features</b></td>
-        <td>Screenshot 1 shows: "Enjoy seamless communication, calls, messages and more" — generic. Screenshot 2: "International &amp; Reliable group call" — GROUP CALL? Yeh eFone ka main USP nahi hai! Target audience chahta hai US number, business phone, $3.99 — kuch nahi dikhta.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>Designer: 5 new iPhone screenshots banao showing: (1) US number purchase, (2) $3.99 pricing, (3) Business features, (4) Call quality, (5) Easy setup. Remove iPad screenshots.</td>
+        <td><strong>Screenshots Display the Wrong Product Features</strong></td>
+        <td>Current screenshots show: "Enjoy seamless communication" (generic) and "International &amp; Reliable Group Call." Group calling is not eFone's core value proposition. The screenshots fail entirely to communicate what the app actually does: provide a US or Canada virtual number at $3.99/month.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Designer to produce 5 new iPhone-format screenshots: (1) US number acquisition flow, (2) $3.99/month pricing callout, (3) Business call interface, (4) Call quality assurance screen, (5) One-minute setup process. All iPad-format screenshots to be removed from the listing.</td>
       </tr>
       <tr>
         <td>4</td>
-        <td><b>🔴 Developer name "Wireless Xperts Inc" — not eFone</b></td>
-        <td>Screenshot mein Developer field: "Wireless Xperts Inc" — users eFone search karte hain, developer name alag dikha. Brand confusion + trust issue.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Apple Developer account mein company name update karo to "eFone" or "Onevision.io". Consistency zaroors hai.</td>
+        <td><strong>Developer Name: "Wireless Xperts Inc" — Brand Mismatch</strong></td>
+        <td>The App Store developer field displays "Wireless Xperts Inc" rather than eFone or Onevision.io. Users searching for eFone encounter an unrecognized company name, creating a trust gap that reduces conversion among informed users.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Update the company display name in the Apple Developer account to align with the eFone or Onevision.io brand. Consistency across all platform-facing identifiers is required.</td>
       </tr>
       <tr>
         <td>5</td>
-        <td><b>🟠 App title generic — no keywords</b></td>
-        <td>Title: just "eFone". App Store search mein "US number Pakistan" ya "business phone" type karo — eFone nahi milega. Title mein keywords hone chahiyein.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>New title: "eFone: US &amp; Canada Number" + Subtitle: "Business Phone · Call &amp; SMS". Keyword field: "US number, Pakistan, business, VoIP, second number"</td>
+        <td><strong>App Title Contains No Search Keywords</strong></td>
+        <td>Current title: "eFone" — a single word with no searchable context. A user typing "US number Pakistan" or "business phone app" in the App Store will not find this listing. The title field is one of the highest-weighted ASO ranking factors.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Revised title: "eFone: US &amp; Canada Number." Subtitle: "Business Phone · Call &amp; SMS." Keyword field: "US number, Pakistan, business phone, VoIP, virtual number, second number, Canada SIM, freelancer phone."</td>
       </tr>
       <tr>
         <td>6</td>
-        <td><b>🟠 "Contains Advertising" label showing</b></td>
-        <td>App Store listing pe "Contains Advertising" — yeh trust killer hai. Users assume intrusive ads honge app mein.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Developer: App Store Connect mein check karo — agar actual ads nahi hain to yeh flag remove karo. If ads hain — remove karo or clearly label as "Pro = no ads".</td>
+        <td><strong>"Contains Advertising" Declaration Active</strong></td>
+        <td>The App Store listing displays a "Contains Advertising" label. This is a direct trust reduction signal — particularly damaging for a paid subscription product where the implied value is an ad-free, professional experience.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Review and correct the advertising declaration in App Store Connect. If the app does not serve third-party ads, remove the declaration. If it does, consider eliminating ads from the paid subscription tier entirely.</td>
       </tr>
       <tr>
         <td>7</td>
-        <td><b>🟠 No Accessibility information declared</b></td>
-        <td>"Developer has not yet indicated which accessibility features this app supports." — Apple ki guideline violation, can affect rankings.</td>
-        <td style="color:#eab308;font-weight:700">🟡 Medium</td>
-        <td>Developer portal mein accessibility info declare karo — 5 minute fix, immediate compliance.</td>
+        <td><strong>Accessibility Features Not Declared</strong></td>
+        <td>The listing reads: "Developer has not yet indicated which accessibility features this app supports." This is an Apple guideline compliance gap and may negatively affect algorithmic ranking and editorial review consideration.</td>
+        <td><span class="sev-badge sev-med">Medium · P2</span></td>
+        <td>Declare supported accessibility features in App Store Connect. This is a five-minute administrative action that ensures compliance and removes a negative signal from the listing.</td>
       </tr>
     </tbody>
   </table></div>
 
-  <!-- =================== GOOGLE PLAY =================== -->
-  <h2 style="color:#f97316">🤖 Google Play — Rating: 3.9/5 · 83 Reviews · HIGH RISK</h2>
+  <!-- ── Google Play ────────────────────────────────────────────────────────── -->
+  <h2 style="color:#f97316">Google Play — Android Listing Audit: CSR &amp; Rating Risk</h2>
 
   <div class="ss-row">
     <div class="ss-item ss-bad">
       <img src="public/playstore-csr-review.png" alt="Bad CSR review Play Store">
-      <div class="ss-cap">🔴 Play Store — Billing abuse complaint, mentions "EASYTEL" (old brand), publicly unanswered</div>
+      <div class="ss-cap">CURRENT STATE — Public billing complaint referencing "EASYTEL" (legacy brand). No developer response on record.</div>
+    </div>
+    <div class="ss-item ss-good">
+      <img src="public/ai-playstore-target.png" alt="Target Play Store listing design">
+      <div class="ss-cap">TARGET STATE — AI-generated reference: correct Play Store listing layout for eFone</div>
     </div>
   </div>
 
   <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:25%">Mistake Found</th><th style="width:35%">Detail / Evidence</th><th style="width:15%">Severity</th><th style="width:20%">Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:25%">Issue Identified</th><th style="width:35%">Evidence &amp; Impact</th><th style="width:15%">Severity</th><th style="width:20%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
         <td>1</td>
-        <td><b>3.9★ rating — borderline</b></td>
-        <td>3.9 is "acceptable" but 4.0+ is where trust builds. One bad review batch can drop to 3.7 — game over for conversions.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Review prompt after positive call. Target 4.2+ in 60 days. Reply to all reviews.</td>
+        <td><strong>3.9-Star Rating — Below the Conversion Threshold</strong></td>
+        <td>A 3.9-star rating sits below the psychological and algorithmic threshold of 4.0. A single batch of negative reviews can push this to 3.7, at which point Play Store placement algorithms begin suppressing the listing from search and recommendation surfaces.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Implement an in-app review prompt following a positive call experience. Assign a team member to respond to every review — positive and negative. Target rating: 4.2+ within 60 days.</td>
       </tr>
       <tr>
         <td>2</td>
-        <td><b>Incoming call bug — ring once then voicemail</b></td>
-        <td>Review: "When person calls on previous number it makes the phone ring for 1 short bell and stops, directed to voicemail." 6 people found this helpful.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 Critical</td>
-        <td>This is a product bug — developer fix priority 1. Meanwhile publicly acknowledge + share timeline in review reply.</td>
+        <td><strong>Confirmed Product Bug — Incoming Calls Drop to Voicemail</strong></td>
+        <td>A review states: "When someone calls on the previous number it makes the phone ring for one short bell and stops, directed to voicemail." Six users marked this review as helpful, indicating a reproducible bug affecting an active user segment.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Escalate to development as Sprint Priority 1. Respond publicly in the Play Store review with an acknowledgment and a resolution timeline. Leaving this review unanswered compounds reputational damage every day it remains visible.</td>
       </tr>
       <tr>
         <td>3</td>
-        <td><b>🔴 "VERY BAD CUSTOMER SERVICE" — billing abuse complaint</b></td>
-        <td><b>Screenshot confirmed:</b> "VERY BAD CUSTOMER SERVICE, NO BODY LISTEN YOU... THEY SEND ALL 3 NOTICES IN 2 DAYS... EVEN IF YOU PAY BY MISTAKE DIRECT TO AT&amp;T YOU WILL LOOSE YOUR SERVICE OR YOU HAVE TO PAY EASYTEL" — Mentions "EASYTEL" (old brand in billing!) + billing manipulation + interest charges complaint. Publicly unanswered.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>1. Reply publicly NOW. 2. Founder reach out, resolve + refund. 3. Fix billing system — 3 notices in 2 days is a bug. 4. "EASYTEL" in billing = old brand still in backend — update to eFone brand everywhere.</td>
+        <td><strong>Public Billing Abuse Complaint — No Response on Record</strong></td>
+        <td>Screenshot Verified: A one-star review reads: "VERY BAD CUSTOMER SERVICE, NOBODY LISTENS TO YOU... THEY SEND ALL 3 NOTICES IN 2 DAYS... EVEN IF YOU PAY BY MISTAKE DIRECT TO AT&amp;T YOU WILL LOSE YOUR SERVICE OR YOU HAVE TO PAY EASYTEL." The reference to "EASYTEL" confirms the legacy brand identity persists in active billing workflows. This is the highest-visibility negative signal on the entire Play Store listing. It has received no developer response.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>1. Post a professional, empathetic developer response immediately. 2. Initiate direct outreach from a founder or senior CSR contact. Offer a resolution and refund where appropriate. 3. Audit the billing notification system — three notices in two days is a system-level error. 4. Update all billing communications from "EASYTEL" to eFone brand immediately across every system.</td>
       </tr>
       <tr>
         <td>4</td>
-        <td><b>Developer response from 2019 only</b></td>
-        <td>Last developer reply on Play Store is from September 2019. Shows zero active management of reputation.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Assign Play Store review management to someone. Weekly: reply to all new reviews. Backfill replies on top reviews.</td>
+        <td><strong>Last Developer Response: September 2019</strong></td>
+        <td>The most recent developer reply visible in the Play Store is dated September 2019. This signals complete abandonment of reputation management to every prospective user who reads the review section before downloading.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Assign Play Store review management to a designated team member with a clear weekly SLA: respond to all new reviews within 48 hours and backfill responses on the 10 most-viewed historical reviews.</td>
       </tr>
       <tr>
         <td>5</td>
-        <td><b>Old developer email visible (myeasytel.com)</b></td>
-        <td>Support email shows "help@myeasytel.com" — old brand name, confuses users and looks unprofessional.</td>
-        <td style="color:#eab308;font-weight:700">🟡 Medium</td>
-        <td>Update Play Store listing developer contact to help@efone.app or correct eFone email.</td>
+        <td><strong>Developer Contact Email: help@myeasytel.com</strong></td>
+        <td>The Play Store developer contact field displays a legacy domain email — myeasytel.com — presenting the company under a different name than eFone to every user who checks the listing details.</td>
+        <td><span class="sev-badge sev-med">Medium · P2</span></td>
+        <td>Update the Play Store developer contact to help@efone.app or the appropriate current eFone support address in the Google Play Console.</td>
       </tr>
       <tr>
         <td>6</td>
-        <td><b>Only 5K+ downloads — no growth</b></td>
-        <td>5K+ downloads in Play Store despite 2 years of existence. Competitor apps in this category have 100K-1M+.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 Critical</td>
-        <td>ASO overhaul: title, description, keywords, screenshots. Plus review count must hit 500+ to trigger Play Store recommendation algorithm.</td>
+        <td><strong>Install Count: 5,000+ — No Growth Trajectory</strong></td>
+        <td>The app shows 5,000+ installs after two or more years of operation. Comparable VoIP and virtual number apps have reached 100,000 to 1,000,000+ installs in similar timeframes. The current count indicates the app is not surfacing in Play Store search results or recommendation feeds.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Execute a full ASO overhaul: new title, keyword-optimized description, and feature-focused screenshots. Note that a minimum of 500+ verified ratings is required before the Play Store recommendation algorithm begins actively surfacing the listing.</td>
       </tr>
       <tr>
         <td>7</td>
-        <td><b>Description generic — no keywords</b></td>
-        <td>Current description misses target keywords: "US number Pakistan", "business phone", "virtual number", "second number". Play Store uses these for search.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>SEO person: rewrite Play Store description with top 10 keywords in first 3 lines. Include country names (Pakistan, India, Bangladesh).</td>
+        <td><strong>Description Does Not Lead With Target Keywords</strong></td>
+        <td>The current Play Store description does not feature the search terms that high-intent users are typing: "US number Pakistan," "business phone," "virtual number," "second number," "Canada number," "freelancer phone." The first three lines of the description carry the highest algorithmic weight — these are currently generic.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Content and SEO teams to rewrite the Play Store description. Lead the first three sentences with the top 10 target keywords. Include country-specific references: Pakistan, India, Bangladesh. Maintain natural readability throughout — keyword stuffing will result in a Play Store policy violation.</td>
       </tr>
     </tbody>
   </table></div>
 
-  <!-- =================== BRAND CONFUSION =================== -->
-  <h2 style="color:#f97316">🔀 Brand Confusion — Multiple Apps, Multiple Domains</h2>
+  <!-- ── Brand Fragmentation ───────────────────────────────────────────────── -->
+  <h2 style="color:#f97316">Brand Fragmentation — Multiple Apps, Domains &amp; Legacy Identities</h2>
 
-  <div class="risk-box">🚨 <b>Critical discovery:</b> There are TWO different apps that users confuse with eFone. This is directly hurting downloads, reviews, and brand trust.</div>
+  <div class="audit-alert audit-alert--warning">
+    <strong>Critical Finding:</strong> Multiple digital entities — apps, domains, and email addresses — exist simultaneously under or adjacent to the eFone brand. This fragmentation is directly reducing download counts, inflating negative reviews, and undermining the brand consolidation effort. Each legacy touchpoint that remains live extends the problem.
+  </div>
 
   <div class="tbl-wrap"><table>
-    <thead><tr><th>Entity</th><th>Rating</th><th>Reviews</th><th>Problem</th></tr></thead>
+    <thead><tr><th>Entity</th><th>Rating</th><th>Reviews</th><th>Issue</th></tr></thead>
     <tbody>
-      <tr><td><b>efon.io</b> (International Calling)</td><td>4.4★</td><td>5,100+ reviews</td><td>Different company but similar name — users confuse it with eFone</td></tr>
-      <tr><td><b>efone.easytel</b> (Our App)</td><td>3.9★</td><td>83 reviews</td><td>Old bundle ID still shows "EasyTel" origin</td></tr>
-      <tr><td><b>efone.ca</b></td><td>—</td><td>—</td><td>Old domain — points to old app/brand, confuses organic search</td></tr>
-      <tr><td><b>myeasytel.com</b></td><td>—</td><td>—</td><td>Old brand in developer email — looks like different company</td></tr>
-      <tr style="background:#fef9c3"><td><b style="color:#92400e">Fix needed</b></td><td colspan="3">Clearly differentiate brand: all touchpoints = "eFone" only. Update all emails, Play Store developer info, App Store seller name consistently.</td></tr>
+      <tr><td><strong>efon.io</strong> (Third-Party App)</td><td>4.4 ★</td><td>5,100+</td><td>A separate company with a similar name. Users searching for "eFone" frequently encounter and download this competitor by mistake, resulting in lost installs and misdirected reviews.</td></tr>
+      <tr><td><strong>eFone via EasyTel Bundle ID</strong> (Our App)</td><td>3.9 ★</td><td>83</td><td>The legacy bundle identifier still surfaces "EasyTel" provenance in certain system and billing contexts, confusing users and contributing to negative reviews that reference the old brand name.</td></tr>
+      <tr><td><strong>efone.ca</strong></td><td>—</td><td>—</td><td>Outdated domain serving a different website and competing for eFone brand searches, fragmenting all organic traffic and brand authority.</td></tr>
+      <tr><td><strong>myeasytel.com</strong></td><td>—</td><td>—</td><td>Legacy brand domain appearing in developer contact fields across app store listings, presenting the company as a different entity to users who check developer details.</td></tr>
+      <tr style="background:#fef9c3"><td><strong style="color:#92400e">Required Action</strong></td><td colspan="3">Consolidate every user-facing identifier under the "eFone" brand exclusively. This includes: all app store developer names and contact emails, all billing system brand references, all support and transactional email domains, and all domain-level redirects. Brand fragmentation at this scale functions as an active barrier to trust, conversion, and growth.</td></tr>
     </tbody>
   </table></div>
 
-  <!-- =================== SOCIAL MEDIA =================== -->
-  <h2 style="color:#ef4444">📱 Instagram — 93 Posts · Only 34 Followers · CRITICAL FAILURE</h2>
+  <!-- ── Instagram ─────────────────────────────────────────────────────────── -->
+  <h2 style="color:#ef4444">Instagram (@efoneapp) — Organic Presence Audit: Zero Algorithmic Distribution</h2>
 
   <div class="ss-row">
     <div class="ss-item ss-bad">
       <img src="public/instagram-profile.png" alt="Instagram profile efoneapp">
-      <div class="ss-cap">🔴 @efoneapp — 93 posts, sirf 34 followers, only 3 following, generic bio</div>
+      <div class="ss-cap">CURRENT STATE — @efoneapp: 93 posts published, 34 followers, 3 accounts followed, generic bio with no value proposition</div>
     </div>
     <div class="ss-item ss-warn">
       <img src="public/instagram-content.png" alt="Instagram content grid">
-      <div class="ss-cap">🟠 Content grid — inconsistent design, mostly static posts, no Reels strategy</div>
+      <div class="ss-cap">CURRENT STATE — Content grid: inconsistent visual style, static posts only, no Reels presence</div>
     </div>
   </div>
 
-  <div class="risk-box">🚨 <b>Screenshot confirmed — @efoneapp:</b> 93 posts publish ho chuke hain lekin sirf 34 followers hain. Yeh worst possible ratio hai — bohot mehnat, zero result. Matlab: content strategy fail hai, account discovery nahi ho rahi, aur engagement zero hai. Yeh sirf "posting more" se nahi thikta — poora approach badalna hoga.</div>
+  <div class="ss-row">
+    <div class="ss-item ss-good">
+      <img src="public/ai-instagram-target.png" alt="Target Instagram profile design">
+      <div class="ss-cap">TARGET STATE — AI-generated reference: correct Instagram profile structure and content strategy for @efoneapp</div>
+    </div>
+  </div>
+
+  <div class="audit-alert audit-alert--critical">
+    <strong>Screenshot Verified — @efoneapp:</strong> 93 posts have been published to this account. The resulting follower count is 34. This is among the most damaging performance ratios in social media marketing — it indicates that substantial effort has produced zero audience growth. The root cause is not content volume but structural misalignment with how the Instagram algorithm works: no Reels, no community engagement, no audience targeting, and content that fails to address a specific user need. Publishing more static content will not improve this outcome. A complete strategic reset is required.
+  </div>
 
   <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:28%">Mistake Found (Screenshot Confirmed)</th><th style="width:33%">Evidence</th><th style="width:12%">Severity</th><th style="width:22%">Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue Identified</th><th style="width:33%">Evidence &amp; Impact</th><th style="width:12%">Severity</th><th style="width:22%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
         <td>1</td>
-        <td><b>🔴 34 followers with 93 posts — algo nahi utha raha</b></td>
-        <td>Instagram algorithm tab push karta hai jab: Reels hoon, hashtags correct hoon, engagement rate high ho, aur account new users ko reach kare. 93 posts + 34 followers = algorithm penalizing this account. Posts graveyard mein ja rahe hain.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>Content type switch to Reels (not static posts). Hashtag strategy overhaul. Engage with comments on competitor accounts. Collaborate with Pakistani tech/freelancer accounts for shoutouts.</td>
+        <td><strong>34 Followers Across 93 Posts — Algorithm Not Distributing Content</strong></td>
+        <td>Instagram's discovery algorithm distributes content based on Reels usage, engagement rate, follower-to-reach ratio, and content format alignment with current platform priorities. With 93 static posts and 34 followers, the account is receiving no algorithmic amplification. Posts are reaching zero non-followers.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Transition the primary content format to Reels immediately. Develop a hashtag research strategy targeting Pakistani freelancer and technology communities. Initiate engagement with relevant accounts in the target niche to build organic visibility and reciprocal follows.</td>
       </tr>
       <tr>
         <td>2</td>
-        <td><b>🔴 Bio generic — no hook, no value prop</b></td>
-        <td>Current bio: "All-in-One Calling App for Any Place, Any Time 📲 Available on iOS &amp; Android" — koi specific audience nahi, koi pain point nahi, koi reason to follow nahi. Generic = ignored.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>New bio: "🇺🇸 US/Canada number from Pakistan — $3.99/mo 📞 Call US clients like you're local ⬇️ Get your number" + link to /personal page. Clear, specific, value-first.</td>
+        <td><strong>Profile Bio — Generic, No Audience-Specific Value Proposition</strong></td>
+        <td>Current bio: "All-in-One Calling App for Any Place, Any Time. Available on iOS &amp; Android." This communicates nothing specific to the target audience. No pain point is addressed, no pricing is anchored, no call to action is present, and there is zero differentiation from any other generic VOIP application.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Revised bio: "US &amp; Canada number from Pakistan — $3.99/mo | Call your US clients as a local number | No contract, no SIM card | Get your number — link in bio." Every line must communicate a specific, tangible benefit to a Pakistani freelancer or SMB owner.</td>
       </tr>
       <tr>
         <td>3</td>
-        <td><b>🔴 Only 3 following — zero community building</b></td>
-        <td>Instagram growth requires engagement — follow, like, comment on relevant accounts. Following only 3 people means zero networking, zero discovery, zero community presence.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>Daily engagement: follow 20-30 relevant accounts (Pakistani freelancers, Upwork guides, VoIP accounts). Comment meaningfully on their posts. This drives organic follows back.</td>
+        <td><strong>Account Follows Only 3 Other Accounts</strong></td>
+        <td>Following only 3 accounts signals zero community participation to the Instagram algorithm. Organic growth at this stage requires active reciprocal engagement — following, commenting on, and interacting with relevant accounts consistently. An account that does not engage in the community receives no algorithmic amplification.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Daily engagement protocol: follow 20–30 relevant accounts per day (Pakistani freelancers, Upwork-focused communities, remote work accounts, tech-adjacent Pakistani creators). Leave meaningful comments on their content — not generic responses. This is the primary driver of early-stage organic follower growth.</td>
       </tr>
       <tr>
         <td>4</td>
-        <td><b>🟠 Inconsistent design — multiple visual styles</b></td>
-        <td>Screenshot mein grid dekho: purple posts, dark posts, light posts, cheap-looking posts, professional posts — sab alag alag. No cohesive brand. Users see inconsistency = not professional = unfollow.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Designer: create Instagram brand kit — 2-3 template styles only, consistent purple/white brand. Delete or archive off-brand posts. Quality over quantity.</td>
+        <td><strong>Visual Inconsistency Across the Content Grid</strong></td>
+        <td>The content grid displays multiple unrelated visual styles: purple-on-dark posts, light-background infographics, low-production holiday content, and professional product announcements — all without visual cohesion. Inconsistency signals an unprofessional presence to both users and the algorithm.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Designer to establish a strict Instagram brand kit: maximum two post templates, consistent purple and white color palette aligned to efone.app. Archive or remove all off-brand historical posts. Enforce the brand system for all future content without exception. Quality and consistency must take precedence over volume.</td>
       </tr>
       <tr>
         <td>5</td>
-        <td><b>🟠 Mostly static posts — no Reels</b></td>
-        <td>Grid mein mostly static graphics dikhe. Instagram 2024-2026 mein Reels ko 5-10x zyada organic reach deta hai vs static posts. Static posts sirf existing followers ko dikhte hain.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Minimum 3 Reels/week. Even 15-second screen recordings of app features = Reels. Add trending audio. This is the single biggest reach lever available.</td>
+        <td><strong>No Reels Published — The Primary Growth Format Is Entirely Unused</strong></td>
+        <td>Instagram's algorithm awards Reels 5 to 10 times more organic reach than static posts in 2025–2026. The account grid shows only static graphics. Without Reels, the account has self-imposed a 90%+ reach ceiling. Static posts reach only existing followers — which, in this case, is 34 people.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Publish a minimum of three Reels per week. Even 15-second screen recordings of core app features overlaid with trending audio qualify as Reels. This is the single highest-leverage action available to grow the account from its current baseline.</td>
       </tr>
       <tr>
         <td>6</td>
-        <td><b>🟠 Content not Pakistan-targeted</b></td>
-        <td>Posts like "Merry Christmas", "Happy New Year 2026" — yeh generic content hai jo specifically Pakistani freelancer audience ke liye relevant nahi. Target audience: Upwork/Fiverr freelancers who need US numbers.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Content pillars define karo: (1) US number kaise kaam karta hai, (2) Client stories, (3) Feature demos, (4) Pakistan freelancer tips. Seasonal posts minimum rakho.</td>
+        <td><strong>Content Not Targeted to the Core User Persona</strong></td>
+        <td>Published posts include generic seasonal content ("Merry Christmas," "Happy New Year") that does not address the target persona: Pakistani freelancers on Upwork and Fiverr who need a US number to work with international clients. The content strategy lacks defined audience pillars and a consistent purpose.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Define four content pillars and publish exclusively within them: (1) How a US number enables freelance income growth, (2) Real user success stories and testimonials, (3) App feature demonstrations, (4) Pakistani freelancer productivity and career tips. Remove generic and seasonal content from the publishing schedule entirely.</td>
       </tr>
       <tr>
         <td>7</td>
-        <td><b>🟡 No hashtag strategy visible</b></td>
-        <td>Posts mein hashtag usage inconsistent — kuch posts pe 30 hashtags, kuch pe zero. No research on which hashtags Pakistani freelancers/agency owners follow.</td>
-        <td style="color:#eab308;font-weight:700">🟡 Medium</td>
-        <td>Research top 15 hashtags: #UpworkPakistan #FreelancerPakistan #USNumber #VoIP #PakistaniFreelancer #RemoteWork #Fiverr etc. Use consistently on every post.</td>
+        <td><strong>No Researched Hashtag Strategy</strong></td>
+        <td>Analysis of published posts shows inconsistent hashtag usage: some posts carry 30 hashtags with no research basis, others have none. Hashtag selection without audience and niche research results in reaching irrelevant audiences — or no audience at all.</td>
+        <td><span class="sev-badge sev-med">Medium · P2</span></td>
+        <td>Research and establish a core hashtag set of 15 validated tags. Recommended starting list: #UpworkPakistan #FreelancerPakistan #RemoteWorkPakistan #VirtualNumber #USNumber #BusinessPhone #PakistaniFreelancer #Fiverr #Upwork #VoIP. Apply this set consistently to every post published.</td>
       </tr>
     </tbody>
   </table></div>
 
-  <h2 style="color:#eab308">💼 LinkedIn — Inactive Since September 2025</h2>
+  <!-- ── LinkedIn ───────────────────────────────────────────────────────────── -->
+  <h2 style="color:#eab308">LinkedIn — Inactive Channel: September 2025 to Present</h2>
   <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:28%">Mistake</th><th style="width:33%">Evidence</th><th style="width:12%">Severity</th><th style="width:22%">Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue</th><th style="width:33%">Evidence</th><th style="width:12%">Severity</th><th style="width:22%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
         <td>1</td>
-        <td><b>Last post: September 2025 — 10 months gap</b></td>
-        <td>LinkedIn page practically dead. B2B audience (agency owners, BPO managers) checks LinkedIn — dead page = company not active = trust lost.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 P0</td>
-        <td>Restart LinkedIn immediately — 3 posts/week. Assign to content writer. Business Phone content perfect hai LinkedIn ke liye.</td>
+        <td><strong>No Content Published Since September 2025 — 10-Month Gap</strong></td>
+        <td>The LinkedIn company page shows zero publishing activity for approximately 10 months. The primary B2B audience for the Business Phone product — agency founders, BPO operations managers, enterprise HR teams — uses LinkedIn as a primary discovery and credibility platform. A dormant page signals either company inactivity or disengagement from the B2B market.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Resume LinkedIn publishing immediately with a minimum of three posts per week. Assign ownership to the Content Writer. The Business Phone product launch is a natural, high-quality content anchor for the channel revival — lead with it.</td>
       </tr>
       <tr>
         <td>2</td>
-        <td><b>870 followers, −0.3% monthly decline</b></td>
-        <td>Followers actually shrinking. Dead page = unfollows over time.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Active posting + connect with 20 relevant people/week (Pakistani agency founders, BPO ops managers).</td>
+        <td><strong>870 Followers — Active Monthly Decline</strong></td>
+        <td>Follower count is declining at approximately -0.3% per month. An inactive page consistently loses followers over time. A declining follower count further reduces post reach due to LinkedIn's engagement-weighted algorithm.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Combine active publishing with a structured connection-building protocol: connect with 20 relevant professionals per week — Pakistani agency founders, BPO operations managers, enterprise HR leads, and remote-work advocates. Personalized connection requests significantly improve acceptance rates.</td>
       </tr>
       <tr>
         <td>3</td>
-        <td><b>No TikTok / YouTube Shorts</b></td>
-        <td>Fastest growing in Pakistan — zero presence. Reels bana hi rahe ho — cross-post karo.</td>
-        <td style="color:#eab308;font-weight:700">🟡 Medium</td>
-        <td>Cross-post all Instagram Reels to TikTok + YouTube Shorts. Zero extra work, 3x reach potential.</td>
+        <td><strong>No Presence on TikTok or YouTube Shorts</strong></td>
+        <td>Both platforms represent the highest available organic reach in Pakistan's digital landscape for a consumer and SMB product at this stage. Cross-posting Instagram Reels to TikTok and YouTube Shorts requires no additional content production — only minor format adjustments.</td>
+        <td><span class="sev-badge sev-med">Medium · P2</span></td>
+        <td>Establish a cross-posting workflow: every Instagram Reel is simultaneously uploaded to TikTok and YouTube Shorts within 24 hours of publication. Estimated additional effort per Reel: 30 minutes. Potential reach multiplier: 3x with zero incremental content cost.</td>
       </tr>
     </tbody>
   </table></div>
 
-  <!-- =================== WEBSITE =================== -->
-  <h2 style="color:#eab308">🌐 Website — Low Traffic &amp; Declining</h2>
+  <!-- ── Website ────────────────────────────────────────────────────────────── -->
+  <h2 style="color:#eab308">Website (efone.app) — Traffic Audit: Declining Organic Visibility</h2>
 
   <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:25%">Mistake Found</th><th style="width:35%">Detail / Evidence</th><th style="width:15%">Severity</th><th style="width:20%">Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:25%">Issue Identified</th><th style="width:35%">Evidence &amp; Impact</th><th style="width:15%">Severity</th><th style="width:20%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
         <td>1</td>
-        <td><b>Only 1,967 monthly visits</b></td>
-        <td>Website traffic extremely low. Monthly decline −13.3%. Yearly decline −6%. The site is getting less visible over time.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 Critical</td>
-        <td>SEO content strategy: 8 blogs/mo for Personal + 8 for Business. Each blog = 200-500 new monthly visitors when ranked.</td>
+        <td><strong>1,967 Monthly Visits — Active Decline</strong></td>
+        <td>Monthly traffic stands at 1,967 visits with a -13.3% month-over-month decline and a -6% year-over-year decline. The site is losing search visibility consistently. At this trajectory, organic reach will continue to contract without a deliberate, sustained content and SEO intervention.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Implement a structured content strategy: publish a minimum of 8 SEO-optimized articles per month for the Personal product and 8 for the Business Phone product. Each ranked article is projected to deliver 200–500 incremental monthly visitors once indexed and ranking.</td>
       </tr>
       <tr>
         <td>2</td>
-        <td><b>Business vs Personal homepage conflict</b></td>
-        <td>Homepage leads with Business/Enterprise messaging. Target Personal audience (freelancers) don't see themselves — they bounce. This directly kills paid ad conversion.</td>
-        <td style="color:#ef4444;font-weight:700">🔴 Critical</td>
-        <td>/personal separate landing page create karo. Paid ads → /personal only. Homepage can stay business-focused.</td>
+        <td><strong>Homepage Messaging Misaligned With Personal Audience</strong></td>
+        <td>The homepage leads with enterprise and business-focused positioning. The primary Personal audience — Pakistani freelancers seeking a US number — does not recognize themselves in the messaging and exits without converting. This compounds the problem: paid advertising directed to the homepage produces below-average conversion for the Personal product.</td>
+        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
+        <td>Create a dedicated /personal landing page optimized for the freelancer persona. Direct all Personal product paid advertising campaigns to /personal exclusively — never to the homepage. The homepage may retain its enterprise and business focus.</td>
       </tr>
       <tr>
         <td>3</td>
-        <td><b>1.2 pages per visit — no engagement</b></td>
-        <td>Average user sees 1.2 pages then leaves. No internal linking, no content depth keeping users on site.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Add related posts to blogs, comparison tables with internal links, feature pages linking to each other.</td>
+        <td><strong>Average 1.2 Pages Per Session — No Content Depth or Engagement</strong></td>
+        <td>Users view an average of 1.2 pages before exiting. This indicates a near-complete absence of internal linking, content journeys, or editorial depth that encourages site exploration. The site functions as a static brochure rather than a conversion engine.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Add contextual internal links to all blog articles pointing to relevant feature pages. Implement structured comparison tables linking to the pricing page. Build content clusters: each pillar page (US Number, Business Phone, VoIP) links to 4–6 supporting topic articles.</td>
       </tr>
       <tr>
         <td>4</td>
-        <td><b>Global rank #9.2 million — invisible</b></td>
-        <td>Alexa/SimilarWeb rank 9.2M means the site barely exists in Google's eyes. No domain authority built.</td>
-        <td style="color:#f97316;font-weight:700">🟠 High</td>
-        <td>Backlink building: Product Hunt listing, directory submissions (AlternativeTo, SaasHub), guest posts on tech blogs.</td>
+        <td><strong>Global Rank Approximately 9.2 Million — Minimal Domain Authority</strong></td>
+        <td>A global rank in the 9-million range indicates the domain carries minimal authority in Google's ranking model. Without established domain authority, even well-written, keyword-optimized content will fail to rank competitively for high-intent search terms.</td>
+        <td><span class="sev-badge sev-high">High · P1</span></td>
+        <td>Initiate a structured backlink acquisition program: submit the product to Product Hunt, AlternativeTo, SaaSHub, and relevant software and tech directories. Develop a guest posting strategy targeting Pakistani tech, freelancing, and startup publications. Each high-quality backlink directly increases domain authority and improves ranking capacity across all target keywords.</td>
       </tr>
     </tbody>
   </table></div>
 
-  <!-- =================== PRIORITY FIX LIST =================== -->
-  <h2>🎯 Priority Fix List — Verified From Screenshots</h2>
+  <!-- ── Priority Action List ──────────────────────────────────────────────── -->
+  <h2>Consolidated Priority Action List — Screenshot Verified</h2>
   <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:8%">Priority</th><th style="width:30%">Fix</th><th style="width:17%">Who</th><th style="width:13%">Time</th><th style="width:32%">Impact</th></tr></thead>
+    <thead><tr><th style="width:8%">Priority</th><th style="width:30%">Action Item</th><th style="width:17%">Owner</th><th style="width:13%">Estimate</th><th style="width:32%">Business Impact</th></tr></thead>
     <tbody>
       <tr style="background:#fff5f5">
-        <td><b style="color:#ef4444">P0 — TODAY</b></td>
-        <td>efone.ca → efone.app 301 redirect (DNS level)</td>
+        <td><strong style="color:#ef4444">P0 — Today</strong></td>
+        <td>Configure 301 redirect: efone.ca → efone.app at the DNS level</td>
         <td>Developer / Admin</td>
-        <td>15 min</td>
-        <td>Stop losing users to broken insecure old site. SSL warning remove hoti hai instantly.</td>
+        <td>15 minutes</td>
+        <td>Eliminates the "Not Secure" user experience, removes the duplicate brand, and consolidates all efone.ca traffic to the correct website immediately.</td>
       </tr>
       <tr style="background:#fff5f5">
-        <td><b style="color:#ef4444">P0 — TODAY</b></td>
-        <td>Reply to "VERY BAD CSR" billing review on Play Store</td>
-        <td>Founder / Support</td>
+        <td><strong style="color:#ef4444">P0 — Today</strong></td>
+        <td>Post a professional developer response to the billing complaint on Google Play</td>
+        <td>Founder / Customer Success</td>
         <td>1 hour</td>
-        <td>Trust recovery. Currently most visible negative signal on Play Store.</td>
+        <td>Trust recovery on the highest-visibility negative signal in the Play Store listing. Each day without a response extends the reputational damage.</td>
       </tr>
       <tr style="background:#fff5f5">
-        <td><b style="color:#ef4444">P0 — THIS WEEK</b></td>
-        <td>In-app review prompt (after 3rd successful call)</td>
+        <td><strong style="color:#ef4444">P0 — This Week</strong></td>
+        <td>Implement in-app review prompt (trigger: after the user's third successful call)</td>
         <td>Developer</td>
         <td>1 day</td>
-        <td>App Store 1 rating → 50+ reviews in 30 days. Biggest single lever for ASO.</td>
+        <td>Moves the App Store rating from 1 to a projected 50+ reviews within 30 days. The single most impactful ASO action available at this stage.</td>
       </tr>
       <tr style="background:#fff5f5">
-        <td><b style="color:#ef4444">P0 — THIS WEEK</b></td>
-        <td>Fix incoming call bug (1 ring → voicemail)</td>
+        <td><strong style="color:#ef4444">P0 — This Week</strong></td>
+        <td>Resolve the incoming call drop bug (1 ring → voicemail redirect)</td>
         <td>Developer</td>
         <td>Sprint P1</td>
-        <td>Removes top Play Store complaint. Churn reduction. Real product improvement.</td>
+        <td>Removes the top product complaint in Play Store reviews. Directly reduces churn among active users. A real product improvement with a measurable retention impact.</td>
       </tr>
       <tr style="background:#fff5f5">
-        <td><b style="color:#ef4444">P0 — THIS WEEK</b></td>
-        <td>Instagram bio update: specific hook + value prop</td>
-        <td>Marketer</td>
-        <td>10 min</td>
-        <td>New bio = "US/Canada number $3.99 for Pakistani freelancers" — immediate positioning clarity.</td>
+        <td><strong style="color:#ef4444">P0 — This Week</strong></td>
+        <td>Update the Instagram bio: specific audience hook, pricing anchor, and CTA</td>
+        <td>Marketing</td>
+        <td>10 minutes</td>
+        <td>Every visitor to @efoneapp currently reads a bio with no reason to follow or click. A targeted, audience-specific bio immediately improves profile-to-follow and profile-to-link conversion.</td>
       </tr>
       <tr style="background:#fff7ed">
-        <td><b style="color:#f97316">P1 — WEEK 1</b></td>
-        <td>App Store: change listing to iPhone-primary (remove iPad focus)</td>
+        <td><strong style="color:#f97316">P1 — Week 1</strong></td>
+        <td>Set the App Store listing to iPhone-primary, remove iPad primary designation</td>
         <td>Developer</td>
         <td>2 hours</td>
-        <td>"Designed for iPad" label removes — iPhone CTR improves.</td>
+        <td>Removes the "Designed for iPad" label from the iPhone listing. Improves click-through rate for the primary device audience.</td>
       </tr>
       <tr style="background:#fff7ed">
-        <td><b style="color:#f97316">P1 — WEEK 1</b></td>
-        <td>App Store + Play Store: update title with keywords</td>
-        <td>SEO + Dev</td>
+        <td><strong style="color:#f97316">P1 — Week 1</strong></td>
+        <td>Update App Store and Play Store app titles with target search keywords</td>
+        <td>SEO + Developer</td>
         <td>1 hour</td>
-        <td>"eFone: US &amp; Canada Number" — search visibility immediate improvement.</td>
+        <td>Revised title "eFone: US &amp; Canada Number" produces an immediate improvement in search visibility for the primary user intent query across both stores.</td>
       </tr>
       <tr style="background:#fff7ed">
-        <td><b style="color:#f97316">P1 — WEEK 1</b></td>
-        <td>Reply to ALL App Store + Play Store reviews (good + bad)</td>
+        <td><strong style="color:#f97316">P1 — Week 1</strong></td>
+        <td>Respond to all existing App Store and Play Store reviews</td>
         <td>Content Writer</td>
         <td>3 hours</td>
-        <td>Algorithm signal + trust. Shows active company. Must be done for every review.</td>
+        <td>Active developer responses are an algorithmic signal to both stores. Directly improves trust score for prospective users reading reviews before downloading.</td>
       </tr>
       <tr style="background:#fff7ed">
-        <td><b style="color:#f97316">P1 — WEEK 1</b></td>
-        <td>Instagram: first 3 Reels publish (app demo style)</td>
-        <td>Marketer + Designer</td>
-        <td>2-3 days</td>
-        <td>Reels = only way to grow from 34 followers. Static posts not working.</td>
+        <td><strong style="color:#f97316">P1 — Week 1</strong></td>
+        <td>Publish the first 3 Instagram Reels in an app feature demonstration format</td>
+        <td>Marketing + Designer</td>
+        <td>2–3 days</td>
+        <td>Reels are the only available format for reaching non-followers organically on Instagram. This is the mandatory first step to breaking the current 34-follower ceiling.</td>
       </tr>
       <tr style="background:#fff7ed">
-        <td><b style="color:#f97316">P1 — WEEK 1</b></td>
-        <td>LinkedIn: resume posting immediately (3x/week)</td>
+        <td><strong style="color:#f97316">P1 — Week 1</strong></td>
+        <td>Resume LinkedIn publishing at a minimum cadence of 3 posts per week</td>
         <td>Content Writer</td>
         <td>Ongoing</td>
-        <td>B2B audience discovery. 10 months of silence = reputation damage.</td>
+        <td>B2B audience discovery for the Business Phone product. Ten months of silence is an active liability. Resuming publishing immediately signals company credibility to the enterprise and agency market.</td>
       </tr>
       <tr style="background:#fefce8">
-        <td><b style="color:#92400e">P2 — WEEK 2</b></td>
-        <td>Redesign App Store screenshots: 5 iPhone screens, show US number + pricing</td>
+        <td><strong style="color:#92400e">P2 — Week 2</strong></td>
+        <td>Redesign App Store screenshots: 5 iPhone-format screens featuring the US number and $3.99 pricing</td>
         <td>Designer</td>
-        <td>3-4 days</td>
-        <td>Current screenshots show "group call" (wrong feature). New screenshots = CTR +20-40%.</td>
+        <td>3–4 days</td>
+        <td>Current screenshots display "group call" — the wrong product feature. New screenshots representing the actual value proposition are projected to improve App Store CTR by 20–40%.</td>
       </tr>
       <tr style="background:#fefce8">
-        <td><b style="color:#92400e">P2 — WEEK 2</b></td>
-        <td>Rewrite Play Store description (keyword-rich first 3 lines)</td>
-        <td>Writer + SEO</td>
+        <td><strong style="color:#92400e">P2 — Week 2</strong></td>
+        <td>Rewrite the Play Store description with keyword-optimized first three lines</td>
+        <td>Content Writer + SEO</td>
         <td>2 hours</td>
-        <td>Play Store search ranking for "US number Pakistan", "business phone" etc.</td>
+        <td>Directly improves Play Store search ranking for "US number Pakistan," "business phone," and related high-intent queries. The description first-fold carries the highest text weight in Play Store ASO.</td>
       </tr>
       <tr style="background:#fefce8">
-        <td><b style="color:#92400e">P2 — WEEK 2</b></td>
-        <td>Instagram: follow 30 relevant accounts + daily engagement</td>
-        <td>Marketer</td>
+        <td><strong style="color:#92400e">P2 — Week 2</strong></td>
+        <td>Begin daily Instagram engagement: follow 30 relevant accounts per day and comment meaningfully</td>
+        <td>Marketing</td>
         <td>30 min/day</td>
-        <td>Community building. Only 3 following currently — algorithm not pushing content.</td>
+        <td>Community building from a zero base. The account currently follows 3 accounts. Algorithmic growth at this stage is entirely dependent on active reciprocal community engagement.</td>
       </tr>
       <tr style="background:#f0fdf4">
-        <td><b style="color:#15803d">P3 — WEEK 3+</b></td>
-        <td>Update all billing emails from EasyTel/myeasytel → eFone branding</td>
+        <td><strong style="color:#15803d">P3 — Week 3+</strong></td>
+        <td>Update all billing and backend communications from EasyTel / myeasytel.com to the eFone brand</td>
         <td>Developer / Admin</td>
         <td>1 day</td>
-        <td>Brand consistency. Reviews mention "EASYTEL" — old brand killing new brand trust.</td>
+        <td>Brand consistency across all user touchpoints. Legacy brand references in billing systems are confirmed as a source of Play Store complaints and user confusion.</td>
       </tr>
       <tr style="background:#f0fdf4">
-        <td><b style="color:#15803d">P3 — WEEK 3+</b></td>
-        <td>Remove "Contains Advertising" flag from App Store</td>
+        <td><strong style="color:#15803d">P3 — Week 3+</strong></td>
+        <td>Remove the "Contains Advertising" declaration from the App Store listing</td>
         <td>Developer</td>
-        <td>30 min</td>
-        <td>Trust improvement — users assume spam ads.</td>
+        <td>30 minutes</td>
+        <td>Removes a trust-reducing label from a paid subscription product. Users associate advertising labels with intrusive, ad-supported free apps — the opposite of the intended brand positioning.</td>
       </tr>
       <tr style="background:#f0fdf4">
-        <td><b style="color:#15803d">P3 — WEEK 3+</b></td>
-        <td>Cross-post all Reels to TikTok + YouTube Shorts</td>
-        <td>Marketer</td>
-        <td>30 min/reel</td>
-        <td>3x reach — zero extra content creation cost.</td>
+        <td><strong style="color:#15803d">P3 — Week 3+</strong></td>
+        <td>Cross-post all Instagram Reels to TikTok and YouTube Shorts</td>
+        <td>Marketing</td>
+        <td>30 min/Reel</td>
+        <td>Three times the potential reach with zero incremental content creation cost. Once the Reels workflow is established, cross-posting is a copy-paste operation with compounding long-term reach benefits.</td>
       </tr>
     </tbody>
   </table></div>
 
-  <div class="success-box">✅ <b>Screenshot audit complete.</b> efone.ca (SSL + old site), App Store (1 rating, iPad screenshots, wrong features), Play Store (CSR billing complaint mentioning EasyTel), Instagram (@efoneapp: 93 posts, 34 followers, generic bio, no Reels strategy) — sab documented. Yeh section team meetings mein reference karo.</div>
+  <div class="audit-alert audit-alert--success">
+    <strong>Audit Summary:</strong> This audit covers four primary digital channels: efone.ca (SSL failure and duplicate domain), App Store iOS listing (single rating, incorrect device targeting, wrong feature screenshots), Google Play Android listing (unanswered CSR complaint, legacy brand references, no developer activity since 2019), and Instagram (34 followers across 93 published posts, no Reels, generic bio, zero community engagement). All findings are verified against screenshots captured in July 2026. Each P0 action item should have an assigned owner and a confirmed completion date before this document is reviewed in the next team meeting.
+  </div>
 </section>
 
 <section id="executive" class="on">
@@ -1411,7 +1457,7 @@ tbody td b { color: var(--text); font-weight: 700; }
 
   <div class="grid2">
     <div class="swot-box swot-s">
-      <h3>✅ Strengths</h3>
+      <h3>Strengths</h3>
       <ul>
         <li>$3.99/mo — ~50% cheaper than nearest direct rival (2SIM at $7.99)</li>
         <li>One app: number + calls + SMS + voicemail + international calling</li>
@@ -1422,7 +1468,7 @@ tbody td b { color: var(--text); font-weight: 700; }
       </ul>
     </div>
     <div class="swot-box swot-w">
-      <h3>⚠ Weaknesses</h3>
+      <h3>Weaknesses</h3>
       <ul>
         <li>2 years, multiple marketers, no consistent revenue — messaging/targeting problem</li>
         <li>Website leads with Business/Enterprise ($29) — conflicts with Personal target</li>
@@ -1433,7 +1479,7 @@ tbody td b { color: var(--text); font-weight: 700; }
       </ul>
     </div>
     <div class="swot-box swot-o">
-      <h3>🚀 Opportunities</h3>
+      <h3>Opportunities</h3>
       <ul>
         <li><b>TextNow is banned in Pakistan</b> — real gap for a legal, ad-free paid alternative</li>
         <li>2SIM has only just started marketing — window before it locks the market</li>
@@ -1444,7 +1490,7 @@ tbody td b { color: var(--text); font-weight: 700; }
       </ul>
     </div>
     <div class="swot-box swot-t">
-      <h3>🔴 Threats</h3>
+      <h3>Threats</h3>
       <ul>
         <li><b>efon.io</b> — near-identical name, real install/search leak risk</li>
         <li>Well-funded players (OpenPhone/Quo) could enter South Asia on traction signal</li>
@@ -1488,10 +1534,10 @@ tbody td b { color: var(--text); font-weight: 700; }
 
   <h2>Supporting pillars</h2>
   <div class="grid2">
-    <div class="pillar-box"><h3>💰 Price</h3><p>Half the cost of 2SIM, cheaper than every paid alternative at every tier. Use "half the cost, same real number" — not "cheapest".</p></div>
-    <div class="pillar-box"><h3>⚡ Simplicity</h3><p>One app — number, calls, SMS, voicemail, international calling. No credit systems, no VPN required.</p></div>
-    <div class="pillar-box"><h3>✅ Legitimacy</h3><p>Transparent pricing, real reviews, no ads-supported compromise. No gray-market friction.</p></div>
-    <div class="pillar-box"><h3>🎯 Purpose-built for the region</h3><p>Speaks directly to Pakistani/Indian/Bangladeshi freelancers and e-commerce sellers — not generic US SMB messaging.</p></div>
+    <div class="pillar-box"><h3>Price</h3><p>Half the cost of 2SIM, cheaper than every paid alternative at every tier. Use "half the cost, same real number" — not "cheapest".</p></div>
+    <div class="pillar-box"><h3>Simplicity</h3><p>One app — number, calls, SMS, voicemail, international calling. No credit systems, no VPN required.</p></div>
+    <div class="pillar-box"><h3>Legitimacy</h3><p>Transparent pricing, real reviews, no ads-supported compromise. No gray-market friction.</p></div>
+    <div class="pillar-box"><h3>Purpose-Built for the Region</h3><p>Speaks directly to Pakistani/Indian/Bangladeshi freelancers and e-commerce sellers — not generic US SMB messaging.</p></div>
   </div>
 
   <h2>Message by audience</h2>
@@ -1958,13 +2004,13 @@ tbody td b { color: var(--text); font-weight: 700; }
      BUSINESS PHONE — SECTION 1: OVERVIEW + PLANS + ICPs
      ============================================================ -->
 <section id="business-overview">
-  <div class="sec-label" style="background:linear-gradient(135deg,#7c3aed22,#ec489922);color:#7c3aed;border-color:#7c3aed44;">🏢 Business Phone · 01</div>
+  <div class="sec-label" style="background:linear-gradient(135deg,#7c3aed22,#ec489922);color:#7c3aed;border-color:#7c3aed44;">Business Phone · 01</div>
   <h1>eFone Business — Overview, Plans &amp; Target Audience</h1>
-  <p class="lead">Ab sirf personal number nahi — poora US/Canada business phone system. No hardware, no IT team, $15/seat se shuru. Pakistan mein baith ke Fortune 500 jaisi company sound karo.</p>
+  <p class="lead">A complete US and Canada cloud business phone system — no hardware, no IT team, and no long-term contracts. Starting at $15 per seat per month, Pakistani agencies, BPOs, and startups can operate with a professional US communication stack from day one.</p>
 
   <div class="hero" style="background:linear-gradient(135deg,#f5f3ff,#fdf4ff);border-left-color:#7c3aed;">
     <b>"No PBX. No IT. No contracts. Just dial."</b><br>
-    Small teams se leke contact centers tak — eFone Business ek account pe cloud phone + AI help desk deta hai. OSMOW'S jaisi multi-location brand isi system pe chalti hai.
+    From small teams to full-scale contact centers — eFone Business provides cloud telephony and an AI help desk in a single account. Multi-location brands such as OSMOW'S run their entire phone operation on this platform.
   </div>
 
   <h2>Plans &amp; Pricing</h2>
@@ -1996,12 +2042,12 @@ tbody td b { color: var(--text); font-weight: 700; }
       </tbody>
     </table>
   </div>
-  <div class="success-box">💡 <b>Sweet spot for marketing: Business $29/seat</b> — phone + AI help desk bundled ek jagah. Competitor (RingCentral, Vonage) mein yeh dono alag tools hote hain jinka combined cost $80-120/user hota hai. eFone = 75% sasta.</div>
+  <div class="success-box"><b>Marketing Sweet Spot: Business Plan at $29/seat</b> — phone system and AI help desk bundled in a single subscription. Competitors such as RingCentral and Vonage require separate tools for each, with a combined cost of $80–$120 per user. eFone delivers both at up to 75% less.</div>
 
   <h2>Target Audiences (Business ICPs)</h2>
   <div class="icp-grid">
     <div class="icp-card">
-      <div class="icp-name">🏢 Freelancer Agencies (2–10 people)</div>
+      <div class="icp-name">Freelancer Agencies (2–10 People)</div>
       <div class="icp-detail"><b>Who:</b> Pakistani agencies doing US client work — design, dev, marketing, content</div>
       <div class="icp-detail"><b>Pain:</b> US clients ignore calls from Pakistani numbers. No professional reception system.</div>
       <div class="icp-detail"><b>Solution:</b> US number + auto-attendant = "press 1 for project manager" = instant credibility</div>
@@ -2009,7 +2055,7 @@ tbody td b { color: var(--text); font-weight: 700; }
       <div class="icp-detail"><b>Where to find:</b> LinkedIn, Upwork Agency profiles, Facebook groups</div>
     </div>
     <div class="icp-card">
-      <div class="icp-name">📞 BPO / Call Centers (10–50 seats)</div>
+      <div class="icp-name">BPO &amp; Call Centers (10–50 Seats)</div>
       <div class="icp-detail"><b>Who:</b> Pakistani call centers doing US/Canada outbound — sales, collections, support</div>
       <div class="icp-detail"><b>Pain:</b> Avaya/Cisco PBX hardware = $10,000+ setup cost, IT dependency</div>
       <div class="icp-detail"><b>Solution:</b> Cloud PBX — no hardware, setup in minutes, scale anytime</div>
@@ -2017,7 +2063,7 @@ tbody td b { color: var(--text); font-weight: 700; }
       <div class="icp-detail"><b>Where to find:</b> LinkedIn (Operations Manager, CEO), BPO Facebook groups</div>
     </div>
     <div class="icp-card">
-      <div class="icp-name">🛒 E-commerce Brands (US customers)</div>
+      <div class="icp-name">E-commerce Brands (US Customers)</div>
       <div class="icp-detail"><b>Who:</b> Pakistani brands selling to US — Shopify stores, Amazon sellers</div>
       <div class="icp-detail"><b>Pain:</b> No US support number. Customers don't trust "no phone support."</div>
       <div class="icp-detail"><b>Solution:</b> Starter $15 — US number + voicemail + call recording for support</div>
@@ -2025,23 +2071,23 @@ tbody td b { color: var(--text); font-weight: 700; }
       <div class="icp-detail"><b>Where to find:</b> Amazon Seller Facebook groups, Shopify Pakistan community</div>
     </div>
     <div class="icp-card">
-      <div class="icp-name">🏛 US LLC Owners in Pakistan</div>
+      <div class="icp-name">US LLC Owners Based in Pakistan</div>
       <div class="icp-detail"><b>Who:</b> Pakistanis with a US LLC who need a real US business presence</div>
-      <div class="icp-detail"><b>Pain:</b> LLC ke saath US number chahiye — banks, vendors, clients ke liye</div>
+      <div class="icp-detail"><b>Pain:</b> A US LLC requires a real US phone number for banks, vendors, and client-facing communications — Google Voice is not sufficient for this purpose.</div>
       <div class="icp-detail"><b>Solution:</b> Business number + IVR = real US office feel from Pakistan</div>
       <div class="icp-detail"><b>Plan:</b> Starter $15/seat — minimum spend, maximum credibility</div>
       <div class="icp-detail"><b>Where to find:</b> r/PakistaniEntrepreneurs, LinkedIn, YouTube comments</div>
     </div>
     <div class="icp-card">
-      <div class="icp-name">🍕 Multi-Location Businesses (OSMOW'S model)</div>
+      <div class="icp-name">Multi-Location Businesses (OSMOW'S Model)</div>
       <div class="icp-detail"><b>Who:</b> Restaurants, retail chains, clinics with multiple locations in Canada/US</div>
       <div class="icp-detail"><b>Pain:</b> Each location has separate phones, no central routing, no analytics</div>
       <div class="icp-detail"><b>Solution:</b> One eFone account, departments per location, central dashboard</div>
-      <div class="icp-detail"><b>Plan:</b> Contact Center $59 — OSMOW'S ka real case study use karo</div>
+      <div class="icp-detail"><b>Plan:</b> Contact Center $59 — use OSMOW'S as a real-world case study reference in sales and marketing materials.</div>
       <div class="icp-detail"><b>Where to find:</b> LinkedIn (multi-location owner/ops), restaurant industry groups</div>
     </div>
     <div class="icp-card">
-      <div class="icp-name">🚀 Remote-First Startups</div>
+      <div class="icp-name">Remote-First Startups</div>
       <div class="icp-detail"><b>Who:</b> Pakistan-based startups with remote team, US/Canadian clients</div>
       <div class="icp-detail"><b>Pain:</b> Team scattered, calls missed, no unified communication</div>
       <div class="icp-detail"><b>Solution:</b> Business $29 — extensions + routing + AI helpdesk in one</div>
@@ -2063,16 +2109,16 @@ tbody td b { color: var(--text); font-weight: 700; }
       </tbody>
     </table>
   </div>
-  <div class="risk-box">⚠️ <b>Coming Soon items:</b> Business plan page, international numbers, desk phone adapter — market these as "coming soon" to build waitlist. Don't promise delivery dates.</div>
+  <div class="audit-alert audit-alert--warning"><strong>Upcoming Features — Handle With Care:</strong> The dedicated Business plan page, international numbers, and desk phone adapter are not yet live. Position these as "coming soon" in all marketing to build a waitlist. Do not commit to specific delivery dates in any public-facing content.</div>
 </section>
 
 <!-- ============================================================
      BUSINESS PHONE — SECTION 2: FEATURES BREAKDOWN
      ============================================================ -->
 <section id="business-features">
-  <div class="sec-label" style="background:linear-gradient(135deg,#7c3aed22,#ec489922);color:#7c3aed;border-color:#7c3aed44;">🏢 Business Phone · 02</div>
-  <h1>Features Breakdown — Kya Sell Kar Rahe Hain</h1>
-  <p class="lead">7 core features jo team ko clearly samajhni hain — kya hai, kaise kaam karta hai, aur customer ka kya faida. Yahi messaging content, reels, aur ads mein jayegi.</p>
+  <div class="sec-label" style="background:linear-gradient(135deg,#7c3aed22,#ec489922);color:#7c3aed;border-color:#7c3aed44;">Business Phone · 02</div>
+  <h1>Features Breakdown — What We Are Selling and Why It Matters</h1>
+  <p class="lead">Seven core product features the team must understand clearly — what each feature is, how it works, and the direct business value it delivers to the customer. This is the foundational messaging for all content, Reels, and advertising campaigns.</p>
 
   <div class="stat-row">
     <div class="stat-card"><span class="sv">7</span><span class="sl">Core product features</span></div>
@@ -2083,65 +2129,65 @@ tbody td b { color: var(--text); font-weight: 700; }
 
   <h2>1. Departments Management</h2>
   <div class="tbl-wrap"><table><tbody>
-    <tr><td style="width:30%"><b>Kya hai</b></td><td>Company ke andar alag-alag departments banao — Sales, Support, Billing, Tech. Har department ka apna call routing.</td></tr>
-    <tr><td><b>Kaise kaam karta hai</b></td><td>Customer call → IVR: "Press 1 Sales, Press 2 Support" → seedha usi department ke agents ko route hota hai</td></tr>
-    <tr><td><b>Content angle</b></td><td>"5 logo ki agency ne Fortune 500 ka reception system set kiya — 60 seconds mein" (Reel)</td></tr>
-    <tr><td><b>Customer faida</b></td><td>Professional image, no misdirected calls, small team = big company feel</td></tr>
+    <tr><td style="width:30%"><b>What it is</b></td><td>Create separate departments within the account — Sales, Support, Billing, Technical. Each department has its own dedicated call routing rules.</td></tr>
+    <tr><td><b>How it works</b></td><td>Incoming call → IVR: "Press 1 for Sales, Press 2 for Support" → routes directly to that department's assigned agents.</td></tr>
+    <tr><td><b>Content Angle</b></td><td>"A 5-person agency set up a Fortune 500-level reception system in 60 seconds." (Reel)</td></tr>
+    <tr><td><b>Customer Value</b></td><td>Professional brand image, zero misdirected calls, small team operates with enterprise-grade reception.</td></tr>
   </tbody></table></div>
 
   <h2>2. Teams &amp; Agents</h2>
   <div class="tbl-wrap"><table><tbody>
-    <tr><td style="width:30%"><b>Kya hai</b></td><td>Agents = call receive karne wale team members. Teams = grouped agents. Har agent ka apna extension (101, 102).</td></tr>
-    <tr><td><b>Kaise kaam karta hai</b></td><td>Supervisor live call sun sakta hai, whisper coaching kar sakta hai (agent sune, customer nahi), barge in bhi kar sakta hai</td></tr>
-    <tr><td><b>Content angle</b></td><td>"Apni remote team ko real-time coach karo — bina ek jagah baithe" (LinkedIn post)</td></tr>
-    <tr><td><b>Customer faida</b></td><td>Remote team management, live quality control, easy training</td></tr>
+    <tr><td style="width:30%"><b>What it is</b></td><td>Agents are the team members who receive calls. Teams are groups of agents. Every agent has an assigned extension (101, 102, etc.).</td></tr>
+    <tr><td><b>How it works</b></td><td>Supervisors can listen to live calls, use whisper coaching (the agent hears the coach but the customer does not), or barge into the call when required.</td></tr>
+    <tr><td><b>Content Angle</b></td><td>"Coach your remote team in real time — without being in the same room." (LinkedIn post)</td></tr>
+    <tr><td><b>Customer Value</b></td><td>Remote team management, live quality assurance, and structured on-the-job training.</td></tr>
   </tbody></table></div>
 
   <h2>3. Branding &amp; Custom Greetings</h2>
   <div class="tbl-wrap"><table><tbody>
-    <tr><td style="width:30%"><b>Kya hai</b></td><td>Apni awaaz mein custom greeting, business hours settings, caller ID mein company name</td></tr>
-    <tr><td><b>Kaise kaam karta hai</b></td><td>Record karo: "Welcome to XYZ Company!" → automatically play hoti hai incoming calls pe. After hours → voicemail auto</td></tr>
-    <tr><td><b>Content angle</b></td><td>"Pehli ring pe hi customer ko pata chal gaya — yeh professional hai" (post)</td></tr>
-    <tr><td><b>Customer faida</b></td><td>Instant brand trust, no more "hello?" answering — systematic reception</td></tr>
+    <tr><td style="width:30%"><b>What it is</b></td><td>A custom recorded greeting in your own voice, configurable business hours, and the company name displayed in the caller ID of all outgoing calls.</td></tr>
+    <tr><td><b>How it works</b></td><td>Record a greeting: "Welcome to XYZ Company!" → plays automatically on every incoming call. Outside business hours → automatically routes to voicemail.</td></tr>
+    <tr><td><b>Content Angle</b></td><td>"From the first ring, the customer knows they're dealing with a professional business." (post)</td></tr>
+    <tr><td><b>Customer Value</b></td><td>Immediate brand credibility — eliminates informal "hello?" call answering and replaces it with a consistent, professional reception experience.</td></tr>
   </tbody></table></div>
 
   <h2>4. Phone Number Purchase &amp; Assignment</h2>
   <div class="tbl-wrap"><table><tbody>
-    <tr><td style="width:30%"><b>Kya hai</b></td><td>US/Canada local, toll-free, ya vanity numbers khareedna. Existing number FREE port karna. Numbers departments/agents ko assign karna.</td></tr>
-    <tr><td><b>Kaise kaam karta hai</b></td><td>+1 800 = main line (IVR) → +1 647 = Sales → +1 416 = Agent Ahmed. Time-based routing: 9-5 Sales, 5pm+ voicemail</td></tr>
-    <tr><td><b>Content angle</b></td><td>"Pakistan mein baith ke real US toll-free number — $4.50" (post/reel)</td></tr>
-    <tr><td><b>Customer faida</b></td><td>No missed calls, professional routing, scalable (add agent = assign number)</td></tr>
+    <tr><td style="width:30%"><b>What it is</b></td><td>Purchase US or Canada local, toll-free, or vanity numbers instantly. Port an existing number at no charge. Assign numbers to specific departments or individual agents.</td></tr>
+    <tr><td><b>How it works</b></td><td>+1 800 = main line (IVR) → +1 647 = Sales department → +1 416 = individual agent. Time-based routing: 9am–5pm routes to Sales; after 5pm routes to voicemail automatically.</td></tr>
+    <tr><td><b>Content Angle</b></td><td>"A real US toll-free number from Pakistan — for $4.50/month." (post / Reel)</td></tr>
+    <tr><td><b>Customer Value</b></td><td>Zero missed calls, professional multi-number routing, fully scalable — adding an agent takes under a minute and requires no hardware.</td></tr>
   </tbody></table></div>
 
   <h2>5. Support System — Calls + Emails + WhatsApp + Tickets</h2>
   <div class="tbl-wrap"><table>
-    <thead><tr><th>Channel</th><th>Kya hota hai</th><th>Customer faida</th></tr></thead>
+    <thead><tr><th>Channel</th><th>How It Works</th><th>Customer Value</th></tr></thead>
     <tbody>
-      <tr><td><b>📞 Calls</b></td><td>HD calling, IVR, call queues, recording, voicemail-to-email, AI transcription</td><td>No missed calls, quality log, automatic notes</td></tr>
-      <tr><td><b>📧 Emails → Tickets</b></td><td>Customer email → automatically ticket banta hai → agent reply → customer ko auto-update</td><td>No email lost, tracked resolution, team inbox</td></tr>
-      <tr><td><b>💬 WhatsApp/Chat</b></td><td>AI chat widget on website → 74% questions AI khud solve → baqi auto-ticket</td><td>24/7 support without hiring night staff</td></tr>
-      <tr><td><b>🎫 Manual Ticket</b></td><td>Agent phone pe baat kare → khud ticket create kare → status tracked</td><td>Nothing falls through cracks</td></tr>
-      <tr><td><b>🤖 AI Auto-resolve</b></td><td>74% queries AI handles. Avg resolve: 4 min. CSAT: 4.8/5</td><td>Staff cost bachta hai, customer happier</td></tr>
+      <tr><td><b>Calls</b></td><td>HD calling, IVR, call queues, recording, voicemail-to-email, AI transcription</td><td>No missed calls, quality log, automatic notes</td></tr>
+      <tr><td><b>Email → Tickets</b></td><td>Customer email → automatically creates a support ticket → agent replies → customer receives an automatic status update</td><td>No email lost, every issue tracked to resolution, unified team inbox</td></tr>
+      <tr><td><b>WhatsApp / Web Chat</b></td><td>AI chat widget on the website → 74% of questions resolved by AI automatically → remaining queries auto-converted to tickets for agent follow-up</td><td>24/7 customer support without additional headcount</td></tr>
+      <tr><td><b>Manual Ticket</b></td><td>Agent handles a call → manually creates a ticket with full notes → status tracked through to resolution</td><td>Nothing falls through the cracks — every interaction is logged</td></tr>
+      <tr><td><b>AI Auto-Resolution</b></td><td>74% of queries handled and closed by AI. Average resolution time: 4 minutes. Customer satisfaction score: 4.8/5.</td><td>Reduces support staffing costs; customers receive faster resolutions.</td></tr>
     </tbody>
   </table></div>
 
   <h2>6. AI Help Desk — EasySupport (Biggest USP)</h2>
   <div class="hero" style="background:linear-gradient(135deg,#f5f3ff,#fdf4ff);border-left-color:#7c3aed;">
-    <b>EasySupport = $29 Business plan mein bundled.</b> Competitor mein yeh alag tool hai — $40-60/user extra. eFone mein free milta hai.<br><br>
-    AI chat widget → auto ticket → auto ETA update → unified inbox (calls + tickets ek jagah). 74% queries agent ke bina solve. Avg resolve time 4 minutes. CSAT 4.8/5.
+    <b>EasySupport is included in the $29 Business plan at no additional cost.</b> Competing platforms charge $40–$60 per user as a separate tool for this functionality. With eFone, it is fully bundled.<br><br>
+    AI chat widget → automatic ticket creation → automatic ETA updates → unified inbox consolidating calls and tickets in one view. 74% of queries resolved without agent involvement. Average resolution time: 4 minutes. Customer satisfaction score: 4.8/5.
   </div>
   <div class="tbl-wrap"><table><tbody>
-    <tr><td style="width:30%"><b>Content angle</b></td><td>"Hum roz 40+ customer questions handle karte hain — sirf 1 support agent se. Yeh hai kaise." (LinkedIn case study)</td></tr>
-    <tr><td><b>Reel angle</b></td><td>"AI ne 74% tickets khud close kar diye — mujhe uthna bhi nahi pada" (screen recording)</td></tr>
+    <tr><td style="width:30%"><b>Content Angle</b></td><td>"We handle 40+ customer queries per day with a single support agent. Here is how." (LinkedIn case study)</td></tr>
+    <tr><td><b>Reel Angle</b></td><td>"AI closed 74% of our tickets without me touching a single one." (screen recording with voiceover)</td></tr>
     <tr><td><b>Blog angle</b></td><td>"How to Run a 24/7 Support Team Without Hiring Night Staff" (SEO target)</td></tr>
   </tbody></table></div>
 
   <h2>7. Contact Center (Enterprise Scale)</h2>
   <div class="tbl-wrap"><table><tbody>
-    <tr><td style="width:30%"><b>Kya hai</b></td><td>$59/seat — inbound queues, live agent routing, supervisor dashboards, AI voice agent, advanced analytics</td></tr>
+    <tr><td style="width:30%"><b>What it is</b></td><td>$59 per seat — inbound call queues, live agent routing, supervisor dashboards, AI voice agent for call deflection, and advanced analytics.</td></tr>
     <tr><td><b>Who needs it</b></td><td>BPOs (10-50 seats), multi-location businesses, large support teams</td></tr>
-    <tr><td><b>Content angle</b></td><td>"OSMOW'S — Canada ki multi-location chain — isi system pe chalti hai" (case study post)</td></tr>
-    <tr><td><b>Customer faida</b></td><td>Avaya/Cisco hardware throw out karo — cloud mein shift karo, 70% cost save karo</td></tr>
+    <tr><td><b>Content Angle</b></td><td>"OSMOW'S — a multi-location Canadian restaurant chain — runs their entire phone operation on this system." (case study post)</td></tr>
+    <tr><td><b>Customer Value</b></td><td>Replace Avaya or Cisco on-premise hardware with a cloud-based system — with up to 70% reduction in total communication infrastructure cost.</td></tr>
   </tbody></table></div>
 </section>
 
@@ -2149,11 +2195,11 @@ tbody td b { color: var(--text); font-weight: 700; }
      BUSINESS PHONE — SECTION 3: GO-TO-MARKET PLAN
      ============================================================ -->
 <section id="business-go2market">
-  <div class="sec-label" style="background:linear-gradient(135deg,#7c3aed22,#ec489922);color:#7c3aed;border-color:#7c3aed44;">🏢 Business Phone · 03</div>
+  <div class="sec-label" style="background:linear-gradient(135deg,#7c3aed22,#ec489922);color:#7c3aed;border-color:#7c3aed44;">Business Phone · 03</div>
   <h1>Business Phone — Go-to-Market Plan</h1>
-  <p class="lead">Personal se alag audience, alag content, alag ads. B2B funnel slower hoti hai lekin LTV (lifetime value) bohot zyada hoti hai — ek BPO = $590-2,950/mo vs Personal ka $4-15/mo.</p>
+  <p class="lead">The Business Phone product requires a distinct audience, content strategy, and advertising approach from the Personal product. The B2B sales cycle is longer, but lifetime value is substantially higher — a single BPO client represents $590–$2,950 per month versus $4–$15 per month for a Personal subscriber.</p>
 
-  <div class="risk-box">🚧 <b>Prerequisite:</b> /business landing page live hona chahiye pehle. Current site ka Business page "coming soon" indicate karta hai. Yeh fix hone ke baad hi ads aur content push karo.</div>
+  <div class="audit-alert audit-alert--warning"><strong>Prerequisite:</strong> The dedicated /business landing page must be live before any paid advertising or content-driven traffic is directed toward the Business Phone product. The current site signals "coming soon" for this page. Do not push traffic until this is resolved.</div>
 
   <h2>Messaging Framework</h2>
   <div class="tbl-wrap"><table>
@@ -2244,7 +2290,7 @@ tbody td b { color: var(--text); font-weight: 700; }
     </tbody>
   </table></div>
 
-  <div class="success-box">💡 <b>B2B funnel is slower but worth it:</b> Personal = $4-15/user/mo. Business = $15-59/seat/mo × multiple seats. One BPO with 20 agents = $1,180/mo vs one personal user = $4/mo. Conversion takes longer but LTV is 50-100x higher.</div>
+  <div class="success-box"><b>B2B funnel is slower but worth it:</b> Personal = $4-15/user/mo. Business = $15-59/seat/mo × multiple seats. One BPO with 20 agents = $1,180/mo vs one personal user = $4/mo. Conversion takes longer but LTV is 50-100x higher.</div>
 
   <h2>90-Day Business Phone Roadmap</h2>
   <div class="timeline-row">
@@ -2291,7 +2337,7 @@ tbody td b { color: var(--text); font-weight: 700; }
      BUSINESS PHONE — SECTION 4: GOALS & KPIs
      ============================================================ -->
 <section id="business-kpis">
-  <div class="sec-label" style="background:linear-gradient(135deg,#7c3aed22,#ec489922);color:#7c3aed;border-color:#7c3aed44;">🏢 Business Phone · 04</div>
+  <div class="sec-label" style="background:linear-gradient(135deg,#7c3aed22,#ec489922);color:#7c3aed;border-color:#7c3aed44;">Business Phone · 04</div>
   <h1>Business Phone — Goals &amp; KPIs</h1>
   <p class="lead">Business funnel is B2B — slower conversion, higher LTV. Different metrics from Personal plan.</p>
 
@@ -2382,7 +2428,7 @@ tbody td b { color: var(--text); font-weight: 700; }
 <section id="content-cal">
   <div class="sec-label">Content Calendar</div>
   <h1>Content Calendar</h1>
-  <p class="lead">Har task jo week number ke saath add kiya gaya — ek jagah sab dikhai dega.</p>
+  <p class="lead">All tasks assigned a week number are displayed here in a single consolidated view.</p>
 
   <div class="cal-filter">
     <button class="cal-pill active" data-role="all">All Teams</button>
@@ -2469,23 +2515,23 @@ tbody td b { color: var(--text); font-weight: 700; }
   <p class="lead">5 critical issues carried throughout this strategy — fix these first, before scaling anything.</p>
 
   <div class="flag-item">
-    <h3>🔴 Flag 1 — Website / Messaging Conflict</h3>
+    <h3>Flag 1 — Website / Messaging Conflict</h3>
     <p>efone.app homepage currently leads with Business/Enterprise messaging ($29/user) — must be fixed before Personal campaigns scale. All Personal traffic must land on /personal or a dedicated page with $3.99 framing.</p>
   </div>
   <div class="flag-item">
-    <h3>🟡 Flag 2 — Brand Confusion Risk (efon.io)</h3>
+    <h3>Flag 2 — Brand Confusion Risk (efon.io)</h3>
     <p>An unrelated competitor with a near-identical name. Real risk of installs and searches leaking to them. Fix in ASO title ("eFone.app — Official"), screenshots, and bio copy across all platforms.</p>
   </div>
   <div class="flag-item">
-    <h3>🟢 Flag 3 — efone.ca = Same Company</h3>
+    <h3>Flag 3 — efone.ca: Same Company, Different Domain</h3>
     <p>Confirmed as the older domain for the same company. Can be leveraged for backlink value and SEO domain history. No risk — leverage it.</p>
   </div>
   <div class="flag-item">
-    <h3>🔵 Flag 4 — The Real Broken Link is Install → Purchase</h3>
+    <h3>Flag 4 — The Real Broken Link: Install to Purchase Conversion</h3>
     <p>Awareness → Install is working (5,000+ installs). The 2-year revenue problem is almost certainly at the Install → Purchase stage — messaging conflict at purchase screen, no trust signals, no clear value at the decision point. This is what this strategy fixes first.</p>
   </div>
   <div class="flag-item">
-    <h3>🟣 Flag 5 — No Quarterly / Yearly Pricing Yet</h3>
+    <h3>Flag 5 — No Quarterly or Annual Pricing Option Available</h3>
     <p>2SIM has step-down pricing that makes their annual rate (~$4.17/mo) competitive with eFone's $3.99 monthly. Recommended to add quarterly ($2.99) and yearly ($2.49) tiers before the pricing page becomes the centerpiece of SEO/GEO content and paid ads.</p>
   </div>
 </section>
