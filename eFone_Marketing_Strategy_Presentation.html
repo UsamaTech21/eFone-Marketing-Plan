@@ -218,7 +218,7 @@ h1 {
   line-height: 1.2;
 }
 .lead {
-  color: var(--muted); font-size: 15.5px; max-width: 740px;
+  color: var(--muted); font-size: 15.5px; max-width: 68ch;
   margin-bottom: 28px; font-weight: 400;
 }
 h2 {
@@ -866,6 +866,59 @@ tbody td b { color: var(--text); font-weight: 700; }
   .j-step { padding: 14px 12px; }
   .j-step h3 { font-size: 13px; }
   .j-step p { font-size: 11.5px; }
+  /* ── Grid layouts ── */
+  .grid2 { grid-template-columns: 1fr; gap: 12px; }
+  .grid3 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* ── Customer journey ── */
+  .journey { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* ── Timeline columns ── */
+  .tl-cols { flex-direction: column; gap: 10px; }
+  .tl-col { min-width: unset; width: 100%; }
+
+  /* ── Roadmap / timeline items ── */
+  .wh { font-size: 12.5px; }
+
+  /* ── Funnel full width ── */
+  .funnel { max-width: 100%; }
+
+  /* ── Stat card single value text ── */
+  .stat-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .sv { font-size: 26px !important; }
+
+  /* ── Audit table: Evidence column hidden on tablet ── */
+  .audit-tbl thead th:nth-child(3),
+  .audit-tbl tbody td:nth-child(3) { display: none; }
+  .audit-tbl thead th:nth-child(1) { width: 6%; }
+  .audit-tbl thead th:nth-child(2) { width: 40%; }
+  .audit-tbl thead th:nth-child(4) { width: 18%; }
+  .audit-tbl thead th:nth-child(5) { width: 36%; }
+
+  /* ── Flags bar: wrap on mobile ── */
+  .flags-bar { flex-wrap: wrap; gap: 8px; }
+  .flag-tag  { font-size: 11px; }
+
+  /* ── SWOT, pillar boxes ── */
+  .swot-box ul li { font-size: 12.5px; }
+
+  /* ── Section heading lead max-width ── */
+  .lead { max-width: 100%; }
+
+  /* ── ss-cap text ── */
+  .ss-cap { font-size: 11.5px; padding: 7px 10px; }
+
+  /* ── audit-alert ── */
+  .audit-alert { font-size: 13px; padding: 13px 15px; }
+
+  /* ── sev-badge ── */
+  .sev-badge { font-size: 10.5px; padding: 3px 8px; }
+
+  /* ── Sidebar ── */
+  .sidebar { width: 280px; }
+  .sidebar-head { padding: 16px 16px 12px; }
+
 }
 
 /* ── Small phones (480px) ─────────────────────────────────── */
@@ -877,7 +930,7 @@ tbody td b { color: var(--text); font-weight: 700; }
 
   /* Bar */
   .bar { padding: 8px 12px; }
-  .bar-logo span { display: none; }
+  .bar-logo span { display: none !important; }
   #resetBtn { font-size: 11px; padding: 6px 10px; }
 
   /* Stats, single column on small phones */
@@ -907,6 +960,28 @@ tbody td b { color: var(--text); font-weight: 700; }
 
   /* Flags bar */
   .flags-bar { flex-wrap: wrap; }
+  /* ── Grid single column ── */
+  .grid3 { grid-template-columns: 1fr; }
+  .grid4 { grid-template-columns: 1fr; }
+
+  /* ── Journey: single column ── */
+  .journey { grid-template-columns: 1fr; }
+
+  /* ── Audit table: show only Issue + Severity on tiny phones ── */
+  .audit-tbl thead th:nth-child(5),
+  .audit-tbl tbody td:nth-child(5) { display: none; }
+
+  /* ── Kanban even smaller ── */
+  .k-col { min-width: 220px; flex: 0 0 220px; }
+
+  /* ── Typography tighter ── */
+  .tc-title { font-size: 12px; }
+  .tc-type, .tc-pri, .tc-week { font-size: 9px; }
+
+  /* ── Table wrapper: min width for scroll ── */
+  .tbl-wrap table { min-width: 480px; }
+  .audit-tbl table { min-width: unset; }
+
 }
 
 /* ── Mobile table scroll hint ──────────────────────────────── */
@@ -989,6 +1064,13 @@ tbody td b { color: var(--text); font-weight: 700; }
 body { overflow-x: hidden; }
 /* ── Better table scroll on mobile ── */
 .tbl-wrap { -webkit-overflow-scrolling: touch; }
+
+
+/* ── Audit tables: controlled column widths ── */
+.audit-tbl table { width: 100%; }
+.audit-tbl thead th { font-size: 11px; font-weight: 700; }
+.audit-tbl tbody td { font-size: 13px; vertical-align: top; }
+.audit-tbl tbody td strong { display: block; margin-bottom: 4px; }
 
 </style>
 </head>
@@ -1090,7 +1172,7 @@ body { overflow-x: hidden; }
   </div>
 
   <!-- ── efone.ca ──────────────────────────────────────────────────────────── -->
-  <h2 style="color:#ef4444">efone.ca, Duplicate Domain: SSL Failure &amp; Brand Conflict</h2>
+  <h2 style="color:var(--red)">efone.ca, Duplicate Domain: SSL Failure &amp; Brand Conflict</h2>
   <div class="ss-row">
     <div class="ss-item ss-bad">
       <img src="public/efone-ca-not-secure.png" alt="efone.ca Not Secure warning">
@@ -1110,7 +1192,7 @@ body { overflow-x: hidden; }
     <strong>Screenshot Verified:</strong> efone.ca is serving a completely different, outdated website with an active "Not Secure" SSL warning in Chrome. Any user who types efone.ca into their browser lands on an insecure, off-brand page with incorrect pricing. This is a direct trust and conversion failure, and it is live today.
   </div>
 
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue</th><th style="width:35%">Evidence</th><th style="width:12%">Severity</th><th style="width:20%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
@@ -1168,7 +1250,7 @@ body { overflow-x: hidden; }
     </div>
   </div>
 
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue Identified</th><th style="width:33%">Evidence &amp; Impact</th><th style="width:12%">Severity</th><th style="width:22%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
@@ -1237,7 +1319,7 @@ body { overflow-x: hidden; }
     </div>
   </div>
 
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:25%">Issue Identified</th><th style="width:35%">Evidence &amp; Impact</th><th style="width:15%">Severity</th><th style="width:20%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
@@ -1299,7 +1381,7 @@ body { overflow-x: hidden; }
     <strong>Critical Finding:</strong> Multiple digital entities, apps, domains, and email addresses, exist simultaneously under or adjacent to the eFone brand. This fragmentation is directly reducing download counts, inflating negative reviews, and undermining the brand consolidation effort. Each legacy touchpoint that remains live extends the problem.
   </div>
 
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th>Entity</th><th>Rating</th><th>Reviews</th><th>Issue</th></tr></thead>
     <tbody>
       <tr><td><strong>efon.io</strong> (Third-Party App)</td><td>4.4 ★</td><td>5,100+</td><td>A separate company with a similar name. Users searching for "eFone" frequently encounter and download this competitor by mistake, resulting in lost installs and misdirected reviews.</td></tr>
@@ -1335,7 +1417,7 @@ body { overflow-x: hidden; }
     <strong>Screenshot Verified, @efoneapp:</strong> 93 posts have been published to this account. The resulting follower count is 34. This is among the most damaging performance ratios in social media marketing, it indicates that substantial effort has produced zero audience growth. The root cause is not content volume but structural misalignment with how the Instagram algorithm works: no Reels, no community engagement, no audience targeting, and content that fails to address a specific user need. Publishing more static content will not improve this outcome. A complete strategic reset is required.
   </div>
 
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue Identified</th><th style="width:33%">Evidence &amp; Impact</th><th style="width:12%">Severity</th><th style="width:22%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
@@ -1392,7 +1474,7 @@ body { overflow-x: hidden; }
 
   <!-- ── LinkedIn ───────────────────────────────────────────────────────────── -->
   <h2 style="color:#d97706">LinkedIn, Inactive Channel: September 2025 to Present</h2>
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue</th><th style="width:33%">Evidence</th><th style="width:12%">Severity</th><th style="width:22%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
@@ -1422,7 +1504,7 @@ body { overflow-x: hidden; }
   <!-- ── Website ────────────────────────────────────────────────────────────── -->
   <h2 style="color:#d97706">Website (efone.app), Traffic Audit: Declining Organic Visibility</h2>
 
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:25%">Issue Identified</th><th style="width:35%">Evidence &amp; Impact</th><th style="width:15%">Severity</th><th style="width:20%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr>
@@ -1458,7 +1540,7 @@ body { overflow-x: hidden; }
 
   <!-- ── Priority Action List ──────────────────────────────────────────────── -->
   <h2>Consolidated Priority Action List, Screenshot Verified</h2>
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th style="width:8%">Priority</th><th style="width:30%">Action Item</th><th style="width:17%">Owner</th><th style="width:13%">Estimate</th><th style="width:32%">Business Impact</th></tr></thead>
     <tbody>
       <tr style="background:#fff5f5">
