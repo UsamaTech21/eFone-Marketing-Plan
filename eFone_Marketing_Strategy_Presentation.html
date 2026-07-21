@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* ── Brand: 4-color system ─────────────────────────────────── */
+  /* -- Brand: 4-color system ----------------------------------- */
   --brand:        #2563eb;   /* Primary Blue  */
   --brand-dark:   #1d4ed8;   /* Blue 700 */
   --brand-deep:   #1e40af;   /* Blue 800 */
@@ -31,7 +31,7 @@
   --green-dark:   #15803d;   /* Green 700 */
   --green-bg:     #f0fdf4;   /* Green 50 */
   --green-border: #86efac;   /* Green 300 */
-  /* ── Semantic: error / warning (not brand) ─────────────────── */
+  /* -- Semantic: error / warning (not brand) ------------------- */
   --amber:        #d97706;   /* Amber 600, warnings */
   --amber-dark:   #b45309;
   --amber-bg:     #fffbeb;   /* Amber 50 */
@@ -40,7 +40,7 @@
   --red-dark:     #b91c1c;
   --red-bg:       #fef2f2;   /* Red 50 */
   --red-border:   #fca5a5;   /* Red 300 */
-  /* ── Aliases (backward compat) ─────────────────────────────── */
+  /* -- Aliases (backward compat) ------------------------------- */
   --accent:       var(--brand);
   --accent-dark:  var(--brand-dark);
   --accent-bg:    var(--brand-bg);
@@ -49,7 +49,7 @@
   --teal-bg:      var(--cyan-bg);
   --indigo:       var(--brand-deep);
   --indigo-bg:    var(--brand-bg);
-  /* ── Neutrals ───────────────────────────────────────────────── */
+  /* -- Neutrals ------------------------------------------------- */
   --bg:           #f1f5f9;   /* Slate 100 */
   --bg-soft:      #e2e8f0;   /* Slate 200 */
   --surface:      #ffffff;
@@ -59,7 +59,7 @@
   --text:         #0f172a;   /* Slate 950 */
   --text-2:       #1e293b;   /* Slate 800 */
   --muted:        #64748b;   /* Slate 500 */
-  /* ── Layout ─────────────────────────────────────────────────── */
+  /* -- Layout --------------------------------------------------- */
   --sidebar:      292px;
   --r:            12px;
   --r-sm:         8px;
@@ -67,7 +67,21 @@
   --shadow-sm:    0 1px 3px rgba(15,23,42,.05);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 99, 235, 0.22) transparent;
+}
+html::-webkit-scrollbar { width: 9px; height: 9px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.18);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+html::-webkit-scrollbar-thumb:hover { background: rgba(37, 99, 235, 0.38); background-clip: padding-box; }
 body {
   font-family: "DM Sans", system-ui, sans-serif;
   background: linear-gradient(165deg, #f8fafc 0%, #f1f5f9 45%, #eff6ff 100%);
@@ -83,10 +97,20 @@ body {
   background: var(--surface);
   border-right: 1px solid var(--border);
   position: fixed; inset: 0 auto 0 0;
-  overflow-y: auto; z-index: 200;
+  overflow-y: auto; overflow-x: hidden;
+  z-index: 200;
   box-shadow: 1px 0 0 var(--border), 4px 0 20px rgba(15,23,42,.05);
   display: flex; flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 99, 235, 0.12) transparent;
 }
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.12);
+  border-radius: 99px;
+}
+.sidebar:hover::-webkit-scrollbar-thumb { background: rgba(37, 99, 235, 0.28); }
 .sidebar-head {
   padding: 18px 18px 14px;
   border-bottom: 1px solid var(--border-soft);
@@ -171,7 +195,7 @@ nav a.on {
   font-weight: 650;
   box-shadow: inset 3px 0 0 var(--brand);
 }
-.main { margin-left: var(--sidebar); flex: 1; min-width: 0; }
+.main { margin-left: var(--sidebar); flex: 1; min-width: 0; width: calc(100% - var(--sidebar)); overflow-x: hidden; }
 .bar {
   position: sticky; top: 0; z-index: 100;
   background: rgba(255,255,255,.88); backdrop-filter: blur(14px);
@@ -274,7 +298,16 @@ h3 { font-size: 14.5px; font-weight: 700; margin: 20px 0 10px; color: var(--text
   margin: 12px 0 22px;
   overflow-x: auto;
   box-shadow: var(--shadow);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 99, 235, 0.12) transparent;
 }
+.tbl-wrap::-webkit-scrollbar { height: 5px; width: 5px; }
+.tbl-wrap::-webkit-scrollbar-track { background: transparent; }
+.tbl-wrap::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.12);
+  border-radius: 99px;
+}
+.tbl-wrap::-webkit-scrollbar-thumb:hover { background: rgba(37, 99, 235, 0.28); }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 thead th {
   background: linear-gradient(180deg, var(--brand-bg) 0%, var(--brand-soft) 100%);
@@ -475,7 +508,7 @@ tbody td b { color: var(--text); font-weight: 700; }
 @media (max-width: 960px) {
   .sidebar { transform: translateX(-100%); box-shadow: 8px 0 32px rgba(0,0,0,.12); transition: transform .25s; }
   .sidebar.open { transform: translateX(0); }
-  .main { margin-left: 0; }
+  .main { margin-left: 0; width: 100%; }
   .menu-btn { display: block; }
   .cards, .grid2, .grid3, .grid4, .journey { grid-template-columns: 1fr; }
   .wrap { padding: 22px 16px 52px; }
@@ -706,10 +739,58 @@ tbody td b { color: var(--text); font-weight: 700; }
 .role-tab.active[data-role="writer"]  {background:linear-gradient(135deg,var(--cyan),var(--cyan-dark));}
 .role-tab.active[data-role="marketer"]{background:linear-gradient(135deg,var(--green),var(--green-dark));}
 .role-tab.active[data-role="seo_dev"] {background:linear-gradient(135deg,var(--brand-deep),var(--brand));}
-.add-task-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:22px;transition:all .15s;box-shadow:0 3px 12px rgba(14,165,233,.3);}
+.add-task-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .15s;box-shadow:0 3px 12px rgba(14,165,233,.3);flex-shrink:0;}
 .add-task-btn:hover{background:var(--accent-dark);transform:translateY(-1px);}
-.kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:16px;align-items:flex-start;}
-.k-col{min-width:210px;flex:1;background:var(--bg-soft);border:1px solid var(--border-soft);border-radius:12px;display:flex;flex-direction:column;}
+.team-board-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:22px;
+}
+.team-board-toolbar .role-tabs{margin-bottom:0;flex:1 1 auto;}
+.kanban-wrap {
+  width: 100%;
+  position: relative;
+  margin-bottom: 8px;
+}
+.kanban-wrap::after {
+  content: "";
+  position: absolute; top: 0; right: 0; bottom: 12px; width: 28px;
+  background: linear-gradient(to left, var(--bg) 20%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.kanban-wrap.can-scroll::after { opacity: 1; }
+.kanban{
+  display:flex;
+  gap:12px;
+  width:100%;
+  overflow-x:auto;
+  overflow-y:visible;
+  padding-bottom:6px;
+  align-items:stretch;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(37,99,235,.15) transparent;
+}
+.kanban::-webkit-scrollbar { height: 5px; }
+.kanban::-webkit-scrollbar-track { background: transparent; }
+.kanban::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.15);
+  border-radius: 99px;
+}
+.kanban::-webkit-scrollbar-thumb:hover { background: rgba(37, 99, 235, 0.3); }
+.k-col{
+  flex:1 1 0;
+  min-width:200px;
+  max-width:none;
+  background:var(--bg-soft);
+  border:1px solid var(--border-soft);
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  scroll-snap-align:start;
+}
 .k-head{padding:11px 14px;border-radius:12px 12px 0 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;}
 .k-head.todo       {background:#f1f5f9;color:#475569;}
 .k-head.in_progress{background:linear-gradient(135deg,#dbeafe,#eff6ff);color:#1d4ed8;}
@@ -717,7 +798,23 @@ tbody td b { color: var(--text); font-weight: 700; }
 .k-head.done       {background:linear-gradient(135deg,#dcfce7,#f0fdf4);color:#15803d;}
 .k-head.blocked    {background:linear-gradient(135deg,#fee2e2,#fff5f5);color:#991b1b;}
 .k-count{min-width:20px;height:20px;border-radius:99px;padding:0 5px;font-size:11px;font-weight:700;background:rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;}
-.k-body{padding:8px;min-height:120px;flex:1;}
+.k-body{
+  padding:8px;
+  min-height:100px;
+  max-height:min(68vh, 720px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  flex:1;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(37,99,235,.12) transparent;
+}
+.k-body::-webkit-scrollbar { width: 5px; }
+.k-body::-webkit-scrollbar-track { background: transparent; }
+.k-body::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.1);
+  border-radius: 99px;
+}
+.k-body:hover::-webkit-scrollbar-thumb { background: rgba(37, 99, 235, 0.25); }
 .task-card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:11px 12px;margin-bottom:7px;box-shadow:0 1px 4px rgba(15,23,42,.06);position:relative;transition:all .15s;cursor:pointer;}
 .task-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(15,23,42,.11);}
 .task-card.designer{border-left:4px solid #2563eb;}
@@ -806,31 +903,30 @@ tbody td b { color: var(--text); font-weight: 700; }
   .timeline-row{grid-template-columns:1fr;}
   .cal-grid{grid-template-columns:1fr 1fr;}
   .modal-grid{grid-template-columns:1fr;}
-  /* Kanban: horizontal scroll instead of stacking */
-  .kanban,.k-board{overflow-x:auto;-webkit-overflow-scrolling:touch;flex-direction:row;padding-bottom:10px;scroll-snap-type:x mandatory;}
-  .k-col{min-width:260px;flex:0 0 260px;scroll-snap-align:start;}
+  .k-col{min-width:260px;flex:0 0 260px;}
+  .k-body{max-height:min(52vh,480px);}
 }
 
-/* ── Severity badges ─────────────────────────────────────────── */
+/* -- Severity badges ------------------------------------------- */
 .sev-badge{display:inline-block;padding:3px 10px;border-radius:5px;font-size:11px;font-weight:700;letter-spacing:.4px;white-space:nowrap;}
 .sev-p0{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;}
 .sev-high{background:#fff7ed;color:#0891b2;border:1px solid #fdba74;}
 .sev-med{background:#fefce8;color:#92400e;border:1px solid #fde68a;}
 
-/* ── Audit alert boxes ───────────────────────────────────────── */
+/* -- Audit alert boxes ----------------------------------------- */
 .audit-alert{border-radius:10px;padding:16px 20px;font-size:14px;line-height:1.65;margin:18px 0 22px;border-left:4px solid;}
 .audit-alert strong{font-weight:700;}
 .audit-alert--critical{background:#fef2f2;border-color:#ef4444;color:#991b1b;}
 .audit-alert--warning{background:#fff7ed;border-color:#d97706;color:#92400e;}
 .audit-alert--success{background:#f0fdf4;border-color:#22c55e;color:#14532d;}
 
-/* ── Screenshot captions (overrides any Hinglish emoji style) ── */
+/* -- Screenshot captions (overrides any Hinglish emoji style) -- */
 .ss-cap{padding:9px 14px;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--bg-soft);display:flex;align-items:center;gap:6px;font-style:normal;}
 
 
-/* ═══════════════════════════════════════════════════════════════════
+/* -------------------------------------------------------------------
    MOBILE RESPONSIVE, COMPREHENSIVE (Added Jul 2026)
-   ═══════════════════════════════════════════════════════════════════ */
+   ------------------------------------------------------------------- */
 
 /* Sidebar dark overlay */
 .sidebar-overlay {
@@ -844,53 +940,55 @@ tbody td b { color: var(--text); font-weight: 700; }
 }
 .sidebar-overlay.show { display: block; }
 
-/* ── Tablet / small desktop (960px) ─────────────────────── */
+/* -- Tablet / small desktop (960px) ----------------------- */
 @media (max-width: 960px) {
   .sidebar { width: 280px; }
-  /* ── Bar ── */
+  /* -- Bar -- */
   .bar { padding: 10px 16px; flex-wrap: wrap; gap: 8px; }
   .bar > span { font-size: 12px; max-width: 200px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .bar-logo { gap: 7px; }
   .bar-logo span { font-size: 12px; }
 
-  /* ── Content wrap ── */
+  /* -- Content wrap -- */
   .wrap { padding: 20px 16px 64px; width: 100%; }
 
-  /* ── Typography ── */
+  /* -- Typography -- */
   h1 { font-size: 22px; letter-spacing: -.02em; }
   .lead { font-size: 14px; margin-bottom: 22px; }
   h2 { font-size: 15.5px; margin: 26px 0 12px; }
   h3 { font-size: 13.5px; }
 
-  /* ── Stats ── */
+  /* -- Stats -- */
   .stat-row { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
   .stat-card { padding: 14px 12px; }
   .stat-card .sv { font-size: 22px; }
   .stat-card .sl { font-size: 11px; }
 
-  /* ── Cards ── */
+  /* -- Cards -- */
   .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
   .card { padding: 14px 14px 12px; }
   .card b { font-size: 20px; }
   .card small { font-size: 11.5px; }
 
-  /* ── ICP grid ── */
+  /* -- ICP grid -- */
   .icp-grid { grid-template-columns: 1fr; }
   .icp-card { padding: 14px; }
   .icp-name { font-size: 14px; }
   .icp-detail { font-size: 12.5px; }
 
-  /* ── Screenshots row ── */
+  /* -- Screenshots row -- */
   .ss-row { flex-direction: column; gap: 12px; }
   .ss-item { min-width: 100%; max-width: 100%; }
 
-  /* ── Kanban board ── */
-  .k-board { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; scroll-snap-type: x mandatory; }
-  .k-col { min-width: 270px; flex: 0 0 270px; scroll-snap-align: start; }
+  /* -- Kanban board -- */
+  .k-col { min-width: 270px; flex: 0 0 270px; }
+  .k-body { max-height: min(50vh, 460px); }
+  .team-board-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .team-board-toolbar .add-task-btn { width: 100%; justify-content: center; }
   .role-tabs { gap: 6px; }
   .role-tab { padding: 8px 14px; font-size: 12px; gap: 5px; }
 
-  /* ── Modal, slide up from bottom on mobile ── */
+  /* -- Modal, slide up from bottom on mobile -- */
   .modal-overlay { align-items: flex-end; padding: 0; }
   .modal {
     width: 100% !important;
@@ -901,15 +999,15 @@ tbody td b { color: var(--text); font-weight: 700; }
     padding: 22px 20px 32px;
   }
 
-  /* ── Hero box ── */
+  /* -- Hero box -- */
   .hero { padding: 16px 18px; font-size: 14.5px; }
 
-  /* ── Tables ── */
+  /* -- Tables -- */
   .tbl-wrap { border-radius: 10px; }
   thead th { font-size: 10px; padding: 10px 12px; }
   tbody td { padding: 10px 12px; font-size: 13px; }
 
-  /* ── Boxes ── */
+  /* -- Boxes -- */
   .note, .info { padding: 12px 14px; font-size: 13px; }
   .success-box, .risk-box { padding: 12px 14px; font-size: 13px; }
   .audit-alert { padding: 12px 14px; font-size: 13px; }
@@ -931,29 +1029,29 @@ tbody td b { color: var(--text); font-weight: 700; }
   .j-step { padding: 14px 12px; }
   .j-step h3 { font-size: 13px; }
   .j-step p { font-size: 11.5px; }
-  /* ── Grid layouts ── */
+  /* -- Grid layouts -- */
   .grid2 { grid-template-columns: 1fr; gap: 12px; }
   .grid3 { grid-template-columns: 1fr 1fr; gap: 10px; }
   .grid4 { grid-template-columns: 1fr 1fr; gap: 10px; }
 
-  /* ── Customer journey ── */
+  /* -- Customer journey -- */
   .journey { grid-template-columns: 1fr 1fr; gap: 10px; }
 
-  /* ── Timeline columns ── */
+  /* -- Timeline columns -- */
   .tl-cols { flex-direction: column; gap: 10px; }
   .tl-col { min-width: unset; width: 100%; }
 
-  /* ── Roadmap / timeline items ── */
+  /* -- Roadmap / timeline items -- */
   .wh { font-size: 12.5px; }
 
-  /* ── Funnel full width ── */
+  /* -- Funnel full width -- */
   .funnel { max-width: 100%; }
 
-  /* ── Stat card single value text ── */
+  /* -- Stat card single value text -- */
   .stat-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
   .sv { font-size: 26px !important; }
 
-  /* ── Audit table: Evidence column hidden on tablet ── */
+  /* -- Audit table: Evidence column hidden on tablet -- */
   .audit-tbl thead th:nth-child(3),
   .audit-tbl tbody td:nth-child(3) { display: none; }
   .audit-tbl thead th:nth-child(1) { width: 6%; }
@@ -961,32 +1059,32 @@ tbody td b { color: var(--text); font-weight: 700; }
   .audit-tbl thead th:nth-child(4) { width: 18%; }
   .audit-tbl thead th:nth-child(5) { width: 36%; }
 
-  /* ── Flags bar: wrap on mobile ── */
+  /* -- Flags bar: wrap on mobile -- */
   .flags-bar { flex-wrap: wrap; gap: 8px; }
   .flag-tag  { font-size: 11px; }
 
-  /* ── SWOT, pillar boxes ── */
+  /* -- SWOT, pillar boxes -- */
   .swot-box ul li { font-size: 12.5px; }
 
-  /* ── Section heading lead max-width ── */
+  /* -- Section heading lead max-width -- */
   .lead { max-width: 100%; }
 
-  /* ── ss-cap text ── */
+  /* -- ss-cap text -- */
   .ss-cap { font-size: 11.5px; padding: 7px 10px; }
 
-  /* ── audit-alert ── */
+  /* -- audit-alert -- */
   .audit-alert { font-size: 13px; padding: 13px 15px; }
 
-  /* ── sev-badge ── */
+  /* -- sev-badge -- */
   .sev-badge { font-size: 10.5px; padding: 3px 8px; }
 
-  /* ── Sidebar ── */
+  /* -- Sidebar -- */
   .sidebar { width: 280px; }
   .sidebar-head { padding: 16px 16px 12px; }
 
 }
 
-/* ── Small phones (480px) ─────────────────────────────────── */
+/* -- Small phones (480px) ----------------------------------- */
 @media (max-width: 480px) {
   h1 { font-size: 20px; }
   .lead { font-size: 13.5px; margin-bottom: 18px; }
@@ -1025,31 +1123,31 @@ tbody td b { color: var(--text); font-weight: 700; }
 
   /* Flags bar */
   .flags-bar { flex-wrap: wrap; }
-  /* ── Grid single column ── */
+  /* -- Grid single column -- */
   .grid3 { grid-template-columns: 1fr; }
   .grid4 { grid-template-columns: 1fr; }
 
-  /* ── Journey: single column ── */
+  /* -- Journey: single column -- */
   .journey { grid-template-columns: 1fr; }
 
-  /* ── Audit table: show only Issue + Severity on tiny phones ── */
+  /* -- Audit table: show only Issue + Severity on tiny phones -- */
   .audit-tbl thead th:nth-child(5),
   .audit-tbl tbody td:nth-child(5) { display: none; }
 
-  /* ── Kanban even smaller ── */
+  /* -- Kanban even smaller -- */
   .k-col { min-width: 220px; flex: 0 0 220px; }
 
-  /* ── Typography tighter ── */
+  /* -- Typography tighter -- */
   .tc-title { font-size: 12px; }
   .tc-type, .tc-pri, .tc-week { font-size: 9px; }
 
-  /* ── Table wrapper: min width for scroll ── */
+  /* -- Table wrapper: min width for scroll -- */
   .tbl-wrap table { min-width: 480px; }
   .audit-tbl table { min-width: unset; }
 
 }
 
-/* ── Mobile table scroll hint ──────────────────────────────── */
+/* -- Mobile table scroll hint -------------------------------- */
 @media (max-width: 960px) {
   .tbl-wrap {
     position: relative;
@@ -1066,7 +1164,7 @@ tbody td b { color: var(--text); font-weight: 700; }
 }
 
 
-/* ── Pointer drag (smooth, no HTML5 ghost) ───────────────────── */
+/* -- Pointer drag (smooth, no HTML5 ghost) --------------------- */
 .task-card {
   cursor: grab;
   transition: opacity .15s, transform .15s, box-shadow .15s;
@@ -1092,7 +1190,7 @@ tbody td b { color: var(--text); font-weight: 700; }
   will-change: left, top;
 }
 /* Drop-zone highlight */
-.k-body { transition: background .15s, border-color .15s; min-height: 80px; }
+.k-body { transition: background .15s, border-color .15s; }
 .k-body.drag-over {
   background: var(--brand-bg);
   outline: 2px dashed var(--brand);
@@ -1105,7 +1203,7 @@ tbody td b { color: var(--text); font-weight: 700; }
 .task-prog-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #16a34a); border-radius: 99px; transition: width .3s ease; }
 
 
-/* ── Icon + badge helpers (emoji replacements) ── */
+/* -- Icon + badge helpers (emoji replacements) -- */
 .chk-yes { color: #0891b2; font-weight: 700; }
 .chk-no  { color: #dc2626; font-weight: 700; }
 .badge-high-intent { display:inline-block; padding:2px 8px; border-radius:99px; background:#fee2e2; color:#b91c1c; font-size:11.5px; font-weight:700; }
@@ -1118,20 +1216,29 @@ tbody td b { color: var(--text); font-weight: 700; }
 .priority-dot.critical { background:#dc2626; }
 
 
-/* ── Improved touch targets ── */
+/* -- Improved touch targets -- */
 @media (max-width: 960px) {
   nav a { padding: 11px 18px 11px 22px; font-size: 13.5px; }
   .btn { padding: 9px 16px; font-size: 12.5px; }
   .add-task-btn { padding: 10px 20px; font-size: 13px; }
   .role-tab svg { width: 13px; height: 13px; }
 }
-/* ── Prevent horizontal overflow on body ── */
+/* -- Prevent horizontal overflow on body -- */
 body { overflow-x: hidden; }
-/* ── Better table scroll on mobile ── */
+/* -- Better table scroll on mobile -- */
 .tbl-wrap { -webkit-overflow-scrolling: touch; }
+.modal {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 99, 235, 0.12) transparent;
+}
+.modal::-webkit-scrollbar { width: 5px; }
+.modal::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.15);
+  border-radius: 99px;
+}
 
 
-/* ── Audit tables: controlled column widths ── */
+/* -- Audit tables: controlled column widths -- */
 .audit-tbl table { width: 100%; }
 .audit-tbl thead th { font-size: 11px; font-weight: 700; }
 .audit-tbl tbody td { font-size: 13px; vertical-align: top; }
@@ -1234,13 +1341,13 @@ body { overflow-x: hidden; }
   <div class="audit-alert audit-alert--success" style="margin-bottom:18px;"><strong>Website Verified, July 21, 2026:</strong> efone.app is live with updated branding, correct pricing ($8.50/mo base | $15/mo with US/CA number | $4.50/mo standalone number), and a working Personal + Business + Homephone navigation. Business plan features are currently marked "Coming Soon." All pricing references throughout this document have been updated to reflect the live website.</div>
 
   <div class="stat-row">
-    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">1 ★</span><span class="sl">App Store, 1 Rating · Screenshot Verified</span></div>
-    <div class="stat-card" style="border-top:3px solid #d97706"><span class="sv" style="color:#d97706">3.9 ★</span><span class="sl">Google Play, 83 Reviews · CSR Complaints Active</span></div>
+    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">1 ?</span><span class="sl">App Store, 1 Rating · Screenshot Verified</span></div>
+    <div class="stat-card" style="border-top:3px solid #d97706"><span class="sv" style="color:#d97706">3.9 ?</span><span class="sl">Google Play, 83 Reviews · CSR Complaints Active</span></div>
     <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">34</span><span class="sl">Instagram Followers Across 93 Published Posts</span></div>
     <div class="stat-card" style="border-top:3px solid #22c55e"><span class="sv" style="color:#22c55e">Live</span><span class="sl">efone.app, Updated Website · Correct Branding · Verified Jul 2026</span></div>
   </div>
 
-  <!-- ── efone.ca ──────────────────────────────────────────────────────────── -->
+  <!-- -- efone.ca ------------------------------------------------------------ -->
   <h2 style="color:var(--red)">efone.ca, Duplicate Domain: SSL Failure &amp; Brand Conflict</h2>
   <div class="ss-row">
     <div class="ss-item ss-bad">
@@ -1298,7 +1405,7 @@ body { overflow-x: hidden; }
     <strong>Resolution Effort:</strong> The DNS-level 301 redirect from efone.ca to efone.app resolves issues 1 through 3 simultaneously. This is a 15-minute task. It should be the first action assigned, completed, and checked off in the next sprint.
   </div>
 
-  <!-- ── App Store ──────────────────────────────────────────────────────────── -->
+  <!-- -- App Store ------------------------------------------------------------ -->
   <h2 style="color:#ef4444">App Store, iOS Listing Audit: Critical Issues Identified</h2>
 
   <div class="ss-row">
@@ -1325,7 +1432,7 @@ body { overflow-x: hidden; }
       <tr>
         <td>1</td>
         <td><strong>Only 1 Rating, App Store Effectively Invisible</strong></td>
-        <td>The listing shows "1 Rating · 5.0★". With a single rating, the app is invisible to the App Store discovery algorithm. Users do not trust apps with fewer than 10 reviews. This directly suppresses downloads from all cold traffic.</td>
+        <td>The listing shows "1 Rating · 5.0?". With a single rating, the app is invisible to the App Store discovery algorithm. Users do not trust apps with fewer than 10 reviews. This directly suppresses downloads from all cold traffic.</td>
         <td><span class="sev-badge sev-p0">Critical · P0</span></td>
         <td>Implement an in-app review prompt triggered after the user completes their third successful call. Send a one-time email nudge to all existing users. Target: 50+ verified ratings within 30 days.</td>
       </tr>
@@ -1374,7 +1481,7 @@ body { overflow-x: hidden; }
     </tbody>
   </table></div>
 
-  <!-- ── Google Play ────────────────────────────────────────────────────────── -->
+  <!-- -- Google Play ---------------------------------------------------------- -->
   <h2 style="color:#d97706">Google Play, Android Listing Audit: CSR &amp; Rating Risk</h2>
 
   <div class="ss-row">
@@ -1443,7 +1550,7 @@ body { overflow-x: hidden; }
     </tbody>
   </table></div>
 
-  <!-- ── Brand Fragmentation ───────────────────────────────────────────────── -->
+  <!-- -- Brand Fragmentation ------------------------------------------------- -->
   <h2 style="color:#d97706">Brand Fragmentation, Multiple Apps, Domains &amp; Legacy Identities</h2>
 
   <div class="audit-alert audit-alert--warning">
@@ -1453,15 +1560,15 @@ body { overflow-x: hidden; }
   <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th>Entity</th><th>Rating</th><th>Reviews</th><th>Issue</th></tr></thead>
     <tbody>
-      <tr><td><strong>efon.io</strong> (Third-Party App)</td><td>4.4 ★</td><td>5,100+</td><td>A separate company with a similar name. Users searching for "eFone" frequently encounter and download this competitor by mistake, resulting in lost installs and misdirected reviews.</td></tr>
-      <tr><td><strong>eFone via EasyTel Bundle ID</strong> (Our App)</td><td>3.9 ★</td><td>83</td><td>The legacy bundle identifier still surfaces "EasyTel" provenance in certain system and billing contexts, confusing users and contributing to negative reviews that reference the old brand name.</td></tr>
+      <tr><td><strong>efon.io</strong> (Third-Party App)</td><td>4.4 ?</td><td>5,100+</td><td>A separate company with a similar name. Users searching for "eFone" frequently encounter and download this competitor by mistake, resulting in lost installs and misdirected reviews.</td></tr>
+      <tr><td><strong>eFone via EasyTel Bundle ID</strong> (Our App)</td><td>3.9 ?</td><td>83</td><td>The legacy bundle identifier still surfaces "EasyTel" provenance in certain system and billing contexts, confusing users and contributing to negative reviews that reference the old brand name.</td></tr>
       <tr><td><strong>efone.ca</strong></td><td> </td><td> </td><td>Outdated domain serving a different website and competing for eFone brand searches, fragmenting all organic traffic and brand authority.</td></tr>
       <tr><td><strong>myeasytel.com</strong></td><td> </td><td> </td><td>Legacy brand domain appearing in developer contact fields across app store listings, presenting the company as a different entity to users who check developer details.</td></tr>
       <tr style="background:#fef9c3"><td><strong style="color:#92400e">Required Action</strong></td><td colspan="3">Consolidate every user-facing identifier under the "eFone" brand exclusively. This includes: all app store developer names and contact emails, all billing system brand references, all support and transactional email domains, and all domain-level redirects. Brand fragmentation at this scale functions as an active barrier to trust, conversion, and growth.</td></tr>
     </tbody>
   </table></div>
 
-  <!-- ── Instagram ─────────────────────────────────────────────────────────── -->
+  <!-- -- Instagram ----------------------------------------------------------- -->
   <h2 style="color:#ef4444">Instagram (@efoneapp), Organic Presence Audit: Zero Algorithmic Distribution</h2>
 
   <div class="ss-row">
@@ -1541,7 +1648,7 @@ body { overflow-x: hidden; }
     </tbody>
   </table></div>
 
-  <!-- ── LinkedIn ───────────────────────────────────────────────────────────── -->
+  <!-- -- LinkedIn ------------------------------------------------------------- -->
   <h2 style="color:#d97706">LinkedIn, Inactive Channel: September 2025 to Present</h2>
   <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue</th><th style="width:33%">Evidence</th><th style="width:12%">Severity</th><th style="width:22%">Recommended Fix</th></tr></thead>
@@ -1570,7 +1677,7 @@ body { overflow-x: hidden; }
     </tbody>
   </table></div>
 
-  <!-- ── Website ────────────────────────────────────────────────────────────── -->
+  <!-- -- Website -------------------------------------------------------------- -->
   <h2 style="color:#d97706">Website (efone.app), Traffic Audit: Declining Organic Visibility</h2>
 
   <div class="tbl-wrap audit-tbl"><table>
@@ -1607,14 +1714,14 @@ body { overflow-x: hidden; }
     </tbody>
   </table></div>
 
-  <!-- ── Priority Action List ──────────────────────────────────────────────── -->
+  <!-- -- Priority Action List ------------------------------------------------ -->
   <h2>Consolidated Priority Action List, Screenshot Verified</h2>
   <div class="tbl-wrap audit-tbl"><table>
     <thead><tr><th style="width:8%">Priority</th><th style="width:30%">Action Item</th><th style="width:17%">Owner</th><th style="width:13%">Estimate</th><th style="width:32%">Business Impact</th></tr></thead>
     <tbody>
       <tr style="background:#fff5f5">
         <td><strong style="color:#ef4444">P0, Today</strong></td>
-        <td>Configure 301 redirect: efone.ca → efone.app at the DNS level</td>
+        <td>Configure 301 redirect: efone.ca ? efone.app at the DNS level</td>
         <td>Developer / Admin</td>
         <td>15 minutes</td>
         <td>Eliminates the "Not Secure" user experience, removes the duplicate brand, and consolidates all efone.ca traffic to the correct website immediately.</td>
@@ -1635,7 +1742,7 @@ body { overflow-x: hidden; }
       </tr>
       <tr style="background:#fff5f5">
         <td><strong style="color:#ef4444">P0, This Week</strong></td>
-        <td>Resolve the incoming call drop bug (1 ring → voicemail redirect)</td>
+        <td>Resolve the incoming call drop bug (1 ring ? voicemail redirect)</td>
         <td>Developer</td>
         <td>Sprint P1</td>
         <td>Removes the top product complaint in Play Store reviews. Directly reduces churn among active users. A real product improvement with a measurable retention impact.</td>
@@ -1780,21 +1887,21 @@ body { overflow-x: hidden; }
     <table>
       <thead><tr><th>Funnel stage</th><th>Status</th><th>Evidence</th></tr></thead>
       <tbody>
-        <tr><td>Awareness → Install</td><td class="win">Working</td><td>5,000+ Play Store installs, some keyword rankings</td></tr>
-        <tr><td><b>Install → Purchase</b></td><td style="color:var(--red);font-weight:700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;color:#d97706"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Broken</td><td>Most usage from internal accounts, not paying customers, 2 years, multiple marketers, no consistent revenue</td></tr>
-        <tr><td>Purchase → Add-on</td><td style="color:var(--muted);">Never designed</td><td>Pure upside, has not been intentionally built</td></tr>
+        <tr><td>Awareness ? Install</td><td class="win">Working</td><td>5,000+ Play Store installs, some keyword rankings</td></tr>
+        <tr><td><b>Install ? Purchase</b></td><td style="color:var(--red);font-weight:700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;color:#d97706"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Broken</td><td>Most usage from internal accounts, not paying customers, 2 years, multiple marketers, no consistent revenue</td></tr>
+        <tr><td>Purchase ? Add-on</td><td style="color:var(--muted);">Never designed</td><td>Pure upside, has not been intentionally built</td></tr>
         <tr><td>Retention / Referral</td><td style="color:var(--muted);">Never designed</td><td>Pure upside, has not been intentionally built</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="success-box"><b>This strategy's #1 priority:</b> Fix Install → Purchase. Likely causes: website messaging conflict, no trust signals at the purchase screen, no clear value at decision point. Everything else is secondary until this link is fixed.</div>
+  <div class="success-box"><b>This strategy's #1 priority:</b> Fix Install ? Purchase. Likely causes: website messaging conflict, no trust signals at the purchase screen, no clear value at decision point. Everything else is secondary until this link is fixed.</div>
 </section>
 
 <!-- 2. AUDIENCE -->
 <section id="audience">
   <div class="sec-label">02 · Target Audience / ICPs</div>
   <h1>Target Audience / ICPs</h1>
-  <p class="lead">4 high-intent segments, all run in parallel. Markets sequenced Phase 1 → 2.</p>
+  <p class="lead">4 high-intent segments, all run in parallel. Markets sequenced Phase 1 ? 2.</p>
 
   <h2>Market phases</h2>
   <div class="tbl-wrap">
@@ -1829,7 +1936,7 @@ body { overflow-x: hidden; }
     </div>
   </div>
 
-  <h2>Feature → audience mapping</h2>
+  <h2>Feature ? audience mapping</h2>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>Feature</th><th>Primary audience</th></tr></thead>
@@ -1906,7 +2013,7 @@ body { overflow-x: hidden; }
         <li>Two years of operating history, stable infrastructure, not an unproven build</li>
         <li>5,000+ Play Store installs, real reactivation potential</li>
         <li>efone.app + efone.ca, domain history and backlinks</li>
-        <li>Tiered plan structure ($8.50 base → $15 with number) enables natural upsell path</li>
+        <li>Tiered plan structure ($8.50 base ? $15 with number) enables natural upsell path</li>
       </ul>
     </div>
     <div class="swot-box swot-w">
@@ -1950,9 +2057,9 @@ body { overflow-x: hidden; }
       <thead><tr><th>SWOT link</th><th>Action</th><th>When</th></tr></thead>
       <tbody>
         <tr><td>Strength + Opportunity</td><td>Lead every channel with reliability + no-ads + business-grade features angle + TextNow-ban + "win clients", out-focus, not out-spend</td><td>Month 1</td></tr>
-        <tr><td>Weakness → fix before scale</td><td>Align /personal landing + pricing page; review campaign; quarterly/yearly plans</td><td>Week 1</td></tr>
+        <tr><td>Weakness ? fix before scale</td><td>Align /personal landing + pricing page; review campaign; quarterly/yearly plans</td><td>Week 1</td></tr>
         <tr><td>efon.io threat</td><td>"eFone.app, Official" framing in ASO title, screenshots, bio</td><td>Week 1</td></tr>
-        <tr><td>Threat: CAC before funnel</td><td>Organic only Month 1; paid only after funnel validated</td><td>Month 1 → 2</td></tr>
+        <tr><td>Threat: CAC before funnel</td><td>Organic only Month 1; paid only after funnel validated</td><td>Month 1 ? 2</td></tr>
       </tbody>
     </table>
   </div>
@@ -2064,7 +2171,7 @@ body { overflow-x: hidden; }
 <section id="journey">
   <div class="sec-label">07 · Customer Journey / Funnel</div>
   <h1>Customer Journey / Funnel</h1>
-  <p class="lead">8 stages, from first touch to referral. The broken link is Install → Purchase. Every channel decision maps to fixing it first.</p>
+  <p class="lead">8 stages, from first touch to referral. The broken link is Install ? Purchase. Every channel decision maps to fixing it first.</p>
 
   <div class="journey">
     <div class="j-step">
@@ -2113,15 +2220,15 @@ body { overflow-x: hidden; }
     <div class="j-step" style="opacity:.35;"><div class="n"> </div><h3></h3><p></p></div>
   </div>
 
-  <h2>Stage → channel map</h2>
+  <h2>Stage ? channel map</h2>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>Stage</th><th>Primary channels</th><th>Key metric</th></tr></thead>
       <tbody>
         <tr><td>Aware</td><td>IG/TikTok Reels, FB groups, YouTube, Google Search, "TextNow ban" content</td><td>Reach, CTR, branded search</td></tr>
         <tr><td>Interest</td><td>ASO listing, /personal landing, blog posts, comparison pages</td><td>Page engagement, saves, time on page</td></tr>
-        <tr><td>Install</td><td>ASO optimization, Meta install campaigns, store CTA</td><td>Installs, install→signup %</td></tr>
-        <tr><td>Activation + Purchase</td><td>In-app UX (fix onboarding), Meta conversions, email welcome</td><td>Signup→purchase %, CPA</td></tr>
+        <tr><td>Install</td><td>ASO optimization, Meta install campaigns, store CTA</td><td>Installs, install?signup %</td></tr>
+        <tr><td>Activation + Purchase</td><td>In-app UX (fix onboarding), Meta conversions, email welcome</td><td>Signup?purchase %, CPA</td></tr>
         <tr><td>Add-on + Retain</td><td>Email upsell, in-app prompts, tutorial reels</td><td>Add-on attach %, churn %</td></tr>
         <tr><td>Referral</td><td>In-app, email, IG Stories, FB groups</td><td>Referral % of new signups</td></tr>
       </tbody>
@@ -2249,7 +2356,7 @@ body { overflow-x: hidden; }
       </tbody>
     </table>
   </div>
-  <div class="info"><b>Post structure (every post):</b> Direct answer in first 2 lines → body → FAQ block (3–5 Q&amp;A) → comparison table where relevant → clear CTA to install / get number.</div>
+  <div class="info"><b>Post structure (every post):</b> Direct answer in first 2 lines ? body ? FAQ block (3–5 Q&amp;A) ? comparison table where relevant ? clear CTA to install / get number.</div>
 </section>
 
 <!-- 9. PAID -->
@@ -2258,7 +2365,7 @@ body { overflow-x: hidden; }
   <h1>Paid Marketing, Month 2</h1>
   <p class="lead">Budget stays conservative until the funnel is validated. Current Personal plan: $8.50/mo (base) or $15/mo (with US/CA number). Cost per number purchase must stay well below the gross margin to achieve positive payback within Month 1.</p>
 
-  <div class="risk-box"><b>Why the budget is conservative:</b> The funnel (install → number purchase → subscription) must be validated organically first. Once conversion rates are established from Month 1 organic data, CPA targets and budget allocation can be set accurately. Scale only when organic data confirms it works.</div>
+  <div class="risk-box"><b>Why the budget is conservative:</b> The funnel (install ? number purchase ? subscription) must be validated organically first. Once conversion rates are established from Month 1 organic data, CPA targets and budget allocation can be set accurately. Scale only when organic data confirms it works.</div>
 
   <h2>A · Meta Ads (Facebook + Instagram), Pakistan first</h2>
   <div class="tbl-wrap">
@@ -2268,7 +2375,7 @@ body { overflow-x: hidden; }
         <tr><td>Objective</td><td>Conversions, optimize for number purchase (not installs alone)</td></tr>
         <tr><td>Audience</td><td>Pakistan, age 22–38, interests: Upwork, Fiverr, freelancing, remote work, small business</td></tr>
         <tr><td>Creative source</td><td>Top-performing organic Reels/carousels from Month 1, not new untested creative</td></tr>
-        <tr><td>Hook</td><td>Ignored calls → US number → client picks up → "from $8.50/mo" (or TextNow-ban angle for PK)</td></tr>
+        <tr><td>Hook</td><td>Ignored calls ? US number ? client picks up ? "from $8.50/mo" (or TextNow-ban angle for PK)</td></tr>
         <tr><td>Test budget</td><td>$15–$25/day ($450–$750/month)</td></tr>
         <tr><td><b>Target CPA (number purchase)</b></td><td class="win"><b>Under $1.50</b></td></tr>
         <tr><td>Retargeting</td><td>Pricing-page visitors who didn't buy, 3–5× cheaper to convert</td></tr>
@@ -2360,7 +2467,7 @@ body { overflow-x: hidden; }
   </div>
   <div class="week-block">
     <div class="wh">Month 1, Week 4</div>
-    <p>Content calendar Week 4 live · Blog posts 7–8 published · Full funnel review (Install → Purchase) before ads go live · Month 2 ad setup finalized, pixels verified</p>
+    <p>Content calendar Week 4 live · Blog posts 7–8 published · Full funnel review (Install ? Purchase) before ads go live · Month 2 ad setup finalized, pixels verified</p>
   </div>
   <div class="week-block">
     <div class="wh">Month 2, Paid Launch + Revenue Start</div>
@@ -2413,9 +2520,9 @@ body { overflow-x: hidden; }
     <table>
       <thead><tr><th>Stage</th><th>Metric</th><th>Target</th></tr></thead>
       <tbody>
-        <tr><td>Install → Purchase</td><td>Conversion rate</td><td class="win">8–12%</td></tr>
-        <tr><td>Purchase → Add-on</td><td>Attach rate</td><td class="win">20–30%</td></tr>
-        <tr><td>Purchase → Retained</td><td>Monthly churn</td><td class="win">Under 5%</td></tr>
+        <tr><td>Install ? Purchase</td><td>Conversion rate</td><td class="win">8–12%</td></tr>
+        <tr><td>Purchase ? Add-on</td><td>Attach rate</td><td class="win">20–30%</td></tr>
+        <tr><td>Purchase ? Retained</td><td>Monthly churn</td><td class="win">Under 5%</td></tr>
       </tbody>
     </table>
   </div>
@@ -2576,7 +2683,7 @@ body { overflow-x: hidden; }
   <h2>1. Departments Management</h2>
   <div class="tbl-wrap"><table><tbody>
     <tr><td style="width:30%"><b>What it is</b></td><td>Create separate departments within the account, Sales, Support, Billing, Technical. Each department has its own dedicated call routing rules.</td></tr>
-    <tr><td><b>How it works</b></td><td>Incoming call → IVR: "Press 1 for Sales, Press 2 for Support" → routes directly to that department's assigned agents.</td></tr>
+    <tr><td><b>How it works</b></td><td>Incoming call ? IVR: "Press 1 for Sales, Press 2 for Support" ? routes directly to that department's assigned agents.</td></tr>
     <tr><td><b>Content Angle</b></td><td>"A 5-person agency set up a Fortune 500-level reception system in 60 seconds." (Reel)</td></tr>
     <tr><td><b>Customer Value</b></td><td>Professional brand image, zero misdirected calls, small team operates with enterprise-grade reception.</td></tr>
   </tbody></table></div>
@@ -2592,7 +2699,7 @@ body { overflow-x: hidden; }
   <h2>3. Branding &amp; Custom Greetings</h2>
   <div class="tbl-wrap"><table><tbody>
     <tr><td style="width:30%"><b>What it is</b></td><td>A custom recorded greeting in your own voice, configurable business hours, and the company name displayed in the caller ID of all outgoing calls.</td></tr>
-    <tr><td><b>How it works</b></td><td>Record a greeting: "Welcome to XYZ Company!" → plays automatically on every incoming call. Outside business hours → automatically routes to voicemail.</td></tr>
+    <tr><td><b>How it works</b></td><td>Record a greeting: "Welcome to XYZ Company!" ? plays automatically on every incoming call. Outside business hours ? automatically routes to voicemail.</td></tr>
     <tr><td><b>Content Angle</b></td><td>"From the first ring, the customer knows they're dealing with a professional business." (post)</td></tr>
     <tr><td><b>Customer Value</b></td><td>Immediate brand credibility, eliminates informal "hello?" call answering and replaces it with a consistent, professional reception experience.</td></tr>
   </tbody></table></div>
@@ -2600,7 +2707,7 @@ body { overflow-x: hidden; }
   <h2>4. Phone Number Purchase &amp; Assignment</h2>
   <div class="tbl-wrap"><table><tbody>
     <tr><td style="width:30%"><b>What it is</b></td><td>Purchase US or Canada local, toll-free, or vanity numbers instantly. Port an existing number at no charge. Assign numbers to specific departments or individual agents.</td></tr>
-    <tr><td><b>How it works</b></td><td>+1 800 = main line (IVR) → +1 647 = Sales department → +1 416 = individual agent. Time-based routing: 9am–5pm routes to Sales; after 5pm routes to voicemail automatically.</td></tr>
+    <tr><td><b>How it works</b></td><td>+1 800 = main line (IVR) ? +1 647 = Sales department ? +1 416 = individual agent. Time-based routing: 9am–5pm routes to Sales; after 5pm routes to voicemail automatically.</td></tr>
     <tr><td><b>Content Angle</b></td><td>"A real US toll-free number from Pakistan, for $4.50/month." (post / Reel)</td></tr>
     <tr><td><b>Customer Value</b></td><td>Zero missed calls, professional multi-number routing, fully scalable, adding an agent takes under a minute and requires no hardware.</td></tr>
   </tbody></table></div>
@@ -2610,9 +2717,9 @@ body { overflow-x: hidden; }
     <thead><tr><th>Channel</th><th>How It Works</th><th>Customer Value</th></tr></thead>
     <tbody>
       <tr><td><b>Calls</b></td><td>HD calling, IVR, call queues, recording, voicemail-to-email, AI transcription</td><td>No missed calls, quality log, automatic notes</td></tr>
-      <tr><td><b>Email → Tickets</b></td><td>Customer email → automatically creates a support ticket → agent replies → customer receives an automatic status update</td><td>No email lost, every issue tracked to resolution, unified team inbox</td></tr>
-      <tr><td><b>WhatsApp / Web Chat</b></td><td>AI chat widget on the website → 74% of questions resolved by AI automatically → remaining queries auto-converted to tickets for agent follow-up</td><td>24/7 customer support without additional headcount</td></tr>
-      <tr><td><b>Manual Ticket</b></td><td>Agent handles a call → manually creates a ticket with full notes → status tracked through to resolution</td><td>Nothing falls through the cracks, every interaction is logged</td></tr>
+      <tr><td><b>Email ? Tickets</b></td><td>Customer email ? automatically creates a support ticket ? agent replies ? customer receives an automatic status update</td><td>No email lost, every issue tracked to resolution, unified team inbox</td></tr>
+      <tr><td><b>WhatsApp / Web Chat</b></td><td>AI chat widget on the website ? 74% of questions resolved by AI automatically ? remaining queries auto-converted to tickets for agent follow-up</td><td>24/7 customer support without additional headcount</td></tr>
+      <tr><td><b>Manual Ticket</b></td><td>Agent handles a call ? manually creates a ticket with full notes ? status tracked through to resolution</td><td>Nothing falls through the cracks, every interaction is logged</td></tr>
       <tr><td><b>AI Auto-Resolution</b></td><td>74% of queries handled and closed by AI. Average resolution time: 4 minutes. Customer satisfaction score: 4.8/5.</td><td>Reduces support staffing costs; customers receive faster resolutions.</td></tr>
     </tbody>
   </table></div>
@@ -2620,7 +2727,7 @@ body { overflow-x: hidden; }
   <h2>6. AI Help Desk, EasySupport (Biggest USP)</h2>
   <div class="hero" style="background:linear-gradient(135deg,#eff6ff,#eff6ff);border-left-color:#1e40af;">
     <b>EasySupport is included in the $29 Business plan at no additional cost.</b> Competing platforms charge $40–$60 per user as a separate tool for this functionality. With eFone, it is fully bundled.<br><br>
-    AI chat widget → automatic ticket creation → automatic ETA updates → unified inbox consolidating calls and tickets in one view. 74% of queries resolved without agent involvement. Average resolution time: 4 minutes. Customer satisfaction score: 4.8/5.
+    AI chat widget ? automatic ticket creation ? automatic ETA updates ? unified inbox consolidating calls and tickets in one view. 74% of queries resolved without agent involvement. Average resolution time: 4 minutes. Customer satisfaction score: 4.8/5.
   </div>
   <div class="tbl-wrap"><table><tbody>
     <tr><td style="width:30%"><b>Content Angle</b></td><td>"We handle 40+ customer queries per day with a single support agent. Here is how." (LinkedIn case study)</td></tr>
@@ -2799,7 +2906,7 @@ body { overflow-x: hidden; }
     <thead><tr><th>KPI</th><th>Month 1 Target</th><th>Month 2 Target</th><th>Month 3 Target</th></tr></thead>
     <tbody>
       <tr><td><b>Trial signups (free)</b></td><td>10–15</td><td>20–30</td><td>30–40 cumulative</td></tr>
-      <tr><td><b>Trial → Paid conversion</b></td><td>Track only</td><td>10–15%</td><td>15–20%</td></tr>
+      <tr><td><b>Trial ? Paid conversion</b></td><td>Track only</td><td>10–15%</td><td>15–20%</td></tr>
       <tr><td><b>Paying businesses</b></td><td>1–3</td><td>3–6</td><td class="win">5–10</td></tr>
       <tr><td><b>Avg seats per customer</b></td><td>Track only</td><td>3–5 seats</td><td>5–10 seats</td></tr>
       <tr><td><b>Business MRR</b></td><td>$150–$500</td><td>$500–$1,500</td><td class="win">$2,000–$5,000</td></tr>
@@ -2833,7 +2940,8 @@ body { overflow-x: hidden; }
   <h1>Team Tasks</h1>
   <p class="lead">Add tasks to your section, update status, and track progress in real time, shared across the team.</p>
 
-  <!-- Role Tabs -->
+  <!-- Role Tabs + Add -->
+  <div class="team-board-toolbar">
   <div class="role-tabs">
     <button class="role-tab active" data-role="designer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Designer</button>
     <button class="role-tab" data-role="writer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 8.5-8.5z"/></svg> Content Writer</button>
@@ -2842,8 +2950,10 @@ body { overflow-x: hidden; }
   </div>
 
   <button class="add-task-btn" id="addTaskBtn">+ Add Task</button>
+  </div>
 
   <!-- Kanban Columns -->
+  <div class="kanban-wrap">
   <div class="kanban">
     <div class="k-col">
       <div class="k-head todo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/></svg> Todo <span class="k-count" id="cnt-todo">0</span></div>
@@ -2865,6 +2975,7 @@ body { overflow-x: hidden; }
       <div class="k-head blocked"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg> Blocked <span class="k-count" id="cnt-blocked">0</span></div>
       <div id="col-blocked" class="k-body"></div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -2974,7 +3085,7 @@ body { overflow-x: hidden; }
   </div>
   <div class="flag-item">
     <h3>Flag 4, The Real Broken Link: Install to Purchase Conversion</h3>
-    <p>Awareness → Install is working (5,000+ installs). The 2-year revenue problem is almost certainly at the Install → Purchase stage, messaging conflict at purchase screen, no trust signals, no clear value at the decision point. This is what this strategy fixes first.</p>
+    <p>Awareness ? Install is working (5,000+ installs). The 2-year revenue problem is almost certainly at the Install ? Purchase stage, messaging conflict at purchase screen, no trust signals, no clear value at the decision point. This is what this strategy fixes first.</p>
   </div>
   <div class="flag-item">
     <h3>Flag 5, No Quarterly or Annual Pricing Option Available</h3>
@@ -3016,7 +3127,7 @@ body { overflow-x: hidden; }
     <li><input type="checkbox" id="c16"><span>Meta + Google pixels installed with all conversion events</span></li>
     <li><input type="checkbox" id="c17"><span>6–10 ad creatives exported from top organic posts</span></li>
     <li><input type="checkbox" id="c18"><span>Audiences defined (PK 22–38, Upwork/Fiverr/freelancing interests)</span></li>
-    <li><input type="checkbox" id="c19"><span>Full funnel review (Install → Purchase) done before ads go live</span></li>
+    <li><input type="checkbox" id="c19"><span>Full funnel review (Install ? Purchase) done before ads go live</span></li>
   </ul>
 
   <div class="cg">Month 2: Paid launch</div>
@@ -3182,7 +3293,7 @@ document.querySelectorAll('nav a').forEach(a => {
     window.scrollTo(0, 0);
   };
 });
-/* ── Mobile sidebar toggle ── */
+/* -- Mobile sidebar toggle -- */
 function openSidebar() {
   document.getElementById('sidebar').classList.add('open');
   document.getElementById('sidebarOverlay').classList.add('show');
@@ -3242,7 +3353,7 @@ if(supabaseReady){
             cb.checked = checked;
             cb.closest('li').classList.toggle('done', checked);
             updateProgress();
-            showSync('Updated by team ↻', '#1e40af');
+            showSync('Updated by team ?', '#1e40af');
           }
         })
     .subscribe();
@@ -3259,7 +3370,7 @@ const ROLES = {
   seo_dev:  { label: 'SEO + Web Dev',   color: '#1e40af' }
 };
 
-/* ── SVG Icon maps ── */
+/* -- SVG Icon maps -- */
 const STATUS_SVG = {
   todo:        `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>`,
   in_progress: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
@@ -3296,7 +3407,7 @@ const STATUS_CYCLE = ['todo','in_progress','review','done','blocked'];
 const STATUS_ICONS = { todo:'', in_progress:'', review:'', done:'', blocked:'' }; // replaced by STATUS_SVG
 const TYPE_ICONS   = {}; // replaced by TYPE_SVG
 
-/* ── Sort helpers ── */
+/* -- Sort helpers -- */
 const PRI_ORDER  = { critical:0, high:1, medium:2, low:3 };
 const WEEK_ORDER = { 1:0, 2:1, 3:2, 4:3, 5:4, 9:5 };   /* 5=Month2, 9=Month3 */
 const WEEK_URGENCY_CLASS = { 1:'uw1', 2:'uw2', 3:'uw3', 4:'uw4', 5:'uwm2', 9:'uwm3' };
@@ -3348,9 +3459,23 @@ function renderBoard() {
   });
   setupDragDrop();
   updateTaskProgress();
+  updateKanbanScroll();
 }
 
-/* ── Smooth pointer-based drag (no HTML5 ghost lag) ── */
+function updateKanbanScroll() {
+  const wrap = document.querySelector('.kanban-wrap');
+  const board = document.querySelector('.kanban');
+  if (!wrap || !board) return;
+  const check = () => wrap.classList.toggle('can-scroll', board.scrollWidth > board.clientWidth + 2);
+  check();
+  if (!board._scrollBound) {
+    board._scrollBound = true;
+    board.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check, { passive: true });
+  }
+}
+
+/* -- Smooth pointer-based drag (no HTML5 ghost lag) -- */
 const pd = { active: false, taskId: null, clone: null, src: null, ox: 0, oy: 0, cx: 0, cy: 0, raf: 0 };
 
 function setupDragDrop() {
@@ -3453,7 +3578,7 @@ function dragEnd() {
   }
 }
 
-/* ── Task Progress ── */
+/* -- Task Progress -- */
 function updateTaskProgress() {
   const total = allTasks.length;
   const done  = allTasks.filter(t => t.status === 'done').length;
@@ -3595,8 +3720,8 @@ document.addEventListener('keydown', e => {
 /* ---- Real-time ---- */
 if(supabaseReady){
   sb.channel('tasks-rt')
-    .on('postgres_changes',{event:'INSERT',schema:'public',table:'tasks'},({new:t})=>{ if(!allTasks.find(x=>x.id===t.id)){allTasks.unshift(t);renderBoard();renderCalendar();showSync('New task ↻','#1e40af');} })
-    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'tasks'},({new:t})=>{ const i=allTasks.findIndex(x=>x.id===t.id);if(i>-1){allTasks[i]=t;renderBoard();renderCalendar();showSync('Updated ↻','#0891b2');} })
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'tasks'},({new:t})=>{ if(!allTasks.find(x=>x.id===t.id)){allTasks.unshift(t);renderBoard();renderCalendar();showSync('New task ?','#1e40af');} })
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'tasks'},({new:t})=>{ const i=allTasks.findIndex(x=>x.id===t.id);if(i>-1){allTasks[i]=t;renderBoard();renderCalendar();showSync('Updated ?','#0891b2');} })
     .on('postgres_changes',{event:'DELETE',schema:'public',table:'tasks'},({old:t})=>{ allTasks=allTasks.filter(x=>x.id!==t.id);renderBoard();renderCalendar(); })
     .subscribe();
 }
