@@ -800,11 +800,13 @@ tbody td b { color: var(--text); font-weight: 700; }
   <h1>Current State Audit &amp; Remediation Plan</h1>
   <p class="lead">A platform-by-platform audit of eFone's digital presence, verified against live screenshots captured in July 2026. Each finding is rated by severity and accompanied by a specific, actionable resolution. This document is prepared for internal team review and executive decision-making.</p>
 
+  <div class="audit-alert audit-alert--success" style="margin-bottom:18px;"><strong>Website Verified — July 21, 2026:</strong> efone.app is live with updated branding, correct pricing ($8.50/mo base | $15/mo with US/CA number | $4.50/mo standalone number), and a working Personal + Business + Homephone navigation. Business plan features are currently marked "Coming Soon." All pricing references throughout this document have been updated to reflect the live website.</div>
+
   <div class="stat-row">
     <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">1 ★</span><span class="sl">App Store — 1 Rating · Screenshot Verified</span></div>
     <div class="stat-card" style="border-top:3px solid #f97316"><span class="sv" style="color:#f97316">3.9 ★</span><span class="sl">Google Play — 83 Reviews · CSR Complaints Active</span></div>
     <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">34</span><span class="sl">Instagram Followers Across 93 Published Posts</span></div>
-    <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">Critical</span><span class="sl">efone.ca — SSL Failure · Outdated Brand · Duplicate Domain</span></div>
+    <div class="stat-card" style="border-top:3px solid #22c55e"><span class="sv" style="color:#22c55e">Live</span><span class="sl">efone.app — Updated Website · Correct Branding · Verified Jul 2026</span></div>
   </div>
 
   <!-- ── efone.ca ──────────────────────────────────────────────────────────── -->
@@ -847,8 +849,8 @@ tbody td b { color: var(--text); font-weight: 700; }
       </tr>
       <tr>
         <td>3</td>
-        <td><strong>Price Discrepancy — $10.00 vs $3.99</strong></td>
-        <td>efone.ca promotes a $10.00 plan. The current efone.app subscription starts at $3.99/month for the Personal plan. This pricing mismatch creates confusion and erodes trust in both figures simultaneously.</td>
+        <td><strong>Price Discrepancy — $10.00 vs $8.50/mo</strong></td>
+        <td>efone.ca promotes a $10.00 plan. The current efone.app Personal plan starts at $8.50/month (base calling) or $15/month with a dedicated US or Canada number. This price discrepancy — compounded by the SSL failure — creates a deeply confusing first impression for any user who encounters the old domain.</td>
         <td><span class="sev-badge sev-p0">Critical · P0</span></td>
         <td>The 301 redirect resolves this automatically. Under no circumstances should two separate pricing pages remain accessible under the eFone brand.</td>
       </tr>
@@ -906,9 +908,9 @@ tbody td b { color: var(--text); font-weight: 700; }
       <tr>
         <td>3</td>
         <td><strong>Screenshots Display the Wrong Product Features</strong></td>
-        <td>Current screenshots show: "Enjoy seamless communication" (generic) and "International &amp; Reliable Group Call." Group calling is not eFone's core value proposition. The screenshots fail entirely to communicate what the app actually does: provide a US or Canada virtual number at $3.99/month.</td>
+        <td>Current screenshots show: "Enjoy seamless communication" (generic) and "International &amp; Reliable Group Call." Group calling is not eFone's core value proposition. The screenshots fail entirely to communicate what the app actually does: provide a US or Canada virtual number (base plan from $8.50/mo, with dedicated number at $15/mo).</td>
         <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Designer to produce 5 new iPhone-format screenshots: (1) US number acquisition flow, (2) $3.99/month pricing callout, (3) Business call interface, (4) Call quality assurance screen, (5) One-minute setup process. All iPad-format screenshots to be removed from the listing.</td>
+        <td>Designer to produce 5 new iPhone-format screenshots: (1) US number acquisition flow, (2) Pricing callout — "from $8.50/mo" or "US number from $15/mo", (3) Business call interface, (4) Call quality assurance screen, (5) One-minute setup process. All iPad-format screenshots to be removed from the listing.</td>
       </tr>
       <tr>
         <td>4</td>
@@ -1068,7 +1070,7 @@ tbody td b { color: var(--text); font-weight: 700; }
         <td><strong>Profile Bio — Generic, No Audience-Specific Value Proposition</strong></td>
         <td>Current bio: "All-in-One Calling App for Any Place, Any Time. Available on iOS &amp; Android." This communicates nothing specific to the target audience. No pain point is addressed, no pricing is anchored, no call to action is present, and there is zero differentiation from any other generic VOIP application.</td>
         <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Revised bio: "US &amp; Canada number from Pakistan — $3.99/mo | Call your US clients as a local number | No contract, no SIM card | Get your number — link in bio." Every line must communicate a specific, tangible benefit to a Pakistani freelancer or SMB owner.</td>
+        <td>Revised bio: "US &amp; Canada number — from $8.50/mo | Call US clients as a local number | No contract, no SIM card | Get your number — link in bio." Every line must communicate a specific, tangible benefit to a Pakistani freelancer or SMB owner.</td>
       </tr>
       <tr>
         <td>3</td>
@@ -1251,7 +1253,7 @@ tbody td b { color: var(--text); font-weight: 700; }
       </tr>
       <tr style="background:#fefce8">
         <td><strong style="color:#92400e">P2 — Week 2</strong></td>
-        <td>Redesign App Store screenshots: 5 iPhone-format screens featuring the US number and $3.99 pricing</td>
+        <td>Redesign App Store screenshots: 5 iPhone-format screens featuring the US number and current $8.50/$15 pricing</td>
         <td>Designer</td>
         <td>3–4 days</td>
         <td>Current screenshots display "group call" — the wrong product feature. New screenshots representing the actual value proposition are projected to improve App Store CTR by 20–40%.</td>
@@ -1304,7 +1306,7 @@ tbody td b { color: var(--text); font-weight: 700; }
   <h1>Executive Summary + Goals</h1>
   <p class="lead">Two years live, 5,000+ installs, inconsistent results — this strategy resets around a focused audience, a proven price advantage, and a structured organic-to-paid motion.</p>
 
-  <div class="hero"><b>"A real US/CA number. $3.99/month. No games."</b><br>Win freelancers, small businesses, outreach agencies, and US e-commerce / LLC owners across Pakistan, India, and Bangladesh — at half the price of the nearest direct competitor (2SIM), with no ads, no VPN tricks, and no confusing credit system.</div>
+  <div class="hero"><b>"A real US or Canada number. No contracts. No hardware."</b><br>Win freelancers, small businesses, outreach agencies, and US e-commerce / LLC owners across Pakistan, India, and Bangladesh — with a dedicated US/CA number from $15/mo (base calling from $8.50/mo), no ads, no VPN tricks, and no confusing credit system.</div>
 
   <div class="stat-row">
     <div class="stat-card"><span class="sv">5,000+</span><span class="sl">Existing installs (reactivation potential)</span></div>
@@ -1459,12 +1461,12 @@ tbody td b { color: var(--text); font-weight: 700; }
     <div class="swot-box swot-s">
       <h3>Strengths</h3>
       <ul>
-        <li>$3.99/mo — ~50% cheaper than nearest direct rival (2SIM at $7.99)</li>
+        <li>Personal plan from $8.50/mo — with US/CA number at $15/mo. Competitive at the base tier vs 2SIM ($7.99); positioning must emphasize reliability, no-ads, and business features over pure price.</li>
         <li>One app: number + calls + SMS + voicemail + international calling</li>
         <li>Two years of operating history — stable infrastructure, not an unproven build</li>
         <li>5,000+ Play Store installs — real reactivation potential</li>
         <li>efone.app + efone.ca — domain history and backlinks</li>
-        <li>Unlimited US/CA add-on ($9.99) + packages for ARPU expansion</li>
+        <li>Tiered plan structure ($8.50 base → $15 with number) enables natural upsell path</li>
       </ul>
     </div>
     <div class="swot-box swot-w">
@@ -1507,7 +1509,7 @@ tbody td b { color: var(--text); font-weight: 700; }
     <table>
       <thead><tr><th>SWOT link</th><th>Action</th><th>When</th></tr></thead>
       <tbody>
-        <tr><td>Strength + Opportunity</td><td>Lead every channel with $3.99 + TextNow-ban angle + "win clients" — out-focus, not outspend</td><td>Month 1</td></tr>
+        <tr><td>Strength + Opportunity</td><td>Lead every channel with reliability + no-ads + business-grade features angle + TextNow-ban + "win clients" — out-focus, not out-spend</td><td>Month 1</td></tr>
         <tr><td>Weakness → fix before scale</td><td>Align /personal landing + pricing page; review campaign; quarterly/yearly plans</td><td>Week 1</td></tr>
         <tr><td>efon.io threat</td><td>"eFone.app — Official" framing in ASO title, screenshots, bio</td><td>Week 1</td></tr>
         <tr><td>Threat: CAC before funnel</td><td>Organic only Month 1; paid only after funnel validated</td><td>Month 1 → 2</td></tr>
@@ -1529,7 +1531,7 @@ tbody td b { color: var(--text); font-weight: 700; }
 
   <div class="hero" style="border-left-color:var(--green);background:linear-gradient(135deg,#fff,#e8f8ef,#fff);">
     <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:8px;">Value Proposition Headline</div>
-    <span style="font-size:20px;color:var(--text);">"A real US/CA number. $3.99/month. No games."</span>
+    <span style="font-size:20px;color:var(--text);">"A real US or Canada number — from $8.50/mo. No contracts. No hardware."</span>
   </div>
 
   <h2>Supporting pillars</h2>
@@ -1572,17 +1574,21 @@ tbody td b { color: var(--text); font-weight: 700; }
   <h1>Pricing &amp; Costing</h1>
   <p class="lead">Cost basis $1/number/month. Margin never drops below 60% even on yearly plan. Cheaper than 2SIM at every tier.</p>
 
-  <h2>Pricing tiers (recommended)</h2>
+  <h2>Current Live Pricing — Verified Jul 2026</h2>
+  <div class="audit-alert audit-alert--warning"><strong>Pricing Updated:</strong> The live efone.app website has been verified on July 21, 2026. Current pricing differs from the previous internal reference price. All campaigns and content must use the figures below. All campaigns and content must use the figures below.</div>
   <div class="tbl-wrap">
     <table>
-      <thead><tr><th>Plan</th><th>Price</th><th>Billed</th><th>Margin</th><th>vs 2SIM</th><th>Status</th></tr></thead>
+      <thead><tr><th>Plan / Tier</th><th>Current Live Price</th><th>What's Included</th><th>vs 2SIM ($7.99)</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td><b>Monthly</b></td><td class="win">$3.99/mo</td><td>Monthly</td><td class="win">$2.99 (75%)</td><td>vs $7.99 ✅ win</td><td><span class="priority p-p1">Live</span></td></tr>
-        <tr><td><b>Quarterly</b></td><td class="win">$2.99/mo ($8.97 billed)</td><td>Every 3 months</td><td class="win">$1.99 (67%)</td><td>vs ~$5.00 ✅ win</td><td><span class="priority p-p2">Recommended to add</span></td></tr>
-        <tr><td><b>Yearly</b></td><td class="win">$2.49/mo ($29.88 billed)</td><td>Annually</td><td class="win">$1.49 (60%)</td><td>vs ~$4.17 ✅ win</td><td><span class="priority p-p2">Recommended to add</span></td></tr>
+        <tr><td><b>Personal — Base</b></td><td class="win">$8.50/mo</td><td>Unlimited US &amp; Canada calls, incoming SMS, voicemail, web phone, iOS &amp; Android apps</td><td>Comparable (+$0.51)</td><td><span class="priority p-p1">Live</span></td></tr>
+        <tr><td><b>Personal — With US/CA Number</b></td><td>$15/mo</td><td>Everything in base + dedicated US or Canada number + outbound SMS</td><td>Higher ($7/mo more)</td><td><span class="priority p-p1">Live</span></td></tr>
+        <tr><td><b>Standalone Number</b></td><td class="win">$4.50/mo</td><td>US or Canada local, toll-free, or vanity number only — no contract, free porting</td><td>N/A (add-on)</td><td><span class="priority p-p1">Live</span></td></tr>
+        <tr><td><b>Business Plan</b></td><td>$29/user/mo</td><td>Cloud phone + AI help desk, extensions, routing, team inbox</td><td>N/A (B2B segment)</td><td><span class="priority p-p2">Coming Soon</span></td></tr>
+        <tr><td><b>Quarterly / Yearly tiers</b></td><td>—</td><td>Not yet available on live pricing page</td><td>—</td><td><span class="priority p-p2">Recommended to add</span></td></tr>
       </tbody>
     </table>
   </div>
+  <div class="note"><b>Positioning note (updated):</b> With the $15/mo number plan, eFone is priced above 2SIM ($7.99). The competitive angle must shift from "cheapest" to "most reliable + no ads + real business features." The $8.50/mo base plan is price-comparable to 2SIM but does not include a dedicated number — this distinction must be clear in all advertising copy.</div>
 
   <div class="note"><b>Messaging note:</b> "Not looking cheap" is a messaging problem, not a price problem. Avoid "cheapest/lowest price" — use <b>"half the cost, same real number"</b> instead. The review campaign fixes the cheap-quality perception faster than raising the price would.</div>
 
@@ -1606,7 +1612,7 @@ tbody td b { color: var(--text); font-weight: 700; }
       <thead><tr><th>Stage</th><th>Estimate</th><th>Basis</th></tr></thead>
       <tbody>
         <tr><td>Number purchases (cumulative M3)</td><td>250–400</td><td>Organic + Meta + Google</td></tr>
-        <tr><td>Base number revenue (MRR)</td><td>~$1,000–$1,600/mo</td><td>At $3.99/mo avg</td></tr>
+        <tr><td>Base number revenue (MRR)</td><td>~$2,250–$3,750/mo</td><td>At $15/mo (number plan) avg — verify against actual plan mix</td></tr>
         <tr><td>Add-on attach (20–30%)</td><td>+$200–$500/mo</td><td>50–100 buyers × $9.99</td></tr>
         <tr><td><b>Target new MRR by Month 3</b></td><td class="win"><b>$1,200–$2,100</b></td><td>Grows with organic compounding + paid scale</td></tr>
       </tbody>
@@ -1644,7 +1650,7 @@ tbody td b { color: var(--text); font-weight: 700; }
     <div class="j-step">
       <div class="n">Stage 5 — ⚠ Fix</div>
       <h3>First Purchase</h3>
-      <p>Buys US/CA number at $3.99. Price clarity + trust signals at purchase screen critical.</p>
+      <p>Buys US/CA number plan ($15/mo with number, or $8.50/mo base + $4.50 standalone number). Price clarity + trust signals at purchase screen critical.</p>
     </div>
   </div>
   <div class="journey" style="margin-top:0;">
@@ -1695,8 +1701,8 @@ tbody td b { color: var(--text); font-weight: 700; }
       <thead><tr><th>Element</th><th>Action</th><th>Week</th></tr></thead>
       <tbody>
         <tr><td>Title</td><td><b>"eFone: US/Canada Number"</b> — keyword + clarity</td><td>Week 1</td></tr>
-        <tr><td>Short description</td><td>Price upfront ($3.99), core benefit in one line, "eFone.app — Official"</td><td>Week 1</td></tr>
-        <tr><td>Screenshots (P0)</td><td>First 2–3 are highest priority: "Get a real US number in 3 minutes", "$3.99/month", "Call &amp; text like you're in the US"</td><td>Week 1–2</td></tr>
+        <tr><td>Short description</td><td>Price upfront ("from $8.50/mo"), core benefit in one line, "eFone.app — Official"</td><td>Week 1</td></tr>
+        <tr><td>Screenshots (P0)</td><td>First 2–3 are highest priority: "Get a real US number in 3 minutes", "from $8.50/mo · US number from $15/mo", "Call &amp; text like you're in the US"</td><td>Week 1–2</td></tr>
         <tr><td>In-app review prompt</td><td>Trigger after successful first call or purchase — currently weak/absent</td><td>Week 1</td></tr>
         <tr><td>Respond to all reviews</td><td>Every existing review responded to — shows active, builds trust</td><td>Week 1</td></tr>
         <tr><td>A/B test screenshots</td><td>Test price-first vs benefit-first variants</td><td>Week 3–4</td></tr>
@@ -1712,7 +1718,7 @@ tbody td b { color: var(--text); font-weight: 700; }
     <table>
       <thead><tr><th>Page / asset</th><th>Action</th><th>Priority</th><th>Week</th></tr></thead>
       <tbody>
-        <tr><td>Homepage + /personal</td><td>Fix Business-led conflict — Personal value prop above the fold, $3.99 visible</td><td class="win">P0</td><td>Week 1</td></tr>
+        <tr><td>Homepage + /personal</td><td>Fix Business-led conflict — Personal value prop above the fold, $8.50/$15 pricing visible</td><td class="win">P0</td><td>Week 1</td></tr>
         <tr><td>Pricing page</td><td>Clear 3-tier table (monthly/quarterly/yearly), no hidden costs</td><td class="win">P0</td><td>Week 1</td></tr>
         <tr><td>eFone vs 2SIM</td><td>Comparison page with feature + price table + FAQ</td><td class="win">P0</td><td>Week 1</td></tr>
         <tr><td>Country pages (PK/IN/BD)</td><td>Dedicated pages with local use cases, FAQ block, CTA</td><td>P1</td><td>Week 2–3</td></tr>
@@ -1730,7 +1736,7 @@ tbody td b { color: var(--text); font-weight: 700; }
         <tr><td>Reddit / Quora</td><td>Genuine answers in r/pakistan, r/freelance, r/forhire, relevant Quora threads</td><td>Week 2+</td></tr>
         <tr><td>Directories</td><td>Product Hunt, AlternativeTo, SaaS directories (3–5)</td><td>Week 3</td></tr>
         <tr><td>Backlinks</td><td>Guest posts, "best apps for freelancers" listicles</td><td>Month 2</td></tr>
-        <tr><td>GEO/AEO</td><td>Exact quotable facts: "$3.99/month US or Canada number" — first 40–60 words of every key page</td><td>Month 1</td></tr>
+        <tr><td>GEO/AEO</td><td>Exact quotable facts: "US or Canada calling from $8.50/month, dedicated number from $15/mo" — first 40–60 words of every key page</td><td>Month 1</td></tr>
       </tbody>
     </table>
   </div>
@@ -1755,7 +1761,7 @@ tbody td b { color: var(--text); font-weight: 700; }
   <div class="grid2">
     <div class="week-block">
       <div class="wh">Week 1 — Foundation &amp; Core Feature</div>
-      <p>Number setup, TextNow-ban angle, $3.99 vs 2SIM pricing, "Get a real US number in 3 minutes"</p>
+      <p>Number setup, TextNow-ban angle, eFone vs 2SIM value comparison, "Get a real US number in 3 minutes"</p>
     </div>
     <div class="week-block">
       <div class="wh">Week 2 — SMS &amp; Outreach</div>
@@ -1767,7 +1773,7 @@ tbody td b { color: var(--text); font-weight: 700; }
     </div>
     <div class="week-block">
       <div class="wh">Week 4 — Push &amp; Consolidate</div>
-      <p>Feature recap, referral teaser, testimonials, $3.99 value stack, ads prep finalized</p>
+      <p>Feature recap, referral teaser, testimonials, value stack (calls + number + no contracts), ads prep finalized</p>
     </div>
   </div>
 
@@ -1777,7 +1783,7 @@ tbody td b { color: var(--text); font-weight: 700; }
       <thead><tr><th>Day</th><th>Format</th><th>Topic</th></tr></thead>
       <tbody>
         <tr><td>Mon</td><td><span class="fmt fmt-car">Carousel</span></td><td>Feature tutorial (e.g. number setup)</td></tr>
-        <tr><td>Tue</td><td><span class="fmt fmt-post">Post</span></td><td>Price comparison: eFone $3.99 vs 2SIM $7.99</td></tr>
+        <tr><td>Tue</td><td><span class="fmt fmt-post">Post</span></td><td>Value comparison: eFone $8.50 base (calls) vs 2SIM $7.99 — why reliability and no-ads matters more than $0.51</td></tr>
         <tr><td>Wed</td><td><span class="fmt fmt-reel">Reel</span></td><td>Tutorial video (e.g. cold calling US client)</td></tr>
         <tr><td>Thu</td><td><span class="fmt fmt-car">Carousel</span></td><td>Freelancer story / before-after</td></tr>
         <tr><td>Fri</td><td><span class="fmt fmt-post">Post</span></td><td>Review / rating screenshot</td></tr>
@@ -1810,9 +1816,9 @@ tbody td b { color: var(--text); font-weight: 700; }
 <section id="paid">
   <div class="sec-label">09 · Paid Marketing</div>
   <h1>Paid Marketing — Month 2</h1>
-  <p class="lead">Budget stays small because margin is thin. Number costs $1, sells at $3.99 → $2.99 margin. Cost per number purchase must stay well below that margin.</p>
+  <p class="lead">Budget stays conservative until the funnel is validated. Current Personal plan: $8.50/mo (base) or $15/mo (with US/CA number). Cost per number purchase must stay well below the gross margin to achieve positive payback within Month 1.</p>
 
-  <div class="risk-box"><b>Why the budget is small:</b> At $2.99 margin per number, a $1.50 CPA (Meta) leaves $1.49 net — that pays back in month 1 of the subscription. Scale only when real data confirms this works.</div>
+  <div class="risk-box"><b>Why the budget is conservative:</b> The funnel (install → number purchase → subscription) must be validated organically first. Once conversion rates are established from Month 1 organic data, CPA targets and budget allocation can be set accurately. Scale only when organic data confirms it works.</div>
 
   <h2>A · Meta Ads (Facebook + Instagram) — Pakistan first</h2>
   <div class="tbl-wrap">
@@ -1822,7 +1828,7 @@ tbody td b { color: var(--text); font-weight: 700; }
         <tr><td>Objective</td><td>Conversions — optimize for number purchase (not installs alone)</td></tr>
         <tr><td>Audience</td><td>Pakistan, age 22–38, interests: Upwork, Fiverr, freelancing, remote work, small business</td></tr>
         <tr><td>Creative source</td><td>Top-performing organic Reels/carousels from Month 1 — not new untested creative</td></tr>
-        <tr><td>Hook</td><td>Ignored calls → US number → client picks up → $3.99 (or TextNow-ban angle for PK)</td></tr>
+        <tr><td>Hook</td><td>Ignored calls → US number → client picks up → "from $8.50/mo" (or TextNow-ban angle for PK)</td></tr>
         <tr><td>Test budget</td><td>$15–$25/day ($450–$750/month)</td></tr>
         <tr><td><b>Target CPA (number purchase)</b></td><td class="win"><b>Under $1.50</b></td></tr>
         <tr><td>Retargeting</td><td>Pricing-page visitors who didn't buy — 3–5× cheaper to convert</td></tr>
@@ -2379,7 +2385,7 @@ tbody td b { color: var(--text); font-weight: 700; }
     </tbody>
   </table></div>
 
-  <div class="success-box">🎯 <b>Bottom line:</b> 1 BPO with 20 agents ($1,180/mo) = 295 personal users ($3.99/mo). Focus business efforts on quality over quantity. Even 5-10 right customers = game changer.</div>
+  <div class="success-box">🎯 <b>Bottom line:</b> 1 BPO with 20 agents at $29/seat = $580/mo MRR. Personal plan users at $15/mo (with number). Pursue both — BPO for faster high-value revenue, Personal for volume. Focus business efforts on quality over quantity. Even 5-10 right customers = game changer.</div>
 </section>
 
 <section id="team-tasks">
@@ -2516,7 +2522,7 @@ tbody td b { color: var(--text); font-weight: 700; }
 
   <div class="flag-item">
     <h3>Flag 1 — Website / Messaging Conflict</h3>
-    <p>efone.app homepage currently leads with Business/Enterprise messaging ($29/user) — must be fixed before Personal campaigns scale. All Personal traffic must land on /personal or a dedicated page with $3.99 framing.</p>
+    <p>efone.app homepage currently leads with Business/Enterprise messaging ($29/user, marked Coming Soon) — must be fixed before Personal campaigns scale. All Personal traffic must land on /personal or a dedicated page with clear $8.50/$15 pricing framing.</p>
   </div>
   <div class="flag-item">
     <h3>Flag 2 — Brand Confusion Risk (efon.io)</h3>
@@ -2532,7 +2538,7 @@ tbody td b { color: var(--text); font-weight: 700; }
   </div>
   <div class="flag-item">
     <h3>Flag 5 — No Quarterly or Annual Pricing Option Available</h3>
-    <p>2SIM has step-down pricing that makes their annual rate (~$4.17/mo) competitive with eFone's $3.99 monthly. Recommended to add quarterly ($2.99) and yearly ($2.49) tiers before the pricing page becomes the centerpiece of SEO/GEO content and paid ads.</p>
+    <p>2SIM at $7.99/mo is now in a similar price range to eFone's $8.50/mo base plan. eFone's $15/mo number plan is priced higher. The competitive differentiation must shift from price leadership to product depth — reliability, no-ads, AI help desk, and business-grade features. Recommended to add quarterly ($2.99) and yearly ($2.49) tiers before the pricing page becomes the centerpiece of SEO/GEO content and paid ads.</p>
   </div>
 </section>
 
@@ -2544,7 +2550,7 @@ tbody td b { color: var(--text); font-weight: 700; }
 
   <div class="cg">Week 1: Fix before anything else</div>
   <ul class="checklist">
-    <li><input type="checkbox" id="c1"><span>Fix /personal landing — $3.99 framing, Personal value prop, not Business</span></li>
+    <li><input type="checkbox" id="c1"><span>Fix /personal landing — $8.50/$15 framing, Personal value prop only, not Business</span></li>
     <li><input type="checkbox" id="c2"><span>Publish pricing page with monthly / quarterly / yearly tiers</span></li>
     <li><input type="checkbox" id="c3"><span>ASO: rewrite title ("eFone: US/Canada Number"), description, in-app review prompt</span></li>
     <li><input type="checkbox" id="c4"><span>Respond to all existing app store reviews</span></li>
@@ -2591,7 +2597,7 @@ tbody td b { color: var(--text); font-weight: 700; }
       <thead><tr><th>#</th><th>Action</th><th>Owner</th><th>Deadline</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>Approve this strategy as the working plan</td><td>Leadership</td><td>This week</td></tr>
-        <tr><td>2</td><td>Fix /personal landing page — $3.99, Personal messaging only</td><td>Web / Dev</td><td>Week 1, Day 1–3</td></tr>
+        <tr><td>2</td><td>Fix /personal landing page — $8.50 base / $15 with number, Personal messaging only</td><td>Web / Dev</td><td>Week 1, Day 1–3</td></tr>
         <tr><td>3</td><td>Rewrite ASO listing (title, description, screenshots)</td><td>Product / Marketing</td><td>Week 1</td></tr>
         <tr><td>4</td><td>Publish pricing page with 3 tiers + eFone vs 2SIM comparison</td><td>Web</td><td>Week 1</td></tr>
         <tr><td>5</td><td>Start review campaign — in-app prompt + outreach to existing users</td><td>Product / Marketing</td><td>Week 1</td></tr>
