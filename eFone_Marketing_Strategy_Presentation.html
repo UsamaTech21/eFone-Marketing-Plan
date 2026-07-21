@@ -70,9 +70,7 @@
 html { scroll-behavior: smooth; }
 body {
   font-family: "DM Sans", system-ui, sans-serif;
-  background:
-    radial-gradient(1200px 500px at 100% -10%, #dbeafe 0%, transparent 55%),
-
+  background: linear-gradient(165deg, #f8fafc 0%, #f1f5f9 45%, #eff6ff 100%);
   background-attachment: fixed;
   color: var(--text);
   font-size: 14.5px;
@@ -197,7 +195,7 @@ nav a.on {
   background: var(--accent-bg);
 }
 .menu-btn { display: none; }
-.wrap { padding: 32px 36px 72px; width: 100%; box-sizing: border-box; }
+.wrap { padding: 28px 40px 72px; width: 100%; box-sizing: border-box; }
 section { display: none; animation: fadeIn .28s ease; }
 section.on { display: block; }
 @keyframes fadeIn {
@@ -206,20 +204,26 @@ section.on { display: block; }
 }
 .sec-label {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .08em; color: var(--accent-dark);
-  background: var(--accent-bg); border: 1px solid var(--accent-soft);
-  padding: 5px 10px; border-radius: 99px; margin-bottom: 12px;
+  font-size: 10px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--brand-dark);
+  background: var(--brand-bg); border: 1px solid var(--brand-soft);
+  padding: 4px 10px; border-radius: 6px; margin-bottom: 10px;
 }
+.section-head {
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.section-head .lead { margin-bottom: 0; }
 h1 {
   font-family: Fraunces, Georgia, serif;
-  font-size: 30px; font-weight: 700; letter-spacing: -.03em;
-  margin-bottom: 8px; color: var(--text);
+  font-size: 28px; font-weight: 700; letter-spacing: -.03em;
+  margin-bottom: 10px; color: var(--text);
   line-height: 1.2;
 }
 .lead {
-  color: var(--muted); font-size: 15.5px; max-width: 68ch;
-  margin-bottom: 28px; font-weight: 400;
+  color: var(--muted); font-size: 15px; max-width: 68ch;
+  margin-bottom: 28px; font-weight: 400; line-height: 1.7;
 }
 h2 {
   font-size: 17px; font-weight: 700; margin: 32px 0 14px;
@@ -262,18 +266,6 @@ h3 { font-size: 14.5px; font-weight: 700; margin: 20px 0 10px; color: var(--text
   font-family: Fraunces, Georgia, serif;
 }
 .card small { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 4px; display: block; }
-.hero {
-  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 60%, #ecfeff 100%);
-  border: 1px solid var(--accent-soft);
-  border-left: 5px solid var(--accent);
-  border-radius: var(--r);
-  padding: 22px 26px;
-  font-size: 16px; font-weight: 500; line-height: 1.6;
-  margin-bottom: 26px;
-  color: var(--text-2);
-  box-shadow: var(--shadow);
-}
-.hero b { color: var(--accent-dark); }
 .tbl-wrap {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -490,45 +482,118 @@ tbody td b { color: var(--text); font-weight: 700; }
   h1 { font-size: 24px; }
 }
 .flags-bar {
-  background: linear-gradient(90deg, #fff7ed, #fffbf0);
-  border: 1px solid var(--amber-border);
-  border-left: 5px solid var(--amber);
-  border-radius: var(--r-sm);
-  padding: 12px 16px; margin-bottom: 24px;
-  font-size: 12.5px; color: #92400e;
-  display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px 16px 16px;
+  margin-bottom: 28px;
   box-shadow: var(--shadow-sm);
 }
-.flags-bar strong { color: #9a3412; white-space: nowrap; }
-.flag-icon { font-size: 15px; flex-shrink: 0; }
-.flags-bar span { background: #fef3c7; border: 1px solid var(--amber-border); border-radius: 5px; padding: 2px 8px; font-weight: 600; }
-.flag-close {
-  margin-left: auto; background: none; border: none;
-  color: var(--amber); font-size: 14px; cursor: pointer;
-  padding: 0 4px; font-weight: 700; flex-shrink: 0;
+.flags-bar__top {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px;
 }
-.stat-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 26px; }
+.flags-bar__top strong {
+  font-size: 11px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--text-2);
+}
+.flag-icon { display: flex; align-items: center; color: var(--brand); flex-shrink: 0; }
+.flags-bar__tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.flag-tag {
+  font-size: 11.5px; font-weight: 600;
+  padding: 5px 11px; border-radius: 6px;
+  background: var(--brand-bg); color: var(--brand-deep);
+  border: 1px solid var(--brand-soft);
+  line-height: 1.35;
+}
+.flag-close {
+  margin-left: auto; background: var(--bg-soft); border: 1px solid var(--border);
+  color: var(--muted); font-size: 14px; cursor: pointer;
+  padding: 2px 8px; font-weight: 600; flex-shrink: 0;
+  border-radius: 6px; line-height: 1.4;
+  transition: background .12s, color .12s;
+}
+.flag-close:hover { background: var(--border-soft); color: var(--text); }
+.block-label {
+  font-size: 10px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .12em; color: var(--muted);
+  margin: 0 0 12px;
+}
+.value-prop {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--brand);
+}
+.value-prop__quote {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--brand-deep);
+  letter-spacing: -.02em;
+  margin: 0 0 10px; line-height: 1.35;
+}
+.value-prop__sub {
+  margin: 0; font-size: 14px; color: var(--muted);
+  line-height: 1.65; max-width: 72ch;
+}
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--r);
+  padding: 22px 26px;
+  font-size: 15px; font-weight: 400; line-height: 1.65;
+  margin-bottom: 26px;
+  color: var(--muted);
+  box-shadow: var(--shadow-sm);
+}
+.hero b { color: var(--brand-deep); font-weight: 700; }
+.stat-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 28px; }
 .stat-card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r); padding: 18px;
-  box-shadow: var(--shadow); text-align: center;
+  border-radius: var(--r); padding: 20px 16px;
+  box-shadow: var(--shadow-sm); text-align: left;
   position: relative; overflow: hidden;
-  transition: transform .15s, box-shadow .15s;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
 }
 .stat-card::before {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--cyan));
 }
-.stat-card:nth-child(1)::before { background: linear-gradient(90deg, #1e40af, #2563eb); }
-.stat-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent), #0891b2); }
-.stat-card:nth-child(3)::before { background: linear-gradient(90deg, var(--green), #0891b2); }
-.stat-card:nth-child(4)::before { background: linear-gradient(90deg, #16a34a, #d97706); }
-.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(15,23,42,.1); }
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--brand-soft);
+}
 .stat-card .sv {
   font-family: Fraunces, Georgia, serif;
-  font-size: 26px; font-weight: 700; letter-spacing: -.03em;
-  color: var(--text); display: block; line-height: 1.1;
+  font-size: 1.65rem; font-weight: 700; letter-spacing: -.03em;
+  color: var(--brand-deep); display: block; line-height: 1.1;
 }
-.stat-card .sl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+.stat-card .sl {
+  font-size: 11.5px; color: var(--muted); font-weight: 500;
+  margin-top: 6px; line-height: 1.45;
+}
+.callout {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px; border-radius: var(--r-sm);
+  font-size: 13px; line-height: 1.65;
+  margin: 24px 0 28px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.callout--warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.callout__icon { flex-shrink: 0; margin-top: 1px; color: var(--amber); }
+.callout__body { color: var(--text-2); }
+.callout__body strong { color: var(--amber-dark); font-weight: 700; }
 .icp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .icp-card {
   background: var(--surface); border: 1px solid var(--border);
@@ -544,13 +609,13 @@ tbody td b { color: var(--text); font-weight: 700; }
 .icp-card h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--text); }
 .icp-card p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
 .risk-box {
-  background: var(--red-bg); border: 1px solid var(--red-border);
-  border-left: 4px solid var(--red);
+  background: #fffbeb; border: 1px solid #fde68a;
+  border-left: 3px solid var(--amber);
   border-radius: var(--r-sm);
-  padding: 15px 18px; font-size: 13.5px; margin: 16px 0;
-  color: #991b1b; box-shadow: var(--shadow-sm);
+  padding: 14px 16px; font-size: 13px; margin: 20px 0 28px;
+  color: var(--text-2); box-shadow: none; line-height: 1.65;
 }
-.risk-box b { color: #991b1b; }
+.risk-box b { color: var(--amber-dark); font-weight: 700; }
 .success-box {
   background: var(--green-bg); border: 1px solid var(--green-border);
   border-left: 4px solid var(--green);
@@ -850,8 +915,8 @@ tbody td b { color: var(--text); font-weight: 700; }
   .audit-alert { padding: 12px 14px; font-size: 13px; }
   .hero { font-size: 14.5px; }
   .checklist li { padding: 10px 12px; font-size: 13px; }
-  .flags-bar { padding: 10px 12px; font-size: 12px; }
-  .flags-bar span { font-size: 11px; padding: 2px 6px; }
+  .flags-bar { padding: 12px 14px; margin-bottom: 20px; }
+  .flag-tag { font-size: 11px; padding: 4px 9px; }
   .platform-card { padding: 14px; }
   .pillar-box, .swot-box { padding: 14px 14px 12px; }
   .pillar-box h3, .swot-box h3 { font-size: 13.5px; }
@@ -885,7 +950,7 @@ tbody td b { color: var(--text); font-weight: 700; }
   .funnel { max-width: 100%; }
 
   /* ── Stat card single value text ── */
-  .stat-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .stat-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
   .sv { font-size: 26px !important; }
 
   /* ── Audit table: Evidence column hidden on tablet ── */
@@ -1146,14 +1211,18 @@ body { overflow-x: hidden; }
 
 <!-- ======= KEY FLAGS BANNER ======= -->
 <div class="flags-bar" id="flagsBar">
-  <span class="flag-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
-  <strong>5 Key Flags:</strong>
-  <span>Website messaging conflict (Business vs Personal)</span> ·
-  <span>Brand confusion risk (efon.io)</span> ·
-  <span>efone.ca = same company (leverage for SEO)</span> ·
-  <span>Broken funnel link = Install → Purchase</span> ·
-  <span>No quarterly/yearly pricing yet</span>
-  <button onclick="document.getElementById('flagsBar').style.display='none'" class="flag-close">&times;</button>
+  <div class="flags-bar__top">
+    <span class="flag-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
+    <strong>5 Key Flags</strong>
+    <button onclick="document.getElementById('flagsBar').style.display='none'" class="flag-close" title="Dismiss">&times;</button>
+  </div>
+  <div class="flags-bar__tags">
+    <span class="flag-tag">Website messaging conflict</span>
+    <span class="flag-tag">Brand confusion risk (efon.io)</span>
+    <span class="flag-tag">efone.ca SEO leverage</span>
+    <span class="flag-tag">Broken funnel: Install to Purchase</span>
+    <span class="flag-tag">No quarterly/yearly pricing</span>
+  </div>
 </div>
 
 <!-- 1. EXECUTIVE SUMMARY + GOALS -->
@@ -1664,20 +1733,29 @@ body { overflow-x: hidden; }
 </section>
 
 <section id="executive" class="on">
-  <div class="sec-label">01 · Executive Summary + Goals</div>
-  <h1>Executive Summary + Goals</h1>
-  <p class="lead">Two years live, 5,000+ installs, inconsistent results, this strategy resets around a focused audience, a proven price advantage, and a structured organic-to-paid motion.</p>
-
-  <div class="hero"><b>"A real US or Canada number. No contracts. No hardware."</b><br>Win freelancers, small businesses, outreach agencies, and US e-commerce / LLC owners across Pakistan, India, and Bangladesh, with a dedicated US/CA number from $15/mo (base calling from $8.50/mo), no ads, no VPN tricks, and no confusing credit system.</div>
-
-  <div class="stat-row">
-    <div class="stat-card"><span class="sv">5,000+</span><span class="sl">Existing installs (reactivation potential)</span></div>
-    <div class="stat-card"><span class="sv">3–5K</span><span class="sl">New installs target (3 months)</span></div>
-    <div class="stat-card"><span class="sv">250–400</span><span class="sl">Number purchase target</span></div>
-    <div class="stat-card"><span class="sv">$1,200–$2,100</span><span class="sl">Target new MRR by Month 3</span></div>
+  <div class="section-head">
+    <div class="sec-label">01 · Executive Summary + Goals</div>
+    <h1>Executive Summary + Goals</h1>
+    <p class="lead">Two years live, 5,000+ installs, inconsistent results. This strategy resets around a focused audience, a proven price advantage, and a structured organic-to-paid motion.</p>
   </div>
 
-  <div class="risk-box"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;color:#d97706"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Prerequisite (before ads):</b> Website homepage leads with Business/Enterprise messaging, conflicts with Personal target. This must be fixed first. It directly kills install quality and purchase conversion once paid traffic starts.</div>
+  <div class="value-prop">
+    <p class="value-prop__quote">"A real US or Canada number. No contracts. No hardware."</p>
+    <p class="value-prop__sub">Win freelancers, small businesses, outreach agencies, and US e-commerce / LLC owners across Pakistan, India, and Bangladesh. Dedicated US/CA number from $15/mo (base calling from $8.50/mo). No ads, no VPN tricks, no confusing credit system.</p>
+  </div>
+
+  <p class="block-label">3-Month Targets</p>
+  <div class="stat-row">
+    <div class="stat-card"><span class="sv">5,000+</span><span class="sl">Existing installs (reactivation potential)</span></div>
+    <div class="stat-card"><span class="sv">3–5K</span><span class="sl">New installs target</span></div>
+    <div class="stat-card"><span class="sv">250–400</span><span class="sl">Number purchase target</span></div>
+    <div class="stat-card"><span class="sv">$1.2–2.1K</span><span class="sl">Target new MRR by Month 3</span></div>
+  </div>
+
+  <div class="callout callout--warn">
+    <span class="callout__icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+    <div class="callout__body"><strong>Prerequisite before ads:</strong> Website homepage still leads with Business/Enterprise messaging, which conflicts with the Personal target audience. Fix this first. It directly affects install quality and purchase conversion once paid traffic starts.</div>
+  </div>
 
   <h2>Goals, Next 3 Months</h2>
   <div class="tbl-wrap">
