@@ -891,14 +891,37 @@ tbody td b { color: var(--text); font-weight: 700; }
 }
 
 
-/* ── Drag & drop ─────────────────────────────────────────────── */
-.task-card { cursor: grab; transition: opacity .18s, transform .18s, box-shadow .18s; }
+/* ── Pointer drag (smooth, no HTML5 ghost) ───────────────────── */
+.task-card {
+  cursor: grab;
+  transition: opacity .15s, transform .15s, box-shadow .15s;
+  user-select: none; -webkit-user-select: none;
+}
 .task-card:active { cursor: grabbing; }
-.task-card.dragging { opacity: .35; transform: scale(.96) rotate(.5deg); box-shadow: none; }
-.k-body { transition: background .18s, border-color .18s; min-height: 80px; }
+.task-card.is-source {
+  opacity: .28;
+  transform: scale(.97);
+  box-shadow: none;
+}
+/* Floating clone while dragging */
+.drag-clone {
+  position: fixed !important;
+  pointer-events: none !important;
+  z-index: 9999 !important;
+  cursor: grabbing !important;
+  transform: rotate(1.5deg) scale(1.04) !important;
+  box-shadow: 0 24px 64px rgba(15,23,42,.22) !important;
+  opacity: .96 !important;
+  border-radius: var(--r) !important;
+  transition: none !important;
+  will-change: left, top;
+}
+/* Drop-zone highlight */
+.k-body { transition: background .15s, border-color .15s; min-height: 80px; }
 .k-body.drag-over {
-  background: var(--accent-bg);
-  border: 2px dashed var(--accent);
+  background: var(--brand-bg);
+  outline: 2px dashed var(--brand);
+  outline-offset: -3px;
   border-radius: 8px;
 }
 /* Task progress in sidebar */
@@ -3117,43 +3140,92 @@ function renderBoard() {
   updateTaskProgress();
 }
 
-/* ── Drag & Drop ── */
-let draggedTaskId = null;
+/* ── Smooth pointer-based drag (no HTML5 ghost lag) ── */
+const pd = { active: false, taskId: null, clone: null, src: null, ox: 0, oy: 0, cx: 0, cy: 0, raf: 0 };
 
 function setupDragDrop() {
-  document.querySelectorAll('.task-card[draggable]').forEach(card => {
-    card.addEventListener('dragstart', e => {
-      draggedTaskId = card.dataset.id;
-      card.classList.add('dragging');
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', card.dataset.id);
-    });
-    card.addEventListener('dragend', () => {
-      card.classList.remove('dragging');
-      document.querySelectorAll('.k-body').forEach(c => c.classList.remove('drag-over'));
-    });
+  document.querySelectorAll('.task-card').forEach(card => {
+    card.addEventListener('pointerdown', onPD, { passive: false });
   });
+}
 
-  document.querySelectorAll('.k-body').forEach(col => {
-    col.addEventListener('dragover', e => {
-      e.preventDefault();
-      e.dataTransfer.dropEffect = 'move';
-      document.querySelectorAll('.k-body').forEach(c => c.classList.remove('drag-over'));
-      col.classList.add('drag-over');
-    });
-    col.addEventListener('dragleave', e => {
-      if (!col.contains(e.relatedTarget)) col.classList.remove('drag-over');
-    });
-    col.addEventListener('drop', async e => {
-      e.preventDefault();
-      col.classList.remove('drag-over');
-      const tid = draggedTaskId || e.dataTransfer.getData('text/plain');
-      if (!tid) return;
-      const newStatus = col.id.replace('col-', '');
-      draggedTaskId = null;
-      await updateTaskField(tid, { status: newStatus, updated_at: new Date().toISOString() });
-    });
-  });
+function onPD(e) {
+  if (e.button !== 0) return;
+  if (e.target.closest('button,input,select,textarea')) return;
+  e.preventDefault();
+
+  const card = e.currentTarget;
+  const rect = card.getBoundingClientRect();
+
+  pd.ox = e.clientX - rect.left;
+  pd.oy = e.clientY - rect.top;
+  pd.taskId = card.dataset.id;
+  pd.src = card;
+
+  /* Build floating clone */
+  const clone = card.cloneNode(true);
+  clone.className = 'task-card drag-clone ' + card.dataset.role;
+  clone.style.width  = rect.width  + 'px';
+  clone.style.left   = rect.left   + 'px';
+  clone.style.top    = rect.top    + 'px';
+  document.body.appendChild(clone);
+
+  pd.clone  = clone;
+  pd.active = true;
+  card.classList.add('is-source');
+
+  /* Capture so events track outside the element */
+  card.setPointerCapture(e.pointerId);
+  card.addEventListener('pointermove', onPM, { passive: true });
+  card.addEventListener('pointerup',   onPU);
+  card.addEventListener('pointercancel', onPC);
+}
+
+function onPM(e) {
+  if (!pd.active) return;
+  pd.cx = e.clientX;
+  pd.cy = e.clientY;
+  cancelAnimationFrame(pd.raf);
+  pd.raf = requestAnimationFrame(moveClone);
+}
+
+function moveClone() {
+  if (!pd.clone) return;
+  pd.clone.style.left = (pd.cx - pd.ox) + 'px';
+  pd.clone.style.top  = (pd.cy - pd.oy) + 'px';
+
+  /* Highlight target column (clone has pointer-events:none so we see through it) */
+  const el = document.elementFromPoint(pd.cx, pd.cy);
+  const col = el?.closest('.k-body');
+  document.querySelectorAll('.k-body').forEach(c => c.classList.remove('drag-over'));
+  if (col) col.classList.add('drag-over');
+}
+
+async function onPU(e) {
+  if (!pd.active) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const col = el?.closest('.k-body');
+  const tid = pd.taskId;
+  const newStatus = col ? col.id.replace('col-', '') : null;
+  dragEnd();
+  if (newStatus && tid) {
+    await updateTaskField(tid, { status: newStatus, updated_at: new Date().toISOString() });
+  }
+}
+
+function onPC() { dragEnd(); }
+
+function dragEnd() {
+  cancelAnimationFrame(pd.raf);
+  if (pd.clone) pd.clone.remove();
+  if (pd.src) {
+    pd.src.classList.remove('is-source');
+    pd.src.removeEventListener('pointermove', onPM);
+    pd.src.removeEventListener('pointerup',   onPU);
+    pd.src.removeEventListener('pointercancel', onPC);
+  }
+  document.querySelectorAll('.k-body').forEach(c => c.classList.remove('drag-over'));
+  pd.active = false; pd.taskId = null; pd.clone = null; pd.src = null;
 }
 
 /* ── Task Progress ── */
@@ -3190,7 +3262,7 @@ function taskCardHTML(t) {
   const typeIcon = TYPE_SVG[t.task_type] || TYPE_SVG['task'];
   const stIcon   = STATUS_SVG[t.status]  || '';
   const { scope, title } = parseScopeTitle(t.title);
-  return `<div class="task-card ${t.team_role}" data-id="${t.id}" draggable="true">
+  return `<div class="task-card ${t.team_role}" data-id="${t.id}">
     <button class="tc-del" data-id="${t.id}" title="Delete">&#10005;</button>
     ${scope ? `<span class="tc-scope-badge">${escHtml(scope)}</span>` : ''}
     <div class="tc-title">${escHtml(title)}</div>
