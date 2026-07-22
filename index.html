@@ -992,6 +992,12 @@ tbody td b { color: var(--text); font-weight: 700; }
 .ss-bad{border-color:#fca5a5;}.ss-bad .ss-cap{background:#fff5f5;color:#991b1b;}
 .ss-warn{border-color:#fed7aa;}.ss-warn .ss-cap{background:#fff7ed;color:#9a3412;}
 .ss-good{border-color:#86efac;}.ss-good .ss-cap{background:#f0fdf4;color:#166534;}
+.ss-pending .ss-ph{
+  min-height:220px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--brand-bg),#fff);
+  border:2px dashed var(--brand-soft);
+  color:var(--muted);font-size:13px;font-weight:600;text-align:center;padding:24px;
+}
 @media (max-width:960px){
   .timeline-row{grid-template-columns:1fr;}
   .cal-grid{grid-template-columns:1fr 1fr;}
@@ -1144,13 +1150,11 @@ tbody td b { color: var(--text); font-weight: 700; }
   .stat-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
   .sv { font-size: 26px !important; }
 
-  /* -- Audit table: Evidence column hidden on tablet -- */
-  .audit-tbl thead th:nth-child(3),
-  .audit-tbl tbody td:nth-child(3) { display: none; }
+  /* -- Audit table widths on tablet -- */
   .audit-tbl thead th:nth-child(1) { width: 6%; }
-  .audit-tbl thead th:nth-child(2) { width: 40%; }
-  .audit-tbl thead th:nth-child(4) { width: 18%; }
-  .audit-tbl thead th:nth-child(5) { width: 36%; }
+  .audit-tbl thead th:nth-child(2) { width: 42%; }
+  .audit-tbl thead th:nth-child(3) { width: 16%; }
+  .audit-tbl thead th:nth-child(4) { width: 36%; }
 
   /* -- Flags bar: wrap on mobile -- */
   .flags-bar { flex-wrap: wrap; gap: 8px; }
@@ -1223,9 +1227,9 @@ tbody td b { color: var(--text); font-weight: 700; }
   /* -- Journey: single column -- */
   .journey { grid-template-columns: 1fr; }
 
-  /* -- Audit table: show only Issue + Severity on tiny phones -- */
-  .audit-tbl thead th:nth-child(5),
-  .audit-tbl tbody td:nth-child(5) { display: none; }
+  /* -- Audit table: hide Recommended Fix on tiny phones -- */
+  .audit-tbl thead th:nth-child(4),
+  .audit-tbl tbody td:nth-child(4) { display: none; }
 
   /* -- Kanban even smaller -- */
   .k-col { min-width: 220px; flex: 0 0 220px; }
@@ -1337,6 +1341,96 @@ body { overflow-x: hidden; }
 .audit-tbl tbody td { font-size: 13px; vertical-align: top; }
 .audit-tbl tbody td strong { display: block; margin-bottom: 4px; }
 
+/* -- Costing Calculator spreadsheet -- */
+.cost-toolbar {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:10px; margin-bottom:18px;
+}
+.cost-status {
+  font-size:12px; font-weight:700; color:var(--muted);
+  padding:6px 10px; border-radius:8px; background:var(--bg-soft); border:1px solid var(--border-soft);
+}
+.cost-kpi {
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; margin-bottom:22px;
+}
+.cost-kpi .stat-card { padding:12px 10px; text-align:left; }
+.cost-kpi .sv { font-size:18px !important; }
+.cost-kpi .sl { font-size:10.5px; }
+.cost-block {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r);
+  box-shadow:var(--shadow-sm); margin-bottom:20px; overflow:hidden;
+}
+.cost-block-head {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  padding:12px 14px; border-bottom:1px solid var(--border-soft);
+  background:linear-gradient(180deg, var(--brand-bg), #fff);
+}
+.cost-block-head h3 { margin:0; font-size:14px; }
+.sheet-wrap { overflow-x:auto; }
+.sheet {
+  width:100%; border-collapse:collapse; font-size:12.5px; min-width:720px;
+}
+.sheet th {
+  background:var(--bg-soft); color:var(--brand-deep); font-size:10.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.04em; padding:9px 10px; text-align:left;
+  border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+.sheet td {
+  padding:4px 6px; border-bottom:1px solid var(--border-soft); vertical-align:middle;
+}
+.sheet tr:hover td { background:rgba(37,99,235,.03); }
+.sheet .tot td {
+  background:var(--brand-bg); font-weight:700; border-top:2px solid var(--brand-soft);
+}
+.sheet input, .sheet select {
+  width:100%; min-width:0; box-sizing:border-box;
+  border:1px solid transparent; background:transparent;
+  font:inherit; color:var(--text); padding:6px 8px; border-radius:6px;
+}
+.sheet input:hover, .sheet select:hover { border-color:var(--border-soft); background:#fff; }
+.sheet input:focus, .sheet select:focus {
+  outline:none; border-color:var(--brand); background:#fff;
+  box-shadow:0 0 0 2px rgba(37,99,235,.12);
+}
+.sheet input[type="number"] { text-align:right; font-variant-numeric:tabular-nums; }
+.sheet .ro {
+  display:block; padding:6px 8px; text-align:right; font-variant-numeric:tabular-nums; color:var(--text-2);
+}
+.sheet .ro.neg { color:#b91c1c; }
+.sheet .ro.pos { color:#15803d; }
+.sheet .margin-low { color:#b91c1c; font-weight:700; }
+.sheet .del-row {
+  border:none; background:transparent; color:var(--muted); cursor:pointer;
+  font-size:14px; padding:4px 8px; border-radius:6px;
+}
+.sheet .del-row:hover { background:#fef2f2; color:#dc2626; }
+.cost-assumptions {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:14px;
+}
+.cost-field label {
+  display:block; font-size:10.5px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.04em; color:var(--muted); margin-bottom:4px;
+}
+.cost-field input, .cost-field select {
+  width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid var(--border);
+  border-radius:8px; font:600 13px "DM Sans",sans-serif; background:#fff;
+}
+.cost-alert {
+  margin:0 14px 14px; padding:10px 12px; border-radius:8px; font-size:12.5px;
+  background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; display:none;
+}
+.cost-alert.show { display:block; }
+.proj-wrap { padding:0 0 8px; }
+@media (max-width:1100px) {
+  .cost-kpi { grid-template-columns:repeat(3,1fr); }
+  .cost-assumptions { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:600px) {
+  .cost-kpi { grid-template-columns:1fr 1fr; }
+  .cost-assumptions { grid-template-columns:1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -1378,6 +1472,7 @@ body { overflow-x: hidden; }
     <a href="#" data-s="swot" title="SWOT Analysis"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-label">SWOT Analysis</span></a>
     <a href="#" data-s="positioning" title="Positioning &amp; Value Prop"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="nav-label">Positioning &amp; Value Prop</span></a>
     <a href="#" data-s="pricing" title="Pricing &amp; Costing"><svg class="nav-ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-label">Pricing &amp; Costing</span></a>
+    <a href="#" data-s="costing" title="Costing Calculator"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg><span class="nav-label">Costing Calculator</span></a>
     <a href="#" data-s="journey" title="Customer Journey / Funnel"><svg class="nav-ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Customer Journey / Funnel</span></a>
     <div class="ng" data-n="2"><div class="ng-line"></div><span class="ng-text">2 · Go-to-Market</span><div class="ng-line"></div></div>
     <a href="#" data-s="organic" title="Organic Marketing"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="nav-label">Organic Marketing</span></a>
@@ -1460,36 +1555,12 @@ body { overflow-x: hidden; }
   </div>
 
   <div class="tbl-wrap audit-tbl"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue</th><th style="width:35%">Evidence</th><th style="width:12%">Severity</th><th style="width:20%">Recommended Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
-      <tr>
-        <td>1</td>
-        <td><strong>SSL Certificate Failure on efone.ca</strong></td>
-        <td>Chrome displays a red "Not Secure" lock icon on efone.ca. Users receive an immediate browser security warning. Estimated bounce rate at this stage exceeds 90%. No legitimate business should be presenting this experience to a potential customer.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Configure a 301 redirect from efone.ca to efone.app at the DNS or hosting provider level. Estimated time: 15 minutes. This must be executed immediately, there is no acceptable delay.</td>
-      </tr>
-      <tr>
-        <td>2</td>
-        <td><strong>Duplicate Website, Inconsistent Design &amp; Messaging</strong></td>
-        <td>efone.ca displays a dark green/teal theme with the headline "Stay connected with the best VoIP call application from anywhere." This is entirely inconsistent with the efone.app brand identity, design system, and current product positioning.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Once the redirect is in place, cease maintenance of efone.ca as a standalone property. A single authoritative domain eliminates brand confusion and consolidates all SEO authority into efone.app.</td>
-      </tr>
-      <tr>
-        <td>3</td>
-        <td><strong>Price Discrepancy, $10.00 vs $8.50/mo</strong></td>
-        <td>efone.ca promotes a $10.00 plan. The current efone.app Personal plan starts at $8.50/month (base calling) or $15/month with a dedicated US or Canada number. This price discrepancy, compounded by the SSL failure, creates a deeply confusing first impression for any user who encounters the old domain.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>The 301 redirect resolves this automatically. Under no circumstances should two separate pricing pages remain accessible under the eFone brand.</td>
-      </tr>
-      <tr>
-        <td>4</td>
-        <td><strong>SEO Cannibalization</strong></td>
-        <td>efone.ca and efone.app are competing for identical keywords in Google Search. Google divides ranking authority between both domains, meaning neither ranks effectively. All backlink equity is split rather than consolidated.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>After redirect is live, submit an updated sitemap in Google Search Console. Review backlinks pointing to efone.ca and redirect them where possible. This consolidates all domain authority into efone.app.</td>
-      </tr>
+      <tr><td>1</td><td><strong>SSL Certificate Failure on efone.ca</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Configure a 301 redirect from efone.ca to efone.app at the DNS or hosting provider level. Estimated time: 15 minutes. This must be executed immediately, there is no acceptable delay.</td></tr>
+      <tr><td>2</td><td><strong>Duplicate Website, Inconsistent Design &amp; Messaging</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Once the redirect is in place, cease maintenance of efone.ca as a standalone property. A single authoritative domain eliminates brand confusion and consolidates all SEO authority into efone.app.</td></tr>
+      <tr><td>3</td><td><strong>Price Discrepancy, $10.00 vs $8.50/mo</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>The 301 redirect resolves this automatically. Under no circumstances should two separate pricing pages remain accessible under the eFone brand.</td></tr>
+      <tr><td>4</td><td><strong>SEO Cannibalization</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>After redirect is live, submit an updated sitemap in Google Search Console. Review backlinks pointing to efone.ca and redirect them where possible. This consolidates all domain authority into efone.app.</td></tr>
     </tbody>
   </table></div>
   <div class="audit-alert audit-alert--success">
@@ -1504,73 +1575,126 @@ body { overflow-x: hidden; }
       <img src="public/appstore-listing.png" alt="App Store listing">
       <div class="ss-cap">CURRENT STATE, 1 Rating, iPad-focused, "Designed for iPad. Not verified for macOS"</div>
     </div>
-    <div class="ss-item ss-bad">
-      <img src="public/appstore-screenshots.png" alt="App Store screenshots">
-      <div class="ss-cap">CURRENT STATE, Screenshots display "International Group Call", not the primary value proposition</div>
-    </div>
   </div>
 
+  <h3>TARGET STATE, 5 New iPhone Screenshots (AI Generated)</h3>
   <div class="ss-row">
     <div class="ss-item ss-good">
-      <img src="public/ai-appstore-target.png" alt="Target App Store screenshot design">
-      <div class="ss-cap">TARGET STATE, AI-generated reference: correct iPhone screenshot design for eFone App Store listing</div>
+      <img src="public/appstore-ss1-hero.png" alt="App Store screenshot 1 hero">
+      <div class="ss-cap">SS1 · P0 Hero — Get a Real US or Canada Number</div>
+    </div>
+    <div class="ss-item ss-good">
+      <img src="public/appstore-ss2-pricing-v2.png?v=399" alt="App Store screenshot 2 pricing">
+      <div class="ss-cap">SS2 · P0 Pricing — US &amp; Canada number only $3.99</div>
+    </div>
+    <div class="ss-item ss-good">
+      <img src="public/appstore-ss3-usecase.png" alt="App Store screenshot 3 use case">
+      <div class="ss-cap">SS3 · P0 Use case — Call US Clients Like a Local</div>
+    </div>
+    <div class="ss-item ss-good">
+      <img src="public/appstore-ss4-features.png" alt="App Store screenshot 4 features">
+      <div class="ss-cap">SS4 · P1 Features — Calls, SMS &amp; Voicemail</div>
+    </div>
+    <div class="ss-item ss-good">
+      <img src="public/appstore-ss5-setup.png" alt="App Store screenshot 5 setup">
+      <div class="ss-cap">SS5 · P1 Setup — Set Up in Under 3 Minutes</div>
     </div>
   </div>
 
   <div class="tbl-wrap audit-tbl"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue Identified</th><th style="width:33%">Evidence &amp; Impact</th><th style="width:12%">Severity</th><th style="width:22%">Recommended Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue Identified</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Only 1 Rating, App Store Effectively Invisible</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Implement an in-app review prompt triggered after the user completes their third successful call. Send a one-time email nudge to all existing users. Target: 50+ verified ratings within 30 days.</td></tr>
+      <tr><td>2</td><td><strong>"Designed for iPad. Not Verified for macOS" Label Visible</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>In App Store Connect, set the primary device target to iPhone. Submit all new screenshots in iPhone format exclusively. Remove the iPad primary SKU designation.</td></tr>
+      <tr><td>3</td><td><strong>Screenshots Display the Wrong Product Features</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Produce 5 new iPhone-only screenshots using the locked content brief below (Hero → Price → Use case → Features → Setup). Remove all iPad screenshots. First 3 screens drive most installs.</td></tr>
+      <tr><td>4</td><td><strong>Developer Name: "Wireless Xperts Inc", Brand Mismatch</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Update the company display name in the Apple Developer account to align with the eFone or Onevision.io brand. Consistency across all platform-facing identifiers is required.</td></tr>
+      <tr><td>5</td><td><strong>App Title Contains No Search Keywords</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Title: "eFone: US &amp; Canada Number". Subtitle: "Freelancer Phone · No Ads". Keyword field: see ASO pack below. Do not repeat title/subtitle words in the keyword field.</td></tr>
+      <tr><td>6</td><td><strong>"Contains Advertising" Declaration Active</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Review and correct the advertising declaration in App Store Connect. If the app does not serve third-party ads, remove the declaration. If it does, consider eliminating ads from the paid subscription tier entirely.</td></tr>
+      <tr><td>7</td><td><strong>Accessibility Features Not Declared</strong></td><td><span class="sev-badge sev-med">Medium · P2</span></td><td>Declare supported accessibility features in App Store Connect. This is a five-minute administrative action that ensures compliance and removes a negative signal from the listing.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>App Store Screenshot Brief, 5 Screens (Locked Content)</h3>
+  <p class="lead" style="margin-top:0;font-size:14px;">iPhone only. One message per screen. Brand blue <b>#2563eb</b>. No group-call hero, no Business/$29, no iPad. Use current listing as the "wrong" reference; redesign content below for AI + designer.</p>
+
+  <div class="tbl-wrap audit-tbl"><table>
+    <thead><tr><th style="width:7%">#</th><th style="width:10%">Pri</th><th style="width:18%">Role</th><th style="width:28%">Headline + Subline</th><th style="width:37%">UI mock + notes</th></tr></thead>
     <tbody>
       <tr>
-        <td>1</td>
-        <td><strong>Only 1 Rating, App Store Effectively Invisible</strong></td>
-        <td>The listing shows "1 Rating · 5.0?". With a single rating, the app is invisible to the App Store discovery algorithm. Users do not trust apps with fewer than 10 reviews. This directly suppresses downloads from all cold traffic.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Implement an in-app review prompt triggered after the user completes their third successful call. Send a one-time email nudge to all existing users. Target: 50+ verified ratings within 30 days.</td>
+        <td><strong>1</strong></td>
+        <td><span class="sev-badge sev-p0">P0</span></td>
+        <td><strong>Hero</strong><br><small>Hook + main promise</small></td>
+        <td><strong>Get a Real US or Canada Number</strong><br>For Upwork, Fiverr &amp; client calls</td>
+        <td>Number pick screen (US/CA). Badge: eFone.app · Official. Avoid: group call, "Connect without limit".</td>
       </tr>
       <tr>
-        <td>2</td>
-        <td><strong>"Designed for iPad. Not Verified for macOS" Label Visible</strong></td>
-        <td>This label appears prominently on the iPhone listing. It communicates to iPhone users that the app is not optimized for their device. The target audience is mobile-first, this label reduces conversion rate and signals technical neglect.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>In App Store Connect, set the primary device target to iPhone. Submit all new screenshots in iPhone format exclusively. Remove the iPad primary SKU designation.</td>
+        <td><strong>2</strong></td>
+        <td><span class="sev-badge sev-p0">P0</span></td>
+        <td><strong>Pricing</strong><br><small>Trust + value</small></td>
+        <td><strong>US &amp; Canada Number Only $3.99</strong><br>Plus calling from $8.50/mo · No ads</td>
+        <td>Hero price $3.99 for dedicated US/CA number. Secondary: Base calling $8.50. Trust line: No ads · No VPN tricks · Cancel anytime.</td>
       </tr>
       <tr>
-        <td>3</td>
-        <td><strong>Screenshots Display the Wrong Product Features</strong></td>
-        <td>Current screenshots show: "Enjoy seamless communication" (generic) and "International &amp; Reliable Group Call." Group calling is not eFone's core value proposition. The screenshots fail entirely to communicate what the app actually does: provide a US or Canada virtual number (base plan from $8.50/mo, with dedicated number at $15/mo).</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Designer to produce 5 new iPhone-format screenshots: (1) US number acquisition flow, (2) Pricing callout, "from $8.50/mo" or "US number from $15/mo", (3) Business call interface, (4) Call quality assurance screen, (5) One-minute setup process. All iPad-format screenshots to be removed from the listing.</td>
+        <td><strong>3</strong></td>
+        <td><span class="sev-badge sev-p0">P0</span></td>
+        <td><strong>Use case</strong><br><small>ICP mirror</small></td>
+        <td><strong>Call US Clients Like a Local</strong><br>Real caller ID · Clear voice · Works from Pakistan</td>
+        <td>Active call to US contact. Optional badge: Perfect for freelancers &amp; remote work. Avoid: BPO, seats, PBX.</td>
       </tr>
       <tr>
-        <td>4</td>
-        <td><strong>Developer Name: "Wireless Xperts Inc", Brand Mismatch</strong></td>
-        <td>The App Store developer field displays "Wireless Xperts Inc" rather than eFone or Onevision.io. Users searching for eFone encounter an unrecognized company name, creating a trust gap that reduces conversion among informed users.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Update the company display name in the Apple Developer account to align with the eFone or Onevision.io brand. Consistency across all platform-facing identifiers is required.</td>
+        <td><strong>4</strong></td>
+        <td><span class="sev-badge sev-high">P1</span></td>
+        <td><strong>Features</strong><br><small>Product proof</small></td>
+        <td><strong>Calls, SMS &amp; Voicemail in One App</strong><br>Second number without a second SIM</td>
+        <td>3 mini panels: Calls · SMS · Voicemail. Bullets: forwarding, voicemail, international. Avoid: AI help desk, IVR.</td>
       </tr>
       <tr>
-        <td>5</td>
-        <td><strong>App Title Contains No Search Keywords</strong></td>
-        <td>Current title: "eFone", a single word with no searchable context. A user typing "US number Pakistan" or "business phone app" in the App Store will not find this listing. The title field is one of the highest-weighted ASO ranking factors.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Revised title: "eFone: US &amp; Canada Number." Subtitle: "US Number · Call &amp; SMS." Keyword field: "US number, Pakistan, virtual number, second number, VoIP, Canada SIM, freelancer phone, Upwork phone."</td>
-      </tr>
-      <tr>
-        <td>6</td>
-        <td><strong>"Contains Advertising" Declaration Active</strong></td>
-        <td>The App Store listing displays a "Contains Advertising" label. This is a direct trust reduction signal, particularly damaging for a paid subscription product where the implied value is an ad-free, professional experience.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Review and correct the advertising declaration in App Store Connect. If the app does not serve third-party ads, remove the declaration. If it does, consider eliminating ads from the paid subscription tier entirely.</td>
-      </tr>
-      <tr>
-        <td>7</td>
-        <td><strong>Accessibility Features Not Declared</strong></td>
-        <td>The listing reads: "Developer has not yet indicated which accessibility features this app supports." This is an Apple guideline compliance gap and may negatively affect algorithmic ranking and editorial review consideration.</td>
-        <td><span class="sev-badge sev-med">Medium · P2</span></td>
-        <td>Declare supported accessibility features in App Store Connect. This is a five-minute administrative action that ensures compliance and removes a negative signal from the listing.</td>
+        <td><strong>5</strong></td>
+        <td><span class="sev-badge sev-high">P1</span></td>
+        <td><strong>Setup + trust</strong><br><small>Reduce friction</small></td>
+        <td><strong>Set Up in Under 3 Minutes</strong><br>Download → Pick number → Start calling</td>
+        <td>3-step flow. Trust: No ads on paid · eFone.app official. CTA: Start with eFone Personal.</td>
       </tr>
     </tbody>
   </table></div>
+
+  <div class="info"><b>Visual rules:</b> iPhone 6.7" + 6.5" portrait only. Max 6–8 word headline. Blue #2563eb + cyan #0891b2 + white. First 3 screens are highest CTR. Generate AI images in this order: SS1 → SS2 → SS3 → SS4 → SS5.</div>
+
+  <h3>App Store ASO Pack (Locked Metadata)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Field</th><th>Locked copy</th><th>Limit</th></tr></thead>
+    <tbody>
+      <tr><td><b>Title</b></td><td>eFone: US &amp; Canada Number</td><td>30 chars</td></tr>
+      <tr><td><b>Subtitle</b></td><td>Freelancer Phone · No Ads</td><td>30 chars</td></tr>
+      <tr><td><b>Keyword field</b></td><td><code>virtual,second,voip,Pakistan,Upwork,international,TextNow,verify,OTP,line,SMS,India,Bangladesh</code></td><td>100 chars, commas, no spaces, no title/subtitle repeats</td></tr>
+      <tr><td><b>Promo text</b></td><td>Get a real US or Canada number for only $3.99/mo. Call &amp; text US clients from Pakistan, India &amp; Bangladesh. No ads. eFone.app is the official app.</td><td>170 chars</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>ASO Keyword Research, Priority Map</h3>
+  <div class="tbl-wrap audit-tbl"><table>
+    <thead><tr><th style="width:8%">Tier</th><th style="width:28%">Keyword</th><th style="width:18%">Intent</th><th style="width:16%">Difficulty</th><th style="width:30%">Where to use</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td>US phone number</td><td>Core</td><td>High</td><td>Title</td></tr>
+      <tr><td><strong>A</strong></td><td>second number / virtual number</td><td>Core</td><td>Medium</td><td>Keyword field</td></tr>
+      <tr><td><strong>B</strong></td><td>US number Pakistan</td><td>Geo + intent</td><td>Low–Med</td><td>Keyword + SS3</td></tr>
+      <tr><td><strong>B</strong></td><td>freelancer phone / Upwork phone</td><td>ICP</td><td>Low</td><td>Subtitle + keyword</td></tr>
+      <tr><td><strong>B</strong></td><td>Canada number / VoIP calling</td><td>Geo / category</td><td>Medium–High</td><td>Title / keyword</td></tr>
+      <tr><td><strong>C</strong></td><td>TextNow alternative</td><td>Displacement</td><td>Low</td><td>Keyword + description</td></tr>
+      <tr><td><strong>C</strong></td><td>international calling / second phone number</td><td>Feature / long-tail</td><td>Medium</td><td>Keyword field</td></tr>
+      <tr><td><strong>D</strong></td><td>2SIM (competitor)</td><td>Brand conquest</td><td>Low</td><td>Keyword field only</td></tr>
+      <tr style="background:#fff5f5"><td colspan="5"><strong>Out of scope:</strong> business phone system, PBX, cloud phone, team, seats, enterprise (Business product deferred).</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="audit-alert audit-alert--success">
+    <strong>Description first 3 lines (highest ASO weight):</strong><br>
+    eFone gives you a real US or Canada phone number for calls and SMS, built for freelancers on Upwork, Fiverr, and remote client work.<br><br>
+    Plans start at $8.50/month for US &amp; Canada calling. Add a dedicated US or Canada number for only $3.99/month. No ads. No VPN tricks.<br><br>
+    Use eFone as your second number: voicemail, call forwarding, and international calling in one app. eFone.app is the official app.
+  </div>
+
+  <div class="info"><b>Week 1 ASO checklist:</b> (1) iPhone-primary, remove iPad shots (2) Title + subtitle + keywords (3) Upload 5 screens in order (4) Fix "Contains Advertising" if no ads (5) In-app review after 3rd successful call (6) Reply to all reviews (7) Wait 2–3 weeks for re-index (8) Week 3–4 A/B SS2 price-first vs benefit-first.</div>
 
   <!-- -- Google Play ---------------------------------------------------------- -->
   <h2 style="color:#d97706">Google Play, Android Listing Audit: CSR &amp; Rating Risk</h2>
@@ -1586,58 +1710,47 @@ body { overflow-x: hidden; }
     </div>
   </div>
 
+  <div class="ss-row">
+    <div class="ss-item ss-bad">
+      <img src="public/appstore-screenshots.png" alt="Play Store screenshots current">
+      <div class="ss-cap">CURRENT STATE, Play Store graphics show generic messaging ("Connect without limit", encrypted chat) instead of US number and Personal value prop</div>
+    </div>
+  </div>
+
+  <h3>TARGET STATE, 5 New Screenshots (Same as App Store)</h3>
+  <div class="ss-row" id="playstore-screenshots-fix">
+    <div class="ss-item ss-good">
+      <img src="public/appstore-ss1-hero.png" alt="Play Store screenshot 1 hero">
+      <div class="ss-cap">SS1 · P0 Hero — Get a Real US or Canada Number</div>
+    </div>
+    <div class="ss-item ss-good">
+      <img src="public/appstore-ss2-pricing-v2.png?v=399" alt="Play Store screenshot 2 pricing">
+      <div class="ss-cap">SS2 · P0 Pricing — US &amp; Canada number only $3.99</div>
+    </div>
+    <div class="ss-item ss-good">
+      <img src="public/appstore-ss3-usecase.png" alt="Play Store screenshot 3 use case">
+      <div class="ss-cap">SS3 · P0 Use case — Call US Clients Like a Local</div>
+    </div>
+    <div class="ss-item ss-good">
+      <img src="public/appstore-ss4-features.png" alt="Play Store screenshot 4 features">
+      <div class="ss-cap">SS4 · P1 Features — Calls, SMS &amp; Voicemail</div>
+    </div>
+    <div class="ss-item ss-good">
+      <img src="public/appstore-ss5-setup.png" alt="Play Store screenshot 5 setup">
+      <div class="ss-cap">SS5 · P1 Setup — Set Up in Under 3 Minutes</div>
+    </div>
+  </div>
+
   <div class="tbl-wrap audit-tbl"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:25%">Issue Identified</th><th style="width:35%">Evidence &amp; Impact</th><th style="width:15%">Severity</th><th style="width:20%">Recommended Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue Identified</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
-      <tr>
-        <td>1</td>
-        <td><strong>3.9-Star Rating, Below the Conversion Threshold</strong></td>
-        <td>A 3.9-star rating sits below the psychological and algorithmic threshold of 4.0. A single batch of negative reviews can push this to 3.7, at which point Play Store placement algorithms begin suppressing the listing from search and recommendation surfaces.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Implement an in-app review prompt following a positive call experience. Assign a team member to respond to every review, positive and negative. Target rating: 4.2+ within 60 days.</td>
-      </tr>
-      <tr>
-        <td>2</td>
-        <td><strong>Confirmed Product Bug, Incoming Calls Drop to Voicemail</strong></td>
-        <td>A review states: "When someone calls on the previous number it makes the phone ring for one short bell and stops, directed to voicemail." Six users marked this review as helpful, indicating a reproducible bug affecting an active user segment.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Escalate to development as Sprint Priority 1. Respond publicly in the Play Store review with an acknowledgment and a resolution timeline. Leaving this review unanswered compounds reputational damage every day it remains visible.</td>
-      </tr>
-      <tr>
-        <td>3</td>
-        <td><strong>Public Billing Abuse Complaint, No Response on Record</strong></td>
-        <td>Screenshot Verified: A one-star review reads: "VERY BAD CUSTOMER SERVICE, NOBODY LISTENS TO YOU... THEY SEND ALL 3 NOTICES IN 2 DAYS... EVEN IF YOU PAY BY MISTAKE DIRECT TO AT&amp;T YOU WILL LOSE YOUR SERVICE OR YOU HAVE TO PAY EASYTEL." The reference to "EASYTEL" confirms the legacy brand identity persists in active billing workflows. This is the highest-visibility negative signal on the entire Play Store listing. It has received no developer response.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>1. Post a professional, empathetic developer response immediately. 2. Initiate direct outreach from a founder or senior CSR contact. Offer a resolution and refund where appropriate. 3. Audit the billing notification system, three notices in two days is a system-level error. 4. Update all billing communications from "EASYTEL" to eFone brand immediately across every system.</td>
-      </tr>
-      <tr>
-        <td>4</td>
-        <td><strong>Last Developer Response: September 2019</strong></td>
-        <td>The most recent developer reply visible in the Play Store is dated September 2019. This signals complete abandonment of reputation management to every prospective user who reads the review section before downloading.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Assign Play Store review management to a designated team member with a clear weekly SLA: respond to all new reviews within 48 hours and backfill responses on the 10 most-viewed historical reviews.</td>
-      </tr>
-      <tr>
-        <td>5</td>
-        <td><strong>Developer Contact Email: help@myeasytel.com</strong></td>
-        <td>The Play Store developer contact field displays a legacy domain email, myeasytel.com, presenting the company under a different name than eFone to every user who checks the listing details.</td>
-        <td><span class="sev-badge sev-med">Medium · P2</span></td>
-        <td>Update the Play Store developer contact to help@efone.app or the appropriate current eFone support address in the Google Play Console.</td>
-      </tr>
-      <tr>
-        <td>6</td>
-        <td><strong>Install Count: 5,000+, No Growth Trajectory</strong></td>
-        <td>The app shows 5,000+ installs after two or more years of operation. Comparable VoIP and virtual number apps have reached 100,000 to 1,000,000+ installs in similar timeframes. The current count indicates the app is not surfacing in Play Store search results or recommendation feeds.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Execute a full ASO overhaul: new title, keyword-optimized description, and feature-focused screenshots. Note that a minimum of 500+ verified ratings is required before the Play Store recommendation algorithm begins actively surfacing the listing.</td>
-      </tr>
-      <tr>
-        <td>7</td>
-        <td><strong>Description Does Not Lead With Target Keywords</strong></td>
-        <td>The current Play Store description does not feature the search terms that high-intent users are typing: "US number Pakistan," "business phone," "virtual number," "second number," "Canada number," "freelancer phone." The first three lines of the description carry the highest algorithmic weight, these are currently generic.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Content and SEO teams to rewrite the Play Store description. Lead the first three sentences with the top 10 target keywords. Include country-specific references: Pakistan, India, Bangladesh. Maintain natural readability throughout, keyword stuffing will result in a Play Store policy violation.</td>
-      </tr>
+      <tr><td>1</td><td><strong>3.9-Star Rating, Below the Conversion Threshold</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Implement an in-app review prompt following a positive call experience. Assign a team member to respond to every review, positive and negative. Target rating: 4.2+ within 60 days.</td></tr>
+      <tr><td>2</td><td><strong>Confirmed Product Bug, Incoming Calls Drop to Voicemail</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Escalate to development as Sprint Priority 1. Respond publicly in the Play Store review with an acknowledgment and a resolution timeline. Leaving this review unanswered compounds reputational damage every day it remains visible.</td></tr>
+      <tr><td>3</td><td><strong>Public Billing Abuse Complaint, No Response on Record</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>1. Post a professional, empathetic developer response immediately. 2. Initiate direct outreach from a founder or senior CSR contact. Offer a resolution and refund where appropriate. 3. Audit the billing notification system, three notices in two days is a system-level error. 4. Update all billing communications from "EASYTEL" to eFone brand immediately across every system.</td></tr>
+      <tr><td>4</td><td><strong>Last Developer Response: September 2019</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Assign Play Store review management to a designated team member with a clear weekly SLA: respond to all new reviews within 48 hours and backfill responses on the 10 most-viewed historical reviews.</td></tr>
+      <tr><td>5</td><td><strong>Developer Contact Email: help@myeasytel.com</strong></td><td><span class="sev-badge sev-med">Medium · P2</span></td><td>Update the Play Store developer contact to help@efone.app or the appropriate current eFone support address in the Google Play Console.</td></tr>
+      <tr><td>6</td><td><strong>Install Count: 5,000+, No Growth Trajectory</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Execute a full ASO overhaul: new title, keyword-optimized description, and feature-focused screenshots. Note that a minimum of 500+ verified ratings is required before the Play Store recommendation algorithm begins actively surfacing the listing.</td></tr>
+      <tr><td>7</td><td><strong>Description Does Not Lead With Target Keywords</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Content and SEO teams to rewrite the Play Store description. Lead the first three sentences with the top 10 target keywords. Include country-specific references: Pakistan, India, Bangladesh. Maintain natural readability throughout, keyword stuffing will result in a Play Store policy violation.</td></tr>
     </tbody>
   </table></div>
 
@@ -1685,86 +1798,26 @@ body { overflow-x: hidden; }
   </div>
 
   <div class="tbl-wrap audit-tbl"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue Identified</th><th style="width:33%">Evidence &amp; Impact</th><th style="width:12%">Severity</th><th style="width:22%">Recommended Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue Identified</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
-      <tr>
-        <td>1</td>
-        <td><strong>34 Followers Across 93 Posts, Algorithm Not Distributing Content</strong></td>
-        <td>Instagram's discovery algorithm distributes content based on Reels usage, engagement rate, follower-to-reach ratio, and content format alignment with current platform priorities. With 93 static posts and 34 followers, the account is receiving no algorithmic amplification. Posts are reaching zero non-followers.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Transition the primary content format to Reels immediately. Develop a hashtag research strategy targeting Pakistani freelancer and technology communities. Initiate engagement with relevant accounts in the target niche to build organic visibility and reciprocal follows.</td>
-      </tr>
-      <tr>
-        <td>2</td>
-        <td><strong>Profile Bio, Generic, No Audience-Specific Value Proposition</strong></td>
-        <td>Current bio: "All-in-One Calling App for Any Place, Any Time. Available on iOS &amp; Android." This communicates nothing specific to the target audience. No pain point is addressed, no pricing is anchored, no call to action is present, and there is zero differentiation from any other generic VOIP application.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Revised bio: "US &amp; Canada number, from $8.50/mo | Call US clients as a local number | No contract, no SIM card | Get your number, link in bio." Every line must communicate a specific, tangible benefit to a Pakistani freelancer or SMB owner.</td>
-      </tr>
-      <tr>
-        <td>3</td>
-        <td><strong>Account Follows Only 3 Other Accounts</strong></td>
-        <td>Following only 3 accounts signals zero community participation to the Instagram algorithm. Organic growth at this stage requires active reciprocal engagement, following, commenting on, and interacting with relevant accounts consistently. An account that does not engage in the community receives no algorithmic amplification.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Daily engagement protocol: follow 20–30 relevant accounts per day (Pakistani freelancers, Upwork-focused communities, remote work accounts, tech-adjacent Pakistani creators). Leave meaningful comments on their content, not generic responses. This is the primary driver of early-stage organic follower growth.</td>
-      </tr>
-      <tr>
-        <td>4</td>
-        <td><strong>Visual Inconsistency Across the Content Grid</strong></td>
-        <td>The content grid displays multiple unrelated visual styles: purple-on-dark posts, light-background infographics, low-production holiday content, and professional product announcements, all without visual cohesion. Inconsistency signals an unprofessional presence to both users and the algorithm.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Designer to establish a strict Instagram brand kit: maximum two post templates, consistent purple and white color palette aligned to efone.app. Archive or remove all off-brand historical posts. Enforce the brand system for all future content without exception. Quality and consistency must take precedence over volume.</td>
-      </tr>
-      <tr>
-        <td>5</td>
-        <td><strong>No Reels Published, The Primary Growth Format Is Entirely Unused</strong></td>
-        <td>Instagram's algorithm awards Reels 5 to 10 times more organic reach than static posts in 2025–2026. The account grid shows only static graphics. Without Reels, the account has self-imposed a 90%+ reach ceiling. Static posts reach only existing followers, which, in this case, is 34 people.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Publish a minimum of three Reels per week. Even 15-second screen recordings of core app features overlaid with trending audio qualify as Reels. This is the single highest-leverage action available to grow the account from its current baseline.</td>
-      </tr>
-      <tr>
-        <td>6</td>
-        <td><strong>Content Not Targeted to the Core User Persona</strong></td>
-        <td>Published posts include generic seasonal content ("Merry Christmas," "Happy New Year") that does not address the target persona: Pakistani freelancers on Upwork and Fiverr who need a US number to work with international clients. The content strategy lacks defined audience pillars and a consistent purpose.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Define four content pillars and publish exclusively within them: (1) How a US number enables freelance income growth, (2) Real user success stories and testimonials, (3) App feature demonstrations, (4) Pakistani freelancer productivity and career tips. Remove generic and seasonal content from the publishing schedule entirely.</td>
-      </tr>
-      <tr>
-        <td>7</td>
-        <td><strong>No Researched Hashtag Strategy</strong></td>
-        <td>Analysis of published posts shows inconsistent hashtag usage: some posts carry 30 hashtags with no research basis, others have none. Hashtag selection without audience and niche research results in reaching irrelevant audiences, or no audience at all.</td>
-        <td><span class="sev-badge sev-med">Medium · P2</span></td>
-        <td>Research and establish a core hashtag set of 15 validated tags. Recommended starting list: #UpworkPakistan #FreelancerPakistan #RemoteWorkPakistan #VirtualNumber #USNumber #BusinessPhone #PakistaniFreelancer #Fiverr #Upwork #VoIP. Apply this set consistently to every post published.</td>
-      </tr>
+      <tr><td>1</td><td><strong>34 Followers Across 93 Posts, Algorithm Not Distributing Content</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Transition the primary content format to Reels immediately. Develop a hashtag research strategy targeting Pakistani freelancer and technology communities. Initiate engagement with relevant accounts in the target niche to build organic visibility and reciprocal follows.</td></tr>
+      <tr><td>2</td><td><strong>Profile Bio, Generic, No Audience-Specific Value Proposition</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Revised bio: "US &amp; Canada number, from $8.50/mo | Call US clients as a local number | No contract, no SIM card | Get your number, link in bio." Every line must communicate a specific, tangible benefit to a Pakistani freelancer or SMB owner.</td></tr>
+      <tr><td>3</td><td><strong>Account Follows Only 3 Other Accounts</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Daily engagement protocol: follow 20–30 relevant accounts per day (Pakistani freelancers, Upwork-focused communities, remote work accounts, tech-adjacent Pakistani creators). Leave meaningful comments on their content, not generic responses. This is the primary driver of early-stage organic follower growth.</td></tr>
+      <tr><td>4</td><td><strong>Visual Inconsistency Across the Content Grid</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Designer to establish a strict Instagram brand kit: maximum two post templates, consistent purple and white color palette aligned to efone.app. Archive or remove all off-brand historical posts. Enforce the brand system for all future content without exception. Quality and consistency must take precedence over volume.</td></tr>
+      <tr><td>5</td><td><strong>No Reels Published, The Primary Growth Format Is Entirely Unused</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Publish a minimum of three Reels per week. Even 15-second screen recordings of core app features overlaid with trending audio qualify as Reels. This is the single highest-leverage action available to grow the account from its current baseline.</td></tr>
+      <tr><td>6</td><td><strong>Content Not Targeted to the Core User Persona</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Define four content pillars and publish exclusively within them: (1) How a US number enables freelance income growth, (2) Real user success stories and testimonials, (3) App feature demonstrations, (4) Pakistani freelancer productivity and career tips. Remove generic and seasonal content from the publishing schedule entirely.</td></tr>
+      <tr><td>7</td><td><strong>No Researched Hashtag Strategy</strong></td><td><span class="sev-badge sev-med">Medium · P2</span></td><td>Research and establish a core hashtag set of 15 validated tags. Recommended starting list: #UpworkPakistan #FreelancerPakistan #RemoteWorkPakistan #VirtualNumber #USNumber #BusinessPhone #PakistaniFreelancer #Fiverr #Upwork #VoIP. Apply this set consistently to every post published.</td></tr>
     </tbody>
   </table></div>
 
   <!-- -- LinkedIn ------------------------------------------------------------- -->
   <h2 style="color:#d97706">LinkedIn, Inactive Channel: September 2025 to Present</h2>
   <div class="tbl-wrap audit-tbl"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:28%">Issue</th><th style="width:33%">Evidence</th><th style="width:12%">Severity</th><th style="width:22%">Recommended Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
-      <tr>
-        <td>1</td>
-        <td><strong>No Content Published Since September 2025, 10-Month Gap</strong></td>
-        <td>The LinkedIn company page shows zero publishing activity for approximately 10 months. Freelancers, agency founders, and small-business owners still use LinkedIn for credibility checks. A dormant page weakens trust for eFone Personal even when Instagram is active.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Resume LinkedIn publishing immediately with a minimum of three posts per week. Assign ownership to the Content Writer. Lead with Personal proof points: US number for Upwork/client calls, LLC presence, and freelancer case stories.</td>
-      </tr>
-      <tr>
-        <td>2</td>
-        <td><strong>870 Followers, Active Monthly Decline</strong></td>
-        <td>Follower count is declining at approximately -0.3% per month. An inactive page consistently loses followers over time. A declining follower count further reduces post reach due to LinkedIn's engagement-weighted algorithm.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Combine active publishing with a structured connection-building protocol: connect with 20 relevant professionals per week, Pakistani freelancers, agency founders, LLC owners, and remote-work advocates. Personalized connection requests significantly improve acceptance rates.</td>
-      </tr>
-      <tr>
-        <td>3</td>
-        <td><strong>No Presence on TikTok or YouTube Shorts</strong></td>
-        <td>Both platforms represent the highest available organic reach in Pakistan's digital landscape for a consumer and SMB product at this stage. Cross-posting Instagram Reels to TikTok and YouTube Shorts requires no additional content production, only minor format adjustments.</td>
-        <td><span class="sev-badge sev-med">Medium · P2</span></td>
-        <td>Establish a cross-posting workflow: every Instagram Reel is simultaneously uploaded to TikTok and YouTube Shorts within 24 hours of publication. Estimated additional effort per Reel: 30 minutes. Potential reach multiplier: 3x with zero incremental content cost.</td>
-      </tr>
+      <tr><td>1</td><td><strong>No Content Published Since September 2025, 10-Month Gap</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Resume LinkedIn publishing immediately with a minimum of three posts per week. Assign ownership to the Content Writer. Lead with Personal proof points: US number for Upwork/client calls, LLC presence, and freelancer case stories.</td></tr>
+      <tr><td>2</td><td><strong>870 Followers, Active Monthly Decline</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Combine active publishing with a structured connection-building protocol: connect with 20 relevant professionals per week, Pakistani freelancers, agency founders, LLC owners, and remote-work advocates. Personalized connection requests significantly improve acceptance rates.</td></tr>
+      <tr><td>3</td><td><strong>No Presence on TikTok or YouTube Shorts</strong></td><td><span class="sev-badge sev-med">Medium · P2</span></td><td>Establish a cross-posting workflow: every Instagram Reel is simultaneously uploaded to TikTok and YouTube Shorts within 24 hours of publication. Estimated additional effort per Reel: 30 minutes. Potential reach multiplier: 3x with zero incremental content cost.</td></tr>
     </tbody>
   </table></div>
 
@@ -1772,36 +1825,12 @@ body { overflow-x: hidden; }
   <h2 style="color:#d97706">Website (efone.app), Traffic Audit: Declining Organic Visibility</h2>
 
   <div class="tbl-wrap audit-tbl"><table>
-    <thead><tr><th style="width:5%">#</th><th style="width:25%">Issue Identified</th><th style="width:35%">Evidence &amp; Impact</th><th style="width:15%">Severity</th><th style="width:20%">Recommended Fix</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue Identified</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
-      <tr>
-        <td>1</td>
-        <td><strong>1,967 Monthly Visits, Active Decline</strong></td>
-        <td>Monthly traffic stands at 1,967 visits with a -13.3% month-over-month decline and a -6% year-over-year decline. The site is losing search visibility consistently. At this trajectory, organic reach will continue to contract without a deliberate, sustained content and SEO intervention.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Implement a structured content strategy: publish a minimum of 8 SEO-optimized articles per month for the Personal product only. Each ranked article is projected to deliver 200–500 incremental monthly visitors once indexed and ranking.</td>
-      </tr>
-      <tr>
-        <td>2</td>
-        <td><strong>Homepage Messaging Misaligned With Personal Audience</strong></td>
-        <td>The homepage leads with enterprise and business-focused positioning. The primary Personal audience, Pakistani freelancers seeking a US number, does not recognize themselves in the messaging and exits without converting. This compounds the problem: paid advertising directed to the homepage produces below-average conversion for the Personal product.</td>
-        <td><span class="sev-badge sev-p0">Critical · P0</span></td>
-        <td>Create a dedicated /personal landing page optimized for the freelancer persona. Direct all paid advertising to /personal exclusively. Homepage messaging should also lead with Personal value prop, not enterprise or Coming Soon Business plans.</td>
-      </tr>
-      <tr>
-        <td>3</td>
-        <td><strong>Average 1.2 Pages Per Session, No Content Depth or Engagement</strong></td>
-        <td>Users view an average of 1.2 pages before exiting. This indicates a near-complete absence of internal linking, content journeys, or editorial depth that encourages site exploration. The site functions as a static brochure rather than a conversion engine.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Add contextual internal links to all blog articles pointing to relevant feature pages. Implement structured comparison tables linking to the pricing page. Build content clusters: each pillar page (US Number, Virtual Number, VoIP) links to 4–6 supporting topic articles.</td>
-      </tr>
-      <tr>
-        <td>4</td>
-        <td><strong>Global Rank Approximately 9.2 Million, Minimal Domain Authority</strong></td>
-        <td>A global rank in the 9-million range indicates the domain carries minimal authority in Google's ranking model. Without established domain authority, even well-written, keyword-optimized content will fail to rank competitively for high-intent search terms.</td>
-        <td><span class="sev-badge sev-high">High · P1</span></td>
-        <td>Initiate a structured backlink acquisition program: submit the product to Product Hunt, AlternativeTo, SaaSHub, and relevant software and tech directories. Develop a guest posting strategy targeting Pakistani tech, freelancing, and startup publications. Each high-quality backlink directly increases domain authority and improves ranking capacity across all target keywords.</td>
-      </tr>
+      <tr><td>1</td><td><strong>1,967 Monthly Visits, Active Decline</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Implement a structured content strategy: publish a minimum of 8 SEO-optimized articles per month for the Personal product only. Each ranked article is projected to deliver 200–500 incremental monthly visitors once indexed and ranking.</td></tr>
+      <tr><td>2</td><td><strong>Homepage Messaging Misaligned With Personal Audience</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Create a dedicated /personal landing page optimized for the freelancer persona. Direct all paid advertising to /personal exclusively. Homepage messaging should also lead with Personal value prop, not enterprise or Coming Soon Business plans.</td></tr>
+      <tr><td>3</td><td><strong>Average 1.2 Pages Per Session, No Content Depth or Engagement</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Add contextual internal links to all blog articles pointing to relevant feature pages. Implement structured comparison tables linking to the pricing page. Build content clusters: each pillar page (US Number, Virtual Number, VoIP) links to 4–6 supporting topic articles.</td></tr>
+      <tr><td>4</td><td><strong>Global Rank Approximately 9.2 Million, Minimal Domain Authority</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Initiate a structured backlink acquisition program: submit the product to Product Hunt, AlternativeTo, SaaSHub, and relevant software and tech directories. Develop a guest posting strategy targeting Pakistani tech, freelancing, and startup publications. Each high-quality backlink directly increases domain authority and improves ranking capacity across all target keywords.</td></tr>
     </tbody>
   </table></div>
 
@@ -2257,6 +2286,126 @@ body { overflow-x: hidden; }
   </div>
 </section>
 
+<!-- COSTING CALCULATOR -->
+<section id="costing">
+  <div class="sec-label">Costing Calculator</div>
+  <h1>Costing Calculator</h1>
+  <p class="lead">Spreadsheet-style model for products, add-ons, fixed/variable costs, TAM/SAM/SOM, break-even, and 12-month P&amp;L. Change any value and totals update live. Shared via Supabase.</p>
+
+  <div class="cost-toolbar">
+    <div class="cost-status" id="costStatus">Loading…</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn" id="costSeedBtn">Reset to seed</button>
+      <button type="button" class="btn" id="costRecalcBtn">Recalculate</button>
+    </div>
+  </div>
+
+  <div class="cost-kpi" id="costKpi">
+    <div class="stat-card"><span class="sv" id="kpiUsers">0</span><span class="sl">Paying users</span></div>
+    <div class="stat-card"><span class="sv" id="kpiMrr">$0</span><span class="sl">MRR</span></div>
+    <div class="stat-card"><span class="sv" id="kpiAddon">$0</span><span class="sl">Add-on MRR</span></div>
+    <div class="stat-card"><span class="sv" id="kpiMargin">0%</span><span class="sl">Gross margin</span></div>
+    <div class="stat-card"><span class="sv" id="kpiNet">$0</span><span class="sl">Net profit / mo</span></div>
+    <div class="stat-card"><span class="sv" id="kpiBe">—</span><span class="sl">Break-even users</span></div>
+    <div class="stat-card"><span class="sv" id="kpiMonth">—</span><span class="sl">Profit starts month</span></div>
+  </div>
+
+  <div class="cost-block">
+    <div class="cost-block-head">
+      <h3>Growth assumptions</h3>
+    </div>
+    <div class="cost-assumptions" id="costAssumptions"></div>
+    <div class="cost-alert" id="costMarginAlert"></div>
+  </div>
+
+  <div class="cost-block">
+    <div class="cost-block-head">
+      <h3>Products &amp; add-ons</h3>
+      <button type="button" class="btn" id="addProductBtn">+ Add product</button>
+    </div>
+    <div class="sheet-wrap">
+      <table class="sheet" id="sheetProducts">
+        <thead>
+          <tr>
+            <th>Label</th><th>Sell $/mo</th><th>COGS $/mo</th><th>Paying users</th>
+            <th>Attach %</th><th>Type</th><th>Revenue</th><th>Gross profit</th><th>Margin</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="tbodyProducts"></tbody>
+        <tfoot><tr class="tot"><td colspan="6">Totals</td><td id="totProdRev" class="ro">$0</td><td id="totProdGp" class="ro">$0</td><td id="totProdMargin" class="ro">0%</td><td></td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="cost-block">
+    <div class="cost-block-head">
+      <h3>Fixed costs (monthly)</h3>
+      <button type="button" class="btn" id="addFixedBtn">+ Add fixed cost</button>
+    </div>
+    <div class="sheet-wrap">
+      <table class="sheet" id="sheetFixed">
+        <thead><tr><th>Item</th><th>Amount $/mo</th><th>Notes</th><th></th></tr></thead>
+        <tbody id="tbodyFixed"></tbody>
+        <tfoot><tr class="tot"><td>Total fixed</td><td id="totFixed" class="ro">$0</td><td colspan="2"></td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="cost-block">
+    <div class="cost-block-head">
+      <h3>Variable costs</h3>
+      <button type="button" class="btn" id="addVariableBtn">+ Add variable cost</button>
+    </div>
+    <div class="sheet-wrap">
+      <table class="sheet" id="sheetVariable">
+        <thead><tr><th>Item</th><th>Driver</th><th>Rate</th><th>Amount $/mo</th><th>Notes</th><th></th></tr></thead>
+        <tbody id="tbodyVariable"></tbody>
+        <tfoot><tr class="tot"><td colspan="3">Total variable</td><td id="totVariable" class="ro">$0</td><td colspan="2"></td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="cost-block">
+    <div class="cost-block-head"><h3>Market size, TAM / SAM / SOM</h3></div>
+    <div class="cost-assumptions" id="costMarket"></div>
+    <div class="sheet-wrap" style="padding:0 14px 14px;">
+      <table class="sheet" style="min-width:480px;">
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>SOM customers (auto)</td><td class="ro" id="mktSomCust">0</td></tr>
+          <tr><td>Implied Year-1 MRR at avg ARPU</td><td class="ro" id="mktY1Mrr">$0</td></tr>
+          <tr><td>Avg ARPU (from products)</td><td class="ro" id="mktArpu">$0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cost-block">
+    <div class="cost-block-head"><h3>Monthly P&amp;L snapshot</h3></div>
+    <div class="sheet-wrap">
+      <table class="sheet" style="min-width:420px;">
+        <thead><tr><th>Line</th><th>Amount</th></tr></thead>
+        <tbody id="tbodyPnl"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cost-block">
+    <div class="cost-block-head"><h3>12-month projection</h3></div>
+    <div class="sheet-wrap proj-wrap">
+      <table class="sheet" id="sheetProj">
+        <thead>
+          <tr>
+            <th>Month</th><th>Users</th><th>MRR</th><th>COGS</th><th>Variable</th><th>Fixed</th>
+            <th>Net</th><th>Cumulative</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyProj"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <!-- 7. JOURNEY -->
 <section id="journey">
   <div class="sec-label">07 · Customer Journey / Funnel</div>
@@ -2337,9 +2486,10 @@ body { overflow-x: hidden; }
     <table>
       <thead><tr><th>Element</th><th>Action</th><th>Week</th></tr></thead>
       <tbody>
-        <tr><td>Title</td><td><b>"eFone: US/Canada Number"</b>, keyword + clarity</td><td>Week 1</td></tr>
+        <tr><td>Title</td><td><b>"eFone: US &amp; Canada Number"</b>, keyword + clarity</td><td>Week 1</td></tr>
+        <tr><td>Subtitle</td><td><b>"Freelancer Phone · No Ads"</b>, ICP + differentiator</td><td>Week 1</td></tr>
         <tr><td>Short description</td><td>Price upfront ("from $8.50/mo"), core benefit in one line, "eFone.app, Official"</td><td>Week 1</td></tr>
-        <tr><td>Screenshots (P0)</td><td>First 2–3 are highest priority: "Get a real US number in 3 minutes", "from $8.50/mo · US number from $15/mo", "Call &amp; text like you're in the US"</td><td>Week 1–2</td></tr>
+        <tr><td>Screenshots (P0)</td><td>5 locked screens: Hero US number → Price $8.50/$15 → Call US clients → Calls/SMS/Voicemail → Setup in 3 minutes</td><td>Week 1–2</td></tr>
         <tr><td>In-app review prompt</td><td>Trigger after successful first call or purchase, currently weak/absent</td><td>Week 1</td></tr>
         <tr><td>Respond to all reviews</td><td>Every existing review responded to, shows active, builds trust</td><td>Week 1</td></tr>
         <tr><td>A/B test screenshots</td><td>Test price-first vs benefit-first variants</td><td>Week 3–4</td></tr>
@@ -2347,7 +2497,7 @@ body { overflow-x: hidden; }
       </tbody>
     </table>
   </div>
-  <div class="info"><b>ASO keywords:</b> "US phone number", "Canada virtual number", "second number app", "US number for Pakistan", "freelancer phone number", "international calling app"</div>
+  <div class="info"><b>ASO keywords (locked):</b> Title/Subtitle words not repeated. Keyword field: <code>virtual,second,voip,Pakistan,Upwork,international,TextNow,verify,OTP,line,SMS,India,Bangladesh</code>. Full research table is in Audit → App Store section.</div>
 
   <h2>B · SEO, On-page + Off-page + GEO/AEO/LLMO</h2>
   <h3>On-page priority (Month 1)</h3>
@@ -3466,10 +3616,668 @@ if(supabaseReady){
 /* ---- Nav auto-load ---- */
 document.querySelectorAll('nav a').forEach(a=>{
   const orig=a.onclick;
-  a.onclick=e=>{ if(orig) orig.call(a,e); if(a.dataset.s==='team-tasks'||a.dataset.s==='content-cal') loadTasks(); };
+  a.onclick=e=>{
+    if(orig) orig.call(a,e);
+    if(a.dataset.s==='team-tasks'||a.dataset.s==='content-cal') loadTasks();
+    if(a.dataset.s==='costing') loadCosting();
+  };
 });
 
 loadTasks();
+
+/* ============================================================
+   COSTING CALCULATOR
+   ============================================================ */
+let costingScenario = null;
+let costingItems = [];
+let costingLoaded = false;
+let costingSaveTimer = null;
+let costingBusy = false;
+
+const COST_DEFAULT_ASSUMPTIONS = {
+  start_users: 50,
+  monthly_new: 40,
+  churn_pct: 5,
+  target_margin_pct: 60,
+  tam: 5000000,
+  sam: 800000,
+  som_pct: 1.5,
+  ig_reach: 250000,
+  months: 12
+};
+
+function money(n) {
+  const v = Number(n) || 0;
+  const sign = v < 0 ? '-' : '';
+  return sign + '$' + Math.abs(v).toLocaleString(undefined, { maximumFractionDigits: 2, minimumFractionDigits: 0 });
+}
+function pct(n) {
+  return (Number(n) || 0).toFixed(1) + '%';
+}
+function num(v) {
+  const n = parseFloat(v);
+  return Number.isFinite(n) ? n : 0;
+}
+function setCostStatus(text, color) {
+  const el = document.getElementById('costStatus');
+  if (!el) return;
+  el.textContent = text;
+  if (color) el.style.color = color;
+}
+
+function defaultSeedItems() {
+  return [
+    { section:'product', label:'Personal Base calling', price:8.5, cogs:0.5, qty:50, rate:0, amount:0, driver:'flat', notes:'Unlimited US/CA calls', sort_order:1, meta:{ kind:'base' } },
+    { section:'product', label:'US/CA Number', price:3.99, cogs:1, qty:40, rate:0, amount:0, driver:'flat', notes:'Dedicated number', sort_order:2, meta:{ kind:'number' } },
+    { section:'product', label:'Unlimited US/CA Calls add-on', price:9.99, cogs:1.5, qty:50, rate:25, amount:0, driver:'flat', notes:'Attach % of base users', sort_order:3, meta:{ kind:'addon' } },
+    { section:'fixed', label:'Product development (amortized)', price:0, cogs:0, qty:0, rate:0, amount:2500, driver:'flat', notes:'Monthly amortized', sort_order:1, meta:{} },
+    { section:'fixed', label:'Hosting / infra', price:0, cogs:0, qty:0, rate:0, amount:400, driver:'flat', notes:'', sort_order:2, meta:{} },
+    { section:'fixed', label:'Tools / SaaS', price:0, cogs:0, qty:0, rate:0, amount:200, driver:'flat', notes:'', sort_order:3, meta:{} },
+    { section:'variable', label:'Marketing (Meta + Google)', price:0, cogs:0, qty:0, rate:0, amount:800, driver:'flat', notes:'Paid acquisition', sort_order:1, meta:{} },
+    { section:'variable', label:'Payment processing fees', price:0, cogs:0, qty:0, rate:2.9, amount:0, driver:'pct_mrr', notes:'% of MRR', sort_order:2, meta:{} },
+    { section:'variable', label:'Support cost per user', price:0, cogs:0, qty:0, rate:0.4, amount:0, driver:'per_user', notes:'$/paying user', sort_order:3, meta:{} },
+  ];
+}
+
+function productUnits(item) {
+  const kind = (item.meta && item.meta.kind) || 'base';
+  if (kind === 'addon') {
+    const bases = costingItems.filter(i => i.section === 'product' && (i.meta?.kind === 'base' || (!i.meta?.kind && i.sort_order === 1)));
+    const baseUsers = bases.reduce((s, i) => s + num(i.qty), 0) || num(item.qty);
+    return baseUsers * (num(item.rate) / 100);
+  }
+  return num(item.qty);
+}
+
+function computeCosting() {
+  const a = { ...COST_DEFAULT_ASSUMPTIONS, ...(costingScenario?.assumptions || {}) };
+  const products = costingItems.filter(i => i.section === 'product');
+  let mrr = 0, addonMrr = 0, cogs = 0, payingUsers = 0;
+
+  const lines = products.map(p => {
+    const kind = (p.meta && p.meta.kind) || 'base';
+    const units = productUnits(p);
+    const rev = num(p.price) * units;
+    const cost = num(p.cogs) * units;
+    const gp = rev - cost;
+    const margin = rev > 0 ? (gp / rev) * 100 : 0;
+    if (kind === 'addon') addonMrr += rev;
+    else {
+      mrr += rev;
+      payingUsers += num(p.qty);
+    }
+    cogs += cost;
+    return { p, units, rev, cost, gp, margin, kind };
+  });
+
+  const totalMrr = mrr + addonMrr;
+  const gross = totalMrr - cogs;
+  const grossMargin = totalMrr > 0 ? (gross / totalMrr) * 100 : 0;
+
+  let fixed = 0;
+  costingItems.filter(i => i.section === 'fixed').forEach(i => { fixed += num(i.amount); });
+
+  let variable = 0;
+  const varLines = costingItems.filter(i => i.section === 'variable').map(i => {
+    let amt = 0;
+    if (i.driver === 'pct_mrr') amt = totalMrr * (num(i.rate) / 100);
+    else if (i.driver === 'per_user') amt = payingUsers * num(i.rate);
+    else amt = num(i.amount);
+    variable += amt;
+    return { i, amt };
+  });
+
+  const contribution = gross - variable;
+  const net = contribution - fixed;
+
+  // contribution per user (approx using base paying users)
+  const arpuGross = payingUsers > 0 ? gross / payingUsers : 0;
+  const varPerUser = payingUsers > 0 ? variable / payingUsers : 0;
+  const unitContrib = arpuGross - varPerUser;
+  const beUsers = unitContrib > 0 ? Math.ceil(fixed / unitContrib) : null;
+
+  const somCustomers = Math.round(num(a.sam) * (num(a.som_pct) / 100));
+  const avgArpu = payingUsers > 0 ? totalMrr / payingUsers : (products.reduce((s,p)=>s+num(p.price),0) / Math.max(products.length,1));
+  const y1Mrr = somCustomers * avgArpu;
+
+  // 12 month projection using growth assumptions; scale product mix by user growth
+  const months = Math.min(24, Math.max(1, parseInt(a.months, 10) || 12));
+  const startUsers = num(a.start_users);
+  const monthlyNew = num(a.monthly_new);
+  const churn = num(a.churn_pct) / 100;
+  const baseScale = payingUsers > 0 ? payingUsers : startUsers || 1;
+
+  const proj = [];
+  let users = startUsers || payingUsers;
+  let cum = 0;
+  let profitMonth = null;
+  for (let m = 1; m <= months; m++) {
+    if (m > 1) users = users * (1 - churn) + monthlyNew;
+    const scale = users / baseScale;
+    let mMrr = 0, mCogs = 0;
+    products.forEach(p => {
+      const kind = (p.meta && p.meta.kind) || 'base';
+      let units;
+      if (kind === 'addon') units = users * (num(p.rate) / 100);
+      else units = num(p.qty) * scale;
+      mMrr += num(p.price) * units;
+      mCogs += num(p.cogs) * units;
+    });
+    let mVar = 0;
+    costingItems.filter(i => i.section === 'variable').forEach(i => {
+      if (i.driver === 'pct_mrr') mVar += mMrr * (num(i.rate) / 100);
+      else if (i.driver === 'per_user') mVar += users * num(i.rate);
+      else mVar += num(i.amount);
+    });
+    const mGross = mMrr - mCogs;
+    const mNet = mGross - mVar - fixed;
+    cum += mNet;
+    if (profitMonth === null && cum >= 0 && m >= 1) profitMonth = m;
+    proj.push({ m, users, mrr:mMrr, cogs:mCogs, variable:mVar, fixed, net:mNet, cum });
+  }
+  if (cum < 0) profitMonth = null;
+
+  const lowMargin = lines.filter(l => l.rev > 0 && l.margin < num(a.target_margin_pct));
+
+  return {
+    a, lines, varLines, mrr, addonMrr, totalMrr, cogs, gross, grossMargin,
+    payingUsers, fixed, variable, contribution, net, beUsers, unitContrib,
+    somCustomers, avgArpu, y1Mrr, proj, profitMonth, lowMargin
+  };
+}
+
+function renderAssumptions() {
+  const a = { ...COST_DEFAULT_ASSUMPTIONS, ...(costingScenario?.assumptions || {}) };
+  const wrap = document.getElementById('costAssumptions');
+  if (!wrap) return;
+  const fields = [
+    ['start_users', 'Starting paying users', 'number'],
+    ['monthly_new', 'New paying users / mo', 'number'],
+    ['churn_pct', 'Monthly churn %', 'number'],
+    ['target_margin_pct', 'Target gross margin %', 'number'],
+    ['months', 'Projection months', 'number'],
+  ];
+  wrap.innerHTML = fields.map(([key, label]) => `
+    <div class="cost-field">
+      <label>${label}</label>
+      <input type="number" step="any" data-assump="${key}" value="${a[key] ?? ''}">
+    </div>`).join('');
+  wrap.querySelectorAll('input').forEach(inp => {
+    inp.onchange = inp.oninput = () => {
+      if (!costingScenario) return;
+      costingScenario.assumptions = { ...COST_DEFAULT_ASSUMPTIONS, ...(costingScenario.assumptions || {}) };
+      costingScenario.assumptions[inp.dataset.assump] = num(inp.value);
+      scheduleCostingSave();
+      renderCostingResults();
+    };
+  });
+
+  const mkt = document.getElementById('costMarket');
+  if (mkt) {
+    const mfields = [
+      ['tam', 'TAM (people)'],
+      ['sam', 'SAM (people)'],
+      ['som_pct', 'SOM capture % of SAM'],
+      ['ig_reach', 'Instagram / group reach proxy'],
+    ];
+    mkt.innerHTML = mfields.map(([key, label]) => `
+      <div class="cost-field">
+        <label>${label}</label>
+        <input type="number" step="any" data-assump="${key}" value="${a[key] ?? ''}">
+      </div>`).join('');
+    mkt.querySelectorAll('input').forEach(inp => {
+      inp.onchange = inp.oninput = () => {
+        if (!costingScenario) return;
+        costingScenario.assumptions = { ...COST_DEFAULT_ASSUMPTIONS, ...(costingScenario.assumptions || {}) };
+        costingScenario.assumptions[inp.dataset.assump] = num(inp.value);
+        scheduleCostingSave();
+        renderCostingResults();
+      };
+    });
+  }
+}
+
+function bindItemInput(inp, item, field, isMetaKind) {
+  const apply = () => {
+    if (isMetaKind) {
+      item.meta = { ...(item.meta || {}), kind: inp.value };
+    } else if (field === 'label' || field === 'notes' || field === 'driver') {
+      item[field] = inp.value;
+    } else {
+      item[field] = num(inp.value);
+    }
+    scheduleItemSave(item);
+    renderCostingResults();
+  };
+  inp.oninput = () => { if (!isMetaKind && field !== 'driver') apply(); };
+  inp.onchange = () => {
+    apply();
+    if (isMetaKind || field === 'driver') {
+      if (item.section === 'product') renderProducts();
+      if (item.section === 'variable') renderVariable();
+      renderCostingResults();
+    }
+  };
+}
+
+function renderProducts() {
+  const tb = document.getElementById('tbodyProducts');
+  if (!tb) return;
+  const products = costingItems.filter(i => i.section === 'product').sort((a,b)=>a.sort_order-b.sort_order);
+  const c = computeCosting();
+  tb.innerHTML = products.map(p => {
+    const line = c.lines.find(l => l.p.id === p.id) || { rev:0, gp:0, margin:0 };
+    const kind = (p.meta && p.meta.kind) || 'base';
+    const low = line.margin < (c.a.target_margin_pct || 60) && line.rev > 0;
+    return `<tr data-id="${p.id}">
+      <td><input type="text" value="${escHtml(p.label)}" data-f="label"></td>
+      <td><input type="number" step="0.01" value="${p.price}" data-f="price"></td>
+      <td><input type="number" step="0.01" value="${p.cogs}" data-f="cogs"></td>
+      <td><input type="number" step="1" value="${p.qty}" data-f="qty" ${kind==='addon'?'title="Base users used with attach %"':''}></td>
+      <td><input type="number" step="0.1" value="${p.rate}" data-f="rate" ${kind!=='addon'?'disabled':''}></td>
+      <td><select data-f="kind">
+        <option value="base" ${kind==='base'?'selected':''}>Base</option>
+        <option value="number" ${kind==='number'?'selected':''}>Number</option>
+        <option value="addon" ${kind==='addon'?'selected':''}>Add-on</option>
+      </select></td>
+      <td><span class="ro">${money(line.rev)}</span></td>
+      <td><span class="ro ${line.gp>=0?'pos':'neg'}">${money(line.gp)}</span></td>
+      <td><span class="ro ${low?'margin-low':''}">${pct(line.margin)}</span></td>
+      <td><button type="button" class="del-row" title="Delete">&times;</button></td>
+    </tr>`;
+  }).join('');
+
+  tb.querySelectorAll('tr').forEach(tr => {
+    const item = costingItems.find(i => i.id === tr.dataset.id);
+    if (!item) return;
+    tr.querySelectorAll('input,select').forEach(inp => {
+      if (inp.dataset.f === 'kind') bindItemInput(inp, item, 'kind', true);
+      else bindItemInput(inp, item, inp.dataset.f, false);
+    });
+    tr.querySelector('.del-row').onclick = () => deleteCostItem(item.id);
+  });
+}
+
+function renderFixed() {
+  const tb = document.getElementById('tbodyFixed');
+  if (!tb) return;
+  const rows = costingItems.filter(i => i.section === 'fixed').sort((a,b)=>a.sort_order-b.sort_order);
+  tb.innerHTML = rows.map(p => `<tr data-id="${p.id}">
+    <td><input type="text" value="${escHtml(p.label)}" data-f="label"></td>
+    <td><input type="number" step="0.01" value="${p.amount}" data-f="amount"></td>
+    <td><input type="text" value="${escHtml(p.notes||'')}" data-f="notes"></td>
+    <td><button type="button" class="del-row">&times;</button></td>
+  </tr>`).join('');
+  tb.querySelectorAll('tr').forEach(tr => {
+    const item = costingItems.find(i => i.id === tr.dataset.id);
+    if (!item) return;
+    tr.querySelectorAll('input').forEach(inp => bindItemInput(inp, item, inp.dataset.f, false));
+    tr.querySelector('.del-row').onclick = () => deleteCostItem(item.id);
+  });
+}
+
+function renderVariable() {
+  const tb = document.getElementById('tbodyVariable');
+  if (!tb) return;
+  const c = computeCosting();
+  const rows = costingItems.filter(i => i.section === 'variable').sort((a,b)=>a.sort_order-b.sort_order);
+  tb.innerHTML = rows.map(p => {
+    const vl = c.varLines.find(v => v.i.id === p.id);
+    const amt = vl ? vl.amt : num(p.amount);
+    return `<tr data-id="${p.id}">
+      <td><input type="text" value="${escHtml(p.label)}" data-f="label"></td>
+      <td><select data-f="driver">
+        <option value="flat" ${p.driver==='flat'?'selected':''}>Flat $/mo</option>
+        <option value="pct_mrr" ${p.driver==='pct_mrr'?'selected':''}>% of MRR</option>
+        <option value="per_user" ${p.driver==='per_user'?'selected':''}>Per user</option>
+      </select></td>
+      <td><input type="number" step="0.01" value="${p.driver==='flat'?p.amount:p.rate}" data-f="${p.driver==='flat'?'amount':'rate'}"></td>
+      <td><span class="ro">${money(amt)}</span></td>
+      <td><input type="text" value="${escHtml(p.notes||'')}" data-f="notes"></td>
+      <td><button type="button" class="del-row">&times;</button></td>
+    </tr>`;
+  }).join('');
+  tb.querySelectorAll('tr').forEach(tr => {
+    const item = costingItems.find(i => i.id === tr.dataset.id);
+    if (!item) return;
+    tr.querySelectorAll('input,select').forEach(inp => {
+      if (inp.dataset.f === 'driver') {
+        inp.onchange = () => {
+          item.driver = inp.value;
+          scheduleItemSave(item);
+          renderVariable();
+          renderCostingResults();
+        };
+      } else bindItemInput(inp, item, inp.dataset.f, false);
+    });
+    tr.querySelector('.del-row').onclick = () => deleteCostItem(item.id);
+  });
+}
+
+function renderCostingResults() {
+  const c = computeCosting();
+  const set = (id, val, cls) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = val;
+    if (cls !== undefined) el.className = 'sv' + (cls ? ' ' + cls : '');
+  };
+  document.getElementById('kpiUsers').textContent = Math.round(c.payingUsers).toLocaleString();
+  document.getElementById('kpiMrr').textContent = money(c.totalMrr);
+  document.getElementById('kpiAddon').textContent = money(c.addonMrr);
+  document.getElementById('kpiMargin').textContent = pct(c.grossMargin);
+  const netEl = document.getElementById('kpiNet');
+  if (netEl) {
+    netEl.textContent = money(c.net);
+    netEl.style.color = c.net >= 0 ? '#15803d' : '#b91c1c';
+  }
+  document.getElementById('kpiBe').textContent = c.beUsers != null ? c.beUsers.toLocaleString() : '—';
+  document.getElementById('kpiMonth').textContent = c.profitMonth != null ? ('M' + c.profitMonth) : 'Beyond horizon';
+
+  document.getElementById('totProdRev').textContent = money(c.totalMrr);
+  document.getElementById('totProdGp').textContent = money(c.gross);
+  document.getElementById('totProdMargin').textContent = pct(c.grossMargin);
+  document.getElementById('totFixed').textContent = money(c.fixed);
+  document.getElementById('totVariable').textContent = money(c.variable);
+
+  document.getElementById('mktSomCust').textContent = c.somCustomers.toLocaleString();
+  document.getElementById('mktY1Mrr').textContent = money(c.y1Mrr);
+  document.getElementById('mktArpu').textContent = money(c.avgArpu);
+
+  const pnl = document.getElementById('tbodyPnl');
+  if (pnl) {
+    pnl.innerHTML = [
+      ['Product MRR', money(c.mrr)],
+      ['Add-on MRR', money(c.addonMrr)],
+      ['Total MRR', money(c.totalMrr)],
+      ['COGS', money(-c.cogs)],
+      ['Gross profit', money(c.gross)],
+      ['Variable costs', money(-c.variable)],
+      ['Contribution', money(c.contribution)],
+      ['Fixed costs', money(-c.fixed)],
+      ['Net profit', money(c.net)],
+    ].map(([k,v]) => `<tr><td>${k}</td><td class="ro">${v}</td></tr>`).join('');
+  }
+
+  const proj = document.getElementById('tbodyProj');
+  if (proj) {
+    proj.innerHTML = c.proj.map(r => `<tr>
+      <td>M${r.m}</td>
+      <td class="ro">${Math.round(r.users).toLocaleString()}</td>
+      <td class="ro">${money(r.mrr)}</td>
+      <td class="ro">${money(r.cogs)}</td>
+      <td class="ro">${money(r.variable)}</td>
+      <td class="ro">${money(r.fixed)}</td>
+      <td class="ro ${r.net>=0?'pos':'neg'}">${money(r.net)}</td>
+      <td class="ro ${r.cum>=0?'pos':'neg'}">${money(r.cum)}</td>
+    </tr>`).join('');
+  }
+
+  const alert = document.getElementById('costMarginAlert');
+  if (alert) {
+    if (c.lowMargin.length) {
+      alert.classList.add('show');
+      alert.textContent = 'Margin alert: ' + c.lowMargin.map(l => l.p.label + ' at ' + pct(l.margin)).join(', ') +
+        ' (target ' + pct(c.a.target_margin_pct) + ').';
+    } else {
+      alert.classList.remove('show');
+      alert.textContent = '';
+    }
+  }
+
+  // Live-update product / variable read-only cells without rebuilding inputs
+  c.lines.forEach(line => {
+    const tr = document.querySelector(`#tbodyProducts tr[data-id="${line.p.id}"]`);
+    if (!tr) return;
+    const ros = tr.querySelectorAll('.ro');
+    if (ros[0]) ros[0].textContent = money(line.rev);
+    if (ros[1]) { ros[1].textContent = money(line.gp); ros[1].className = 'ro ' + (line.gp>=0?'pos':'neg'); }
+    if (ros[2]) { ros[2].textContent = pct(line.margin); ros[2].className = 'ro' + (line.margin < (c.a.target_margin_pct||60) && line.rev>0 ? ' margin-low' : ''); }
+  });
+  c.varLines.forEach(vl => {
+    const tr = document.querySelector(`#tbodyVariable tr[data-id="${vl.i.id}"]`);
+    if (!tr) return;
+    const ro = tr.querySelector('.ro');
+    if (ro) ro.textContent = money(vl.amt);
+  });
+}
+
+function renderCosting() {
+  renderAssumptions();
+  renderProducts();
+  renderFixed();
+  renderVariable();
+  renderCostingResults();
+}
+
+function scheduleCostingSave() {
+  setCostStatus('Saving…', '#1e40af');
+  clearTimeout(costingSaveTimer);
+  costingSaveTimer = setTimeout(persistScenario, 400);
+}
+function scheduleItemSave(item) {
+  setCostStatus('Saving…', '#1e40af');
+  clearTimeout(costingSaveTimer);
+  costingSaveTimer = setTimeout(() => persistItem(item), 400);
+}
+
+async function persistScenario() {
+  if (!costingScenario) return;
+  costingScenario.updated_at = new Date().toISOString();
+  if (!supabaseReady) {
+    localStorage.setItem('efone-costing-scenario', JSON.stringify(costingScenario));
+    localStorage.setItem('efone-costing-items', JSON.stringify(costingItems));
+    setCostStatus('Saved locally', '#d97706');
+    return;
+  }
+  const { error } = await sb.from('costing_scenarios').update({
+    assumptions: costingScenario.assumptions,
+    updated_at: costingScenario.updated_at
+  }).eq('id', costingScenario.id);
+  if (error) { setCostStatus('Save error', '#dc2626'); console.error(error); return; }
+  setCostStatus('Saved', '#0891b2');
+}
+
+async function persistItem(item) {
+  if (!supabaseReady) {
+    localStorage.setItem('efone-costing-items', JSON.stringify(costingItems));
+    if (costingScenario) localStorage.setItem('efone-costing-scenario', JSON.stringify(costingScenario));
+    setCostStatus('Saved locally', '#d97706');
+    return;
+  }
+  const payload = {
+    label: item.label,
+    price: num(item.price),
+    cogs: num(item.cogs),
+    qty: num(item.qty),
+    rate: num(item.rate),
+    amount: num(item.amount),
+    driver: item.driver || 'flat',
+    notes: item.notes || '',
+    sort_order: item.sort_order || 0,
+    meta: item.meta || {},
+    updated_at: new Date().toISOString()
+  };
+  const { error } = await sb.from('costing_items').update(payload).eq('id', item.id);
+  if (error) { setCostStatus('Save error', '#dc2626'); console.error(error); return; }
+  setCostStatus('Saved', '#0891b2');
+}
+
+async function deleteCostItem(id) {
+  if (!confirm('Delete this row?')) return;
+  costingItems = costingItems.filter(i => i.id !== id);
+  if (supabaseReady) {
+    const { error } = await sb.from('costing_items').delete().eq('id', id);
+    if (error) { setCostStatus('Delete error', '#dc2626'); return; }
+  } else {
+    localStorage.setItem('efone-costing-items', JSON.stringify(costingItems));
+  }
+  setCostStatus('Deleted', '#dc2626');
+  renderCosting();
+}
+
+function localId() {
+  return 'local-' + Math.random().toString(36).slice(2, 10);
+}
+
+async function addCostItem(section) {
+  if (!costingScenario) return;
+  const maxSort = costingItems.filter(i => i.section === section).reduce((m,i)=>Math.max(m,i.sort_order||0),0);
+  const row = {
+    scenario_id: costingScenario.id,
+    section,
+    label: section === 'product' ? 'New product' : (section === 'fixed' ? 'New fixed cost' : 'New variable cost'),
+    price: section === 'product' ? 0 : 0,
+    cogs: 0,
+    qty: section === 'product' ? 0 : 0,
+    rate: 0,
+    amount: section === 'fixed' || section === 'variable' ? 0 : 0,
+    driver: 'flat',
+    notes: '',
+    sort_order: maxSort + 1,
+    meta: section === 'product' ? { kind: 'base' } : {}
+  };
+  if (supabaseReady) {
+    const { data, error } = await sb.from('costing_items').insert(row).select().single();
+    if (error) { setCostStatus('Add error', '#dc2626'); console.error(error); return; }
+    costingItems.push(data);
+  } else {
+    row.id = localId();
+    costingItems.push(row);
+    localStorage.setItem('efone-costing-items', JSON.stringify(costingItems));
+  }
+  setCostStatus('Row added', '#0891b2');
+  renderCosting();
+}
+
+async function seedCostingIfEmpty(force) {
+  if (costingBusy) return;
+  costingBusy = true;
+  try {
+    if (supabaseReady) {
+      const { data: scenarios, error } = await sb.from('costing_scenarios').select('*').order('updated_at', { ascending: false });
+      if (error) throw error;
+      if (!force && scenarios && scenarios.length) {
+        costingScenario = scenarios.find(s => s.is_active) || scenarios[0];
+        const { data: items, error: e2 } = await sb.from('costing_items').select('*').eq('scenario_id', costingScenario.id).order('sort_order');
+        if (e2) throw e2;
+        costingItems = items || [];
+        if (!costingItems.length) {
+          await insertSeedItems(costingScenario.id);
+        }
+        return;
+      }
+      if (force && costingScenario) {
+        await sb.from('costing_items').delete().eq('scenario_id', costingScenario.id);
+        await insertSeedItems(costingScenario.id);
+        costingScenario.assumptions = { ...COST_DEFAULT_ASSUMPTIONS };
+        await sb.from('costing_scenarios').update({ assumptions: costingScenario.assumptions }).eq('id', costingScenario.id);
+        return;
+      }
+      const { data: sc, error: e3 } = await sb.from('costing_scenarios').insert({
+        name: 'Base Case',
+        is_active: true,
+        assumptions: { ...COST_DEFAULT_ASSUMPTIONS }
+      }).select().single();
+      if (e3) throw e3;
+      costingScenario = sc;
+      await insertSeedItems(sc.id);
+      return;
+    }
+
+    // local fallback
+    if (!force) {
+      const s = localStorage.getItem('efone-costing-scenario');
+      const i = localStorage.getItem('efone-costing-items');
+      if (s && i) {
+        costingScenario = JSON.parse(s);
+        costingItems = JSON.parse(i);
+        return;
+      }
+    }
+    costingScenario = { id: localId(), name: 'Base Case', is_active: true, assumptions: { ...COST_DEFAULT_ASSUMPTIONS } };
+    costingItems = defaultSeedItems().map((r, idx) => ({ ...r, id: localId(), scenario_id: costingScenario.id, sort_order: r.sort_order || idx + 1 }));
+    localStorage.setItem('efone-costing-scenario', JSON.stringify(costingScenario));
+    localStorage.setItem('efone-costing-items', JSON.stringify(costingItems));
+  } finally {
+    costingBusy = false;
+  }
+}
+
+async function insertSeedItems(scenarioId) {
+  const rows = defaultSeedItems().map(r => ({ ...r, scenario_id: scenarioId }));
+  const { data, error } = await sb.from('costing_items').insert(rows).select();
+  if (error) throw error;
+  costingItems = data || [];
+}
+
+async function loadCosting(forceReload) {
+  setCostStatus('Loading…', '#64748b');
+  try {
+    if (!costingLoaded || forceReload) {
+      await seedCostingIfEmpty(false);
+      costingLoaded = true;
+      subscribeCostingRealtime();
+    }
+    renderCosting();
+    setCostStatus(supabaseReady ? 'Synced · Supabase' : 'Local only (run supabase_costing.sql)', supabaseReady ? '#0891b2' : '#d97706');
+  } catch (err) {
+    console.error(err);
+    setCostStatus('Costing DB missing — run supabase_costing.sql (using local fallback)', '#d97706');
+    // local fallback on schema missing
+    if (!costingScenario) {
+      costingScenario = { id: localId(), name: 'Base Case', is_active: true, assumptions: { ...COST_DEFAULT_ASSUMPTIONS } };
+      costingItems = defaultSeedItems().map((r, idx) => ({ ...r, id: localId(), scenario_id: costingScenario.id }));
+    }
+    costingLoaded = true;
+    renderCosting();
+  }
+}
+
+let costingRtBound = false;
+function subscribeCostingRealtime() {
+  if (!supabaseReady || costingRtBound) return;
+  costingRtBound = true;
+  sb.channel('costing-rt')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'costing_items' }, async () => {
+      if (!costingScenario) return;
+      const { data } = await sb.from('costing_items').select('*').eq('scenario_id', costingScenario.id).order('sort_order');
+      if (data) { costingItems = data; renderCosting(); setCostStatus('Updated by team', '#1e40af'); }
+    })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'costing_scenarios' }, async ({ new: s }) => {
+      if (costingScenario && s.id === costingScenario.id) {
+        costingScenario = s;
+        renderCosting();
+        setCostStatus('Assumptions synced', '#1e40af');
+      }
+    })
+    .subscribe();
+}
+
+document.getElementById('addProductBtn')?.addEventListener('click', () => addCostItem('product'));
+document.getElementById('addFixedBtn')?.addEventListener('click', () => addCostItem('fixed'));
+document.getElementById('addVariableBtn')?.addEventListener('click', () => addCostItem('variable'));
+document.getElementById('costRecalcBtn')?.addEventListener('click', () => { renderCosting(); setCostStatus('Recalculated', '#0891b2'); });
+document.getElementById('costSeedBtn')?.addEventListener('click', async () => {
+  if (!confirm('Reset costing sheet to seed defaults? This replaces current rows.')) return;
+  setCostStatus('Resetting…', '#dc2626');
+  try {
+    await seedCostingIfEmpty(true);
+    // if force path didn't reload items from empty scenario creation:
+    if (supabaseReady && costingScenario) {
+      const { data } = await sb.from('costing_items').select('*').eq('scenario_id', costingScenario.id).order('sort_order');
+      costingItems = data || costingItems;
+      const { data: sc } = await sb.from('costing_scenarios').select('*').eq('id', costingScenario.id).single();
+      if (sc) costingScenario = sc;
+    }
+    renderCosting();
+    setCostStatus('Reset to seed', '#0891b2');
+  } catch (e) {
+    console.error(e);
+    setCostStatus('Reset failed', '#dc2626');
+  }
+});
+
 </script>
 </body>
 </html>

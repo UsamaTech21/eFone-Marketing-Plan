@@ -58,9 +58,8 @@ ALTER PUBLICATION supabase_realtime ADD TABLE checklist;
 
 
 -- ============================================================
---  DONE. Now:
---  1. Go to Project Settings > API
---  2. Copy "Project URL"  → paste into SUPABASE_URL in HTML
---  3. Copy "anon public"  → paste into SUPABASE_ANON in HTML
---  4. Deploy folder to Vercel
+--  DONE (checklist). Also run supabase_costing.sql for Costing Calculator.
 -- ============================================================
+
+-- See supabase_costing.sql for:
+--   costing_scenarios + costing_items (RLS + realtime)
