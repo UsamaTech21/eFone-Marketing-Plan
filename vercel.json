@@ -2,7 +2,11 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": ".",
-  "rewrites": [
-    { "source": "/", "destination": "/eFone_Marketing_Strategy_Presentation.html" }
+  "redirects": [
+    {
+      "source": "/eFone_Marketing_Strategy_Presentation.html",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
