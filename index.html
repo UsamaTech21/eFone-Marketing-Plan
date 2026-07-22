@@ -61,6 +61,7 @@
   --muted:        #64748b;   /* Slate 500 */
   /* -- Layout --------------------------------------------------- */
   --sidebar:      292px;
+  --sidebar-rail: 72px;
   --r:            12px;
   --r-sm:         8px;
   --shadow:       0 1px 3px rgba(15,23,42,.04), 0 6px 20px rgba(15,23,42,.07);
@@ -103,7 +104,78 @@ body {
   display: flex; flex-direction: column;
   scrollbar-width: thin;
   scrollbar-color: rgba(37, 99, 235, 0.12) transparent;
+  transition: width .22s ease;
 }
+.sidebar-toggle {
+  position: absolute; top: 16px; right: 10px;
+  width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--muted);
+  cursor: pointer; z-index: 5;
+  box-shadow: var(--shadow-sm);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.sidebar-toggle:hover {
+  background: var(--brand-bg); color: var(--brand); border-color: var(--brand-soft);
+}
+.sidebar-toggle svg { transition: transform .22s ease; }
+.sidebar.collapsed .sidebar-toggle svg { transform: rotate(180deg); }
+.sidebar.collapsed {
+  width: var(--sidebar-rail);
+}
+.sidebar.collapsed .sidebar-logo-text,
+.sidebar.collapsed .sidebar-meta,
+.sidebar.collapsed .prog,
+.sidebar.collapsed .task-prog-wrap,
+.sidebar.collapsed .ng-text,
+.sidebar.collapsed .ng-line,
+.sidebar.collapsed .nav-label {
+  display: none !important;
+}
+.sidebar.collapsed .sidebar-head {
+  padding: 14px 8px 12px;
+  display: flex; flex-direction: column; align-items: center;
+  position: relative;
+}
+.sidebar.collapsed .sidebar-logo {
+  margin: 0; justify-content: center;
+}
+.sidebar.collapsed .sidebar-toggle {
+  position: static; margin-top: 10px;
+}
+.sidebar.collapsed .ng {
+  padding: 10px 0 4px;
+  justify-content: center;
+}
+.sidebar.collapsed .ng::before {
+  content: attr(data-n);
+  font-size: 9px; font-weight: 800; color: var(--brand);
+  letter-spacing: .04em;
+}
+.sidebar.collapsed nav {
+  padding: 4px 0 28px;
+}
+.sidebar.collapsed nav a {
+  justify-content: center;
+  padding: 10px 0;
+  margin: 2px 8px;
+  gap: 0;
+}
+.sidebar.collapsed nav a .nav-ico {
+  width: 18px; height: 18px;
+}
+.sidebar.collapsed + .main,
+body:has(.sidebar.collapsed) .main {
+  margin-left: var(--sidebar-rail);
+  width: calc(100% - var(--sidebar-rail));
+}
+.nav-ico {
+  width: 14px; height: 14px; flex-shrink: 0;
+  stroke: currentColor; fill: none;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.nav-label { min-width: 0; }
 .sidebar::-webkit-scrollbar { width: 5px; }
 .sidebar::-webkit-scrollbar-track { background: transparent; }
 .sidebar::-webkit-scrollbar-thumb {
@@ -116,6 +188,7 @@ body {
   border-bottom: 1px solid var(--border-soft);
   background: linear-gradient(160deg, var(--brand-bg) 0%, #ffffff 100%);
   flex-shrink: 0;
+  position: relative;
 }
 .sidebar-logo {
   display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
@@ -195,7 +268,7 @@ nav a.on {
   font-weight: 650;
   box-shadow: inset 3px 0 0 var(--brand);
 }
-.main { margin-left: var(--sidebar); flex: 1; min-width: 0; width: calc(100% - var(--sidebar)); overflow-x: hidden; }
+.main { margin-left: var(--sidebar); flex: 1; min-width: 0; width: calc(100% - var(--sidebar)); overflow-x: hidden; transition: margin-left .22s ease, width .22s ease; }
 .bar {
   position: sticky; top: 0; z-index: 100;
   background: rgba(255,255,255,.88); backdrop-filter: blur(14px);
@@ -508,6 +581,26 @@ tbody td b { color: var(--text); font-weight: 700; }
 @media (max-width: 960px) {
   .sidebar { transform: translateX(-100%); box-shadow: 8px 0 32px rgba(0,0,0,.12); transition: transform .25s; }
   .sidebar.open { transform: translateX(0); }
+  .sidebar.collapsed { width: 280px; }
+  .sidebar.collapsed .sidebar-logo-text,
+  .sidebar.collapsed .sidebar-meta,
+  .sidebar.collapsed .prog,
+  .sidebar.collapsed .ng-text,
+  .sidebar.collapsed .ng-line,
+  .sidebar.collapsed .nav-label { display: revert !important; }
+  .sidebar.collapsed .nav-label { display: inline !important; }
+  .sidebar.collapsed .ng-text { display: block !important; }
+  .sidebar.collapsed .ng-line { display: block !important; }
+  .sidebar.collapsed .prog { display: block !important; }
+  .sidebar.collapsed .sidebar-logo-text { display: flex !important; }
+  .sidebar.collapsed .sidebar-meta { display: inline-flex !important; }
+  .sidebar.collapsed .sidebar-head { padding: 16px 16px 12px; align-items: stretch; }
+  .sidebar.collapsed .sidebar-toggle { display: none; }
+  .sidebar.collapsed nav a { justify-content: flex-start; padding: 11px 18px 11px 22px; margin: 1px 8px; gap: 7px; }
+  .sidebar.collapsed .ng::before { content: none; }
+  .sidebar.collapsed + .main,
+  body:has(.sidebar.collapsed) .main { margin-left: 0; width: 100%; }
+  .sidebar-toggle { display: none; }
   .main { margin-left: 0; width: 100%; }
   .menu-btn { display: block; }
   .cards, .grid2, .grid3, .grid4, .journey { grid-template-columns: 1fr; }
@@ -1259,6 +1352,9 @@ body { overflow-x: hidden; }
 
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-head">
+    <button type="button" class="sidebar-toggle" id="sidebarToggle" title="Collapse sidebar" aria-label="Collapse sidebar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
     <div class="sidebar-logo">
       <img src="efone-logo.png" alt="eFone logo" onerror="this.style.display='none'">
       <div class="sidebar-logo-text">
@@ -1273,30 +1369,30 @@ body { overflow-x: hidden; }
     <div class="prog-bar"><div class="prog-fill" id="pfill"></div></div>
   </div>
   <nav>
-    <div class="ng"><div class="ng-line"></div><span class="ng-text">0 · Audit</span><div class="ng-line"></div></div>
-    <a href="#" data-s="audit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Current Mistakes &amp; Fixes</a>
-    <div class="ng"><div class="ng-line"></div><span class="ng-text">1 · Foundation</span><div class="ng-line"></div></div>
-    <a href="#" class="on" data-s="executive">Executive Summary + Goals</a>
-    <a href="#" data-s="audience">Target Audience / ICPs</a>
-    <a href="#" data-s="competition">Competitor Research</a>
-    <a href="#" data-s="swot">SWOT Analysis</a>
-    <a href="#" data-s="positioning">Positioning &amp; Value Prop</a>
-    <a href="#" data-s="pricing">Pricing &amp; Costing</a>
-    <a href="#" data-s="journey">Customer Journey / Funnel</a>
-    <div class="ng"><div class="ng-line"></div><span class="ng-text">2 · Go-to-Market</span><div class="ng-line"></div></div>
-    <a href="#" data-s="organic">Organic Marketing</a>
-    <a href="#" data-s="paid">Paid Marketing</a>
-    <a href="#" data-s="budget">Budget &amp; Resource Plan</a>
-    <a href="#" data-s="timeline">Timeline / Roadmap</a>
-    <a href="#" data-s="kpis">KPIs &amp; Measurement</a>
-    <a href="#" data-s="growth">Growth Plan</a>
-    <div class="ng"><div class="ng-line"></div><span class="ng-text">3 · Team Board</span><div class="ng-line"></div></div>
-    <a href="#" data-s="team-tasks">Team Tasks (Kanban)</a>
-    <a href="#" data-s="content-cal">Content Calendar</a>
-    <div class="ng"><div class="ng-line"></div><span class="ng-text">4 · Track</span><div class="ng-line"></div></div>
-    <a href="#" data-s="flags">Key Findings &amp; Flags</a>
-    <a href="#" data-s="checklist">Progress Checklist</a>
-    <a href="#" data-s="actions">Next Actions</a>
+    <div class="ng" data-n="0"><div class="ng-line"></div><span class="ng-text">0 · Audit</span><div class="ng-line"></div></div>
+    <a href="#" data-s="audit" title="Current Mistakes &amp; Fixes"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-label">Current Mistakes &amp; Fixes</span></a>
+    <div class="ng" data-n="1"><div class="ng-line"></div><span class="ng-text">1 · Foundation</span><div class="ng-line"></div></div>
+    <a href="#" class="on" data-s="executive" title="Executive Summary + Goals"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span class="nav-label">Executive Summary + Goals</span></a>
+    <a href="#" data-s="audience" title="Target Audience / ICPs"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="nav-label">Target Audience / ICPs</span></a>
+    <a href="#" data-s="competition" title="Competitor Research"><svg class="nav-ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Competitor Research</span></a>
+    <a href="#" data-s="swot" title="SWOT Analysis"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-label">SWOT Analysis</span></a>
+    <a href="#" data-s="positioning" title="Positioning &amp; Value Prop"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="nav-label">Positioning &amp; Value Prop</span></a>
+    <a href="#" data-s="pricing" title="Pricing &amp; Costing"><svg class="nav-ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-label">Pricing &amp; Costing</span></a>
+    <a href="#" data-s="journey" title="Customer Journey / Funnel"><svg class="nav-ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Customer Journey / Funnel</span></a>
+    <div class="ng" data-n="2"><div class="ng-line"></div><span class="ng-text">2 · Go-to-Market</span><div class="ng-line"></div></div>
+    <a href="#" data-s="organic" title="Organic Marketing"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="nav-label">Organic Marketing</span></a>
+    <a href="#" data-s="paid" title="Paid Marketing"><svg class="nav-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span class="nav-label">Paid Marketing</span></a>
+    <a href="#" data-s="budget" title="Budget &amp; Resource Plan"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="nav-label">Budget &amp; Resource Plan</span></a>
+    <a href="#" data-s="timeline" title="Timeline / Roadmap"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="nav-label">Timeline / Roadmap</span></a>
+    <a href="#" data-s="kpis" title="KPIs &amp; Measurement"><svg class="nav-ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">KPIs &amp; Measurement</span></a>
+    <a href="#" data-s="growth" title="Growth Plan"><svg class="nav-ico" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="nav-label">Growth Plan</span></a>
+    <div class="ng" data-n="3"><div class="ng-line"></div><span class="ng-text">3 · Team Board</span><div class="ng-line"></div></div>
+    <a href="#" data-s="team-tasks" title="Team Tasks (Kanban)"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="10" rx="1"/></svg><span class="nav-label">Team Tasks (Kanban)</span></a>
+    <a href="#" data-s="content-cal" title="Content Calendar"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label">Content Calendar</span></a>
+    <div class="ng" data-n="4"><div class="ng-line"></div><span class="ng-text">4 · Track</span><div class="ng-line"></div></div>
+    <a href="#" data-s="flags" title="Key Findings &amp; Flags"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span class="nav-label">Key Findings &amp; Flags</span></a>
+    <a href="#" data-s="checklist" title="Progress Checklist"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="nav-label">Progress Checklist</span></a>
+    <a href="#" data-s="actions" title="Next Actions"><svg class="nav-ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span class="nav-label">Next Actions</span></a>
   </nav>
 </aside>
 
@@ -2902,6 +2998,28 @@ document.querySelectorAll('nav a').forEach(a => {
     window.scrollTo(0, 0);
   };
 });
+/* -- Desktop sidebar collapse (icon rail) -- */
+(function initSidebarCollapse() {
+  const sb = document.getElementById('sidebar');
+  const btn = document.getElementById('sidebarToggle');
+  if (!sb || !btn) return;
+  const KEY = 'efone-sidebar-collapsed';
+  function apply(collapsed) {
+    sb.classList.toggle('collapsed', collapsed);
+    btn.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+    btn.setAttribute('aria-label', btn.title);
+    try { localStorage.setItem(KEY, collapsed ? '1' : '0'); } catch (_) {}
+  }
+  try {
+    if (localStorage.getItem(KEY) === '1' && window.innerWidth > 960) apply(true);
+  } catch (_) {}
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    if (window.innerWidth <= 960) return;
+    apply(!sb.classList.contains('collapsed'));
+  };
+})();
+
 /* -- Mobile sidebar toggle -- */
 function openSidebar() {
   document.getElementById('sidebar').classList.add('open');
