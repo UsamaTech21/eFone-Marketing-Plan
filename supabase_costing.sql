@@ -1,6 +1,7 @@
 -- ============================================================
 --  eFone Costing Calculator — Supabase Schema
 --  Run ONCE in: Supabase Dashboard > SQL Editor > New query
+--  Safe to re-run (IF NOT EXISTS + DROP POLICY IF EXISTS)
 -- ============================================================
 
 -- 1. SCENARIOS
@@ -12,11 +13,12 @@ CREATE TABLE IF NOT EXISTS costing_scenarios (
   updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 2. LINE ITEMS (products, fixed, variable, market helpers)
+-- 2. LINE ITEMS
+--    sections: plan | addon | fixed | variable | market | custom | product (legacy)
 CREATE TABLE IF NOT EXISTS costing_items (
   id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   scenario_id UUID NOT NULL REFERENCES costing_scenarios(id) ON DELETE CASCADE,
-  section     TEXT NOT NULL CHECK (section IN ('product','fixed','variable','market','custom')),
+  section     TEXT NOT NULL CHECK (section IN ('product','plan','addon','fixed','variable','market','custom')),
   label       TEXT NOT NULL DEFAULT '',
   price       NUMERIC NOT NULL DEFAULT 0,
   cogs        NUMERIC NOT NULL DEFAULT 0,
@@ -33,7 +35,30 @@ CREATE TABLE IF NOT EXISTS costing_items (
 CREATE INDEX IF NOT EXISTS costing_items_scenario_idx ON costing_items(scenario_id);
 CREATE INDEX IF NOT EXISTS costing_items_section_idx ON costing_items(scenario_id, section);
 
--- 3. RLS
+-- 3. MIGRATE existing DBs: widen section CHECK to include plan + addon
+DO $$
+DECLARE
+  conname TEXT;
+BEGIN
+  SELECT c.conname INTO conname
+  FROM pg_constraint c
+  JOIN pg_class t ON c.conrelid = t.oid
+  WHERE t.relname = 'costing_items'
+    AND c.contype = 'c'
+    AND pg_get_constraintdef(c.oid) ILIKE '%section%';
+
+  IF conname IS NOT NULL THEN
+    EXECUTE format('ALTER TABLE costing_items DROP CONSTRAINT %I', conname);
+  END IF;
+
+  ALTER TABLE costing_items
+    ADD CONSTRAINT costing_items_section_check
+    CHECK (section IN ('product','plan','addon','fixed','variable','market','custom'));
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
+
+-- 4. RLS
 ALTER TABLE costing_scenarios ENABLE ROW LEVEL SECURITY;
 ALTER TABLE costing_items ENABLE ROW LEVEL SECURITY;
 
@@ -55,7 +80,7 @@ CREATE POLICY "costing_items_insert" ON costing_items FOR INSERT WITH CHECK (tru
 CREATE POLICY "costing_items_update" ON costing_items FOR UPDATE USING (true);
 CREATE POLICY "costing_items_delete" ON costing_items FOR DELETE USING (true);
 
--- 4. REALTIME
+-- 5. REALTIME
 ALTER TABLE costing_scenarios REPLICA IDENTITY FULL;
 ALTER TABLE costing_items REPLICA IDENTITY FULL;
 
@@ -71,7 +96,7 @@ BEGIN
   END;
 END $$;
 
--- Seed is handled by the portal JS on first load if tables are empty.
+-- Seed is handled by the portal JS on first load / Reset to seed.
 -- Verify:
 -- SELECT * FROM costing_scenarios;
 -- SELECT * FROM costing_items;

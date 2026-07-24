@@ -585,6 +585,7 @@ tbody td b { color: var(--text); font-weight: 700; }
   .sidebar.collapsed .sidebar-logo-text,
   .sidebar.collapsed .sidebar-meta,
   .sidebar.collapsed .prog,
+  .sidebar.collapsed .task-prog-wrap,
   .sidebar.collapsed .ng-text,
   .sidebar.collapsed .ng-line,
   .sidebar.collapsed .nav-label { display: revert !important; }
@@ -592,6 +593,7 @@ tbody td b { color: var(--text); font-weight: 700; }
   .sidebar.collapsed .ng-text { display: block !important; }
   .sidebar.collapsed .ng-line { display: block !important; }
   .sidebar.collapsed .prog { display: block !important; }
+  .sidebar.collapsed .task-prog-wrap { display: block !important; }
   .sidebar.collapsed .sidebar-logo-text { display: flex !important; }
   .sidebar.collapsed .sidebar-meta { display: inline-flex !important; }
   .sidebar.collapsed .sidebar-head { padding: 16px 16px 12px; align-items: stretch; }
@@ -1150,14 +1152,14 @@ tbody td b { color: var(--text); font-weight: 700; }
   .stat-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
   .sv { font-size: 26px !important; }
 
-  /* -- Audit table widths on tablet -- */
-  .audit-tbl thead th:nth-child(1) { width: 6%; }
-  .audit-tbl thead th:nth-child(2) { width: 42%; }
-  .audit-tbl thead th:nth-child(3) { width: 16%; }
-  .audit-tbl thead th:nth-child(4) { width: 36%; }
+  /* -- Audit issue tables (4-col: # / Issue / Severity / Fix) only -- */
+  .audit-tbl--issues thead th:nth-child(1) { width: 6%; }
+  .audit-tbl--issues thead th:nth-child(2) { width: 42%; }
+  .audit-tbl--issues thead th:nth-child(3) { width: 16%; }
+  .audit-tbl--issues thead th:nth-child(4) { width: 36%; }
 
-  /* -- Flags bar: wrap on mobile -- */
-  .flags-bar { flex-wrap: wrap; gap: 8px; }
+  /* -- Flags bar tags wrap on mobile -- */
+  .flags-bar__tags { flex-wrap: wrap; gap: 8px; }
   .flag-tag  { font-size: 11px; }
 
   /* -- SWOT, pillar boxes -- */
@@ -1218,8 +1220,8 @@ tbody td b { color: var(--text); font-weight: 700; }
   /* ICP name */
   .icp-name { font-size: 13.5px; }
 
-  /* Flags bar */
-  .flags-bar { flex-wrap: wrap; }
+  /* -- Flags tags -- */
+  .flags-bar__tags { flex-wrap: wrap; }
   /* -- Grid single column -- */
   .grid3 { grid-template-columns: 1fr; }
   .grid4 { grid-template-columns: 1fr; }
@@ -1227,9 +1229,9 @@ tbody td b { color: var(--text); font-weight: 700; }
   /* -- Journey: single column -- */
   .journey { grid-template-columns: 1fr; }
 
-  /* -- Audit table: hide Recommended Fix on tiny phones -- */
-  .audit-tbl thead th:nth-child(4),
-  .audit-tbl tbody td:nth-child(4) { display: none; }
+  /* -- Audit issue tables only: hide Recommended Fix on tiny phones -- */
+  .audit-tbl--issues thead th:nth-child(4),
+  .audit-tbl--issues tbody td:nth-child(4) { display: none; }
 
   /* -- Kanban even smaller -- */
   .k-col { min-width: 220px; flex: 0 0 220px; }
@@ -1341,7 +1343,7 @@ body { overflow-x: hidden; }
 .audit-tbl tbody td { font-size: 13px; vertical-align: top; }
 .audit-tbl tbody td strong { display: block; margin-bottom: 4px; }
 
-/* -- Costing Calculator spreadsheet -- */
+/* -- Costing Calculator (7-step growth model) -- */
 .cost-toolbar {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
   gap:10px; margin-bottom:18px;
@@ -1350,31 +1352,75 @@ body { overflow-x: hidden; }
   font-size:12px; font-weight:700; color:var(--muted);
   padding:6px 10px; border-radius:8px; background:var(--bg-soft); border:1px solid var(--border-soft);
 }
-.cost-kpi {
-  display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; margin-bottom:22px;
+.cost-step-nav {
+  display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px;
 }
-.cost-kpi .stat-card { padding:12px 10px; text-align:left; }
-.cost-kpi .sv { font-size:18px !important; }
-.cost-kpi .sl { font-size:10.5px; }
+.cost-step-nav a {
+  text-decoration:none; font-size:12px; font-weight:650; color:var(--muted);
+  padding:7px 12px; border-radius:8px; border:1px solid var(--border-soft); background:var(--surface);
+}
+.cost-step-nav a:hover { color:var(--brand); border-color:var(--brand-soft); background:var(--brand-bg); }
 .cost-block {
   background:var(--surface); border:1px solid var(--border); border-radius:var(--r);
-  box-shadow:var(--shadow-sm); margin-bottom:20px; overflow:hidden;
+  box-shadow:var(--shadow-sm); margin-bottom:20px; overflow:visible;
+  scroll-margin-top:80px;
 }
 .cost-block-head {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
   padding:12px 14px; border-bottom:1px solid var(--border-soft);
   background:linear-gradient(180deg, var(--brand-bg), #fff);
+  border-radius:var(--r) var(--r) 0 0;
 }
-.cost-block-head h3 { margin:0; font-size:14px; }
+.cost-block-head h3 {
+  margin:0; font-size:14px; display:flex; align-items:center; gap:8px;
+}
+.cost-step-num {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:22px; border-radius:50%; background:var(--brand); color:#fff;
+  font-size:11px; font-weight:800; flex-shrink:0;
+}
+.cost-block-body { padding:14px; }
+.cost-sub { margin:0 0 14px; font-size:13px; color:var(--muted); line-height:1.5; }
+.cost-kpi {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:8px;
+}
+.cost-kpi .stat-card { padding:14px 12px; text-align:left; }
+.cost-kpi .sv { font-size:22px !important; }
+.cost-kpi .sl { font-size:11px; }
+.cost-funnel {
+  background:var(--bg-soft); border:1px solid var(--border-soft); border-radius:10px; padding:14px 16px;
+}
+.cost-funnel .val { font-size:22px; font-weight:800; color:var(--brand-deep); font-variant-numeric:tabular-nums; }
+.cost-funnel .lbl { font-size:12px; color:var(--muted); margin-top:2px; }
+.cost-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:12px; }
+.cost-grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.cost-field label {
+  display:block; font-size:10.5px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.04em; color:var(--muted); margin-bottom:4px;
+}
+.cost-field input, .cost-field select {
+  width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid var(--border);
+  border-radius:8px; font:600 13px "DM Sans",sans-serif; background:#fff;
+}
+.cost-field .hint { font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.4; }
+.cost-note {
+  background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px;
+  font-size:12.5px; color:#92400e; margin-top:12px; line-height:1.5;
+}
+.cost-row-total {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:12px; padding-top:12px; border-top:2px solid var(--border);
+  font-weight:700; font-size:14px;
+}
+.cost-row-total span:last-child { color:var(--brand-deep); font-variant-numeric:tabular-nums; }
 .sheet-wrap { overflow-x:auto; }
 .sheet {
-  width:100%; border-collapse:collapse; font-size:12.5px; min-width:720px;
+  width:100%; border-collapse:collapse; font-size:12.5px; min-width:520px;
 }
 .sheet th {
   background:var(--bg-soft); color:var(--brand-deep); font-size:10.5px; font-weight:700;
   text-transform:uppercase; letter-spacing:.04em; padding:9px 10px; text-align:left;
-  border-bottom:1px solid var(--border);
-  white-space:nowrap;
+  border-bottom:1px solid var(--border); white-space:nowrap;
 }
 .sheet td {
   padding:4px 6px; border-bottom:1px solid var(--border-soft); vertical-align:middle;
@@ -1395,40 +1441,45 @@ body { overflow-x: hidden; }
 }
 .sheet input[type="number"] { text-align:right; font-variant-numeric:tabular-nums; }
 .sheet .ro {
-  display:block; padding:6px 8px; text-align:right; font-variant-numeric:tabular-nums; color:var(--text-2);
+  padding:6px 8px; text-align:right; font-variant-numeric:tabular-nums; color:var(--text-2);
+}
+.sheet span.ro { display:block; }
+.sheet td.ro { display:table-cell; white-space:nowrap; }
+/* Never let utility classes collapse sheet table cells (projection bug) */
+.sheet thead th,
+.sheet tbody td,
+.sheet tfoot td {
+  display: table-cell;
 }
 .sheet .ro.neg { color:#b91c1c; }
 .sheet .ro.pos { color:#15803d; }
-.sheet .margin-low { color:#b91c1c; font-weight:700; }
 .sheet .del-row {
   border:none; background:transparent; color:var(--muted); cursor:pointer;
   font-size:14px; padding:4px 8px; border-radius:6px;
 }
 .sheet .del-row:hover { background:#fef2f2; color:#dc2626; }
-.cost-assumptions {
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:14px;
+.cost-warn { font-size:12px; margin-top:8px; min-height:18px; }
+.cost-be-status { font-weight:700; font-size:13.5px; margin-top:12px; }
+.cost-bars { margin-top:18px; }
+.cost-bar-row { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.cost-bar-label { width:100px; font-size:12px; font-weight:600; color:var(--muted); flex-shrink:0; }
+.cost-bar-track { flex:1; height:22px; background:var(--bg-soft); border-radius:6px; overflow:hidden; }
+.cost-bar-fill { height:100%; border-radius:6px; transition:width .3s; }
+.cost-bar-value { width:90px; text-align:right; font-size:12.5px; font-weight:700; font-variant-numeric:tabular-nums; flex-shrink:0; }
+.sheet tfoot td {
+  padding:9px 10px; border-top:2px solid var(--brand-soft);
+  background:var(--brand-bg); font-weight:700; white-space:nowrap;
 }
-.cost-field label {
-  display:block; font-size:10.5px; font-weight:700; text-transform:uppercase;
-  letter-spacing:.04em; color:var(--muted); margin-bottom:4px;
-}
-.cost-field input, .cost-field select {
-  width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid var(--border);
-  border-radius:8px; font:600 13px "DM Sans",sans-serif; background:#fff;
-}
-.cost-alert {
-  margin:0 14px 14px; padding:10px 12px; border-radius:8px; font-size:12.5px;
-  background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; display:none;
-}
-.cost-alert.show { display:block; }
-.proj-wrap { padding:0 0 8px; }
+#sheetProj { min-width:720px; table-layout:auto; }
+#sheetProj th:not(:first-child),
+#sheetProj td:not(:first-child) { text-align:right; }
 @media (max-width:1100px) {
-  .cost-kpi { grid-template-columns:repeat(3,1fr); }
-  .cost-assumptions { grid-template-columns:1fr 1fr; }
+  .cost-kpi { grid-template-columns:repeat(2,1fr); }
+  .cost-grid3 { grid-template-columns:1fr; }
 }
-@media (max-width:600px) {
+@media (max-width:700px) {
+  .cost-grid2 { grid-template-columns:1fr; }
   .cost-kpi { grid-template-columns:1fr 1fr; }
-  .cost-assumptions { grid-template-columns:1fr; }
 }
 
 </style>
@@ -1471,7 +1522,7 @@ body { overflow-x: hidden; }
     <a href="#" data-s="competition" title="Competitor Research"><svg class="nav-ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Competitor Research</span></a>
     <a href="#" data-s="swot" title="SWOT Analysis"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-label">SWOT Analysis</span></a>
     <a href="#" data-s="positioning" title="Positioning &amp; Value Prop"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="nav-label">Positioning &amp; Value Prop</span></a>
-    <a href="#" data-s="pricing" title="Pricing &amp; Costing"><svg class="nav-ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-label">Pricing &amp; Costing</span></a>
+    <a href="#" data-s="pricing" title="Pricing"><svg class="nav-ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-label">Pricing</span></a>
     <a href="#" data-s="costing" title="Costing Calculator"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg><span class="nav-label">Costing Calculator</span></a>
     <a href="#" data-s="journey" title="Customer Journey / Funnel"><svg class="nav-ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Customer Journey / Funnel</span></a>
     <div class="ng" data-n="2"><div class="ng-line"></div><span class="ng-text">2 · Go-to-Market</span><div class="ng-line"></div></div>
@@ -1502,24 +1553,23 @@ body { overflow-x: hidden; }
 </div>
 <div class="wrap">
 
-<!-- ======= KEY FLAGS BANNER ======= -->
-<div class="flags-bar" id="flagsBar">
-  <div class="flags-bar__top">
-    <span class="flag-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
-    <strong>5 Key Flags</strong>
-    <button onclick="document.getElementById('flagsBar').style.display='none'" class="flag-close" title="Dismiss">&times;</button>
-  </div>
-  <div class="flags-bar__tags">
-    <span class="flag-tag">Website messaging conflict</span>
-    <span class="flag-tag">Brand confusion risk (efon.io)</span>
-    <span class="flag-tag">efone.ca SEO leverage</span>
-    <span class="flag-tag">Broken funnel: Install to Purchase</span>
-    <span class="flag-tag">No quarterly/yearly pricing</span>
-  </div>
-</div>
-
-<!-- 1. EXECUTIVE SUMMARY + GOALS -->
+<!-- 0. CURRENT MISTAKES / AUDIT -->
 <section id="audit">
+  <div class="flags-bar" id="flagsBar">
+    <div class="flags-bar__top">
+      <span class="flag-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
+      <strong>5 Key Flags</strong>
+      <button type="button" id="flagsBarClose" class="flag-close" title="Dismiss">&times;</button>
+    </div>
+    <div class="flags-bar__tags">
+      <span class="flag-tag">Website messaging conflict</span>
+      <span class="flag-tag">Brand confusion risk (efon.io)</span>
+      <span class="flag-tag">efone.ca SEO leverage</span>
+      <span class="flag-tag">Broken funnel: Install to Purchase</span>
+      <span class="flag-tag">No quarterly/yearly pricing</span>
+    </div>
+  </div>
+
   <div class="sec-label" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">Live Audit, July 2026</div>
   <h1>Current State Audit &amp; Remediation Plan</h1>
   <p class="lead">A platform-by-platform audit of eFone's digital presence, verified against live screenshots captured in July 2026. Each finding is rated by severity and accompanied by a specific, actionable resolution. This document is prepared for internal team review and executive decision-making.</p>
@@ -1554,7 +1604,7 @@ body { overflow-x: hidden; }
     <strong>Screenshot Verified:</strong> efone.ca is serving a completely different, outdated website with an active "Not Secure" SSL warning in Chrome. Any user who types efone.ca into their browser lands on an insecure, off-brand page with incorrect pricing. This is a direct trust and conversion failure, and it is live today.
   </div>
 
-  <div class="tbl-wrap audit-tbl"><table>
+  <div class="tbl-wrap audit-tbl audit-tbl--issues"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr><td>1</td><td><strong>SSL Certificate Failure on efone.ca</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Configure a 301 redirect from efone.ca to efone.app at the DNS or hosting provider level. Estimated time: 15 minutes. This must be executed immediately, there is no acceptable delay.</td></tr>
@@ -1601,7 +1651,7 @@ body { overflow-x: hidden; }
     </div>
   </div>
 
-  <div class="tbl-wrap audit-tbl"><table>
+  <div class="tbl-wrap audit-tbl audit-tbl--issues"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue Identified</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr><td>1</td><td><strong>Only 1 Rating, App Store Effectively Invisible</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Implement an in-app review prompt triggered after the user completes their third successful call. Send a one-time email nudge to all existing users. Target: 50+ verified ratings within 30 days.</td></tr>
@@ -1741,7 +1791,7 @@ body { overflow-x: hidden; }
     </div>
   </div>
 
-  <div class="tbl-wrap audit-tbl"><table>
+  <div class="tbl-wrap audit-tbl audit-tbl--issues"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue Identified</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr><td>1</td><td><strong>3.9-Star Rating, Below the Conversion Threshold</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Implement an in-app review prompt following a positive call experience. Assign a team member to respond to every review, positive and negative. Target rating: 4.2+ within 60 days.</td></tr>
@@ -1797,7 +1847,7 @@ body { overflow-x: hidden; }
     <strong>Screenshot Verified, @efoneapp:</strong> 93 posts have been published to this account. The resulting follower count is 34. This is among the most damaging performance ratios in social media marketing, it indicates that substantial effort has produced zero audience growth. The root cause is not content volume but structural misalignment with how the Instagram algorithm works: no Reels, no community engagement, no audience targeting, and content that fails to address a specific user need. Publishing more static content will not improve this outcome. A complete strategic reset is required.
   </div>
 
-  <div class="tbl-wrap audit-tbl"><table>
+  <div class="tbl-wrap audit-tbl audit-tbl--issues"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue Identified</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr><td>1</td><td><strong>34 Followers Across 93 Posts, Algorithm Not Distributing Content</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Transition the primary content format to Reels immediately. Develop a hashtag research strategy targeting Pakistani freelancer and technology communities. Initiate engagement with relevant accounts in the target niche to build organic visibility and reciprocal follows.</td></tr>
@@ -1812,7 +1862,7 @@ body { overflow-x: hidden; }
 
   <!-- -- LinkedIn ------------------------------------------------------------- -->
   <h2 style="color:#d97706">LinkedIn, Inactive Channel: September 2025 to Present</h2>
-  <div class="tbl-wrap audit-tbl"><table>
+  <div class="tbl-wrap audit-tbl audit-tbl--issues"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr><td>1</td><td><strong>No Content Published Since September 2025, 10-Month Gap</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Resume LinkedIn publishing immediately with a minimum of three posts per week. Assign ownership to the Content Writer. Lead with Personal proof points: US number for Upwork/client calls, LLC presence, and freelancer case stories.</td></tr>
@@ -1824,7 +1874,7 @@ body { overflow-x: hidden; }
   <!-- -- Website -------------------------------------------------------------- -->
   <h2 style="color:#d97706">Website (efone.app), Traffic Audit: Declining Organic Visibility</h2>
 
-  <div class="tbl-wrap audit-tbl"><table>
+  <div class="tbl-wrap audit-tbl audit-tbl--issues"><table>
     <thead><tr><th style="width:5%">#</th><th style="width:42%">Issue Identified</th><th style="width:16%">Severity</th><th style="width:37%">Recommended Fix</th></tr></thead>
     <tbody>
       <tr><td>1</td><td><strong>1,967 Monthly Visits, Active Decline</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Implement a structured content strategy: publish a minimum of 8 SEO-optimized articles per month for the Personal product only. Each ranked article is projected to deliver 200–500 incremental monthly visitors once indexed and ranking.</td></tr>
@@ -2237,8 +2287,8 @@ body { overflow-x: hidden; }
 
 <!-- 6. PRICING -->
 <section id="pricing">
-  <div class="sec-label">06 · Pricing &amp; Costing</div>
-  <h1>Pricing &amp; Costing</h1>
+  <div class="sec-label">06 · Pricing</div>
+  <h1>Pricing</h1>
   <p class="lead">Cost basis $1/number/month. Margin never drops below 60% even on yearly plan. Cheaper than 2SIM at every tier.</p>
 
   <h2>Current Live Pricing, Verified Jul 2026</h2>
@@ -2289,8 +2339,8 @@ body { overflow-x: hidden; }
 <!-- COSTING CALCULATOR -->
 <section id="costing">
   <div class="sec-label">Costing Calculator</div>
-  <h1>Costing Calculator</h1>
-  <p class="lead">Spreadsheet-style model for products, add-ons, fixed/variable costs, TAM/SAM/SOM, break-even, and 12-month P&amp;L. Change any value and totals update live. Shared via Supabase.</p>
+  <h1>Business Costing &amp; Growth Calculator</h1>
+  <p class="lead">Step-by-step model: market size, fixed &amp; variable costs, plans &amp; add-ons, break-even, P&amp;L, and 12-month projection. Every field is editable and shared live via Supabase.</p>
 
   <div class="cost-toolbar">
     <div class="cost-status" id="costStatus">Loading…</div>
@@ -2300,111 +2350,219 @@ body { overflow-x: hidden; }
     </div>
   </div>
 
-  <div class="cost-kpi" id="costKpi">
-    <div class="stat-card"><span class="sv" id="kpiUsers">0</span><span class="sl">Paying users</span></div>
-    <div class="stat-card"><span class="sv" id="kpiMrr">$0</span><span class="sl">MRR</span></div>
-    <div class="stat-card"><span class="sv" id="kpiAddon">$0</span><span class="sl">Add-on MRR</span></div>
-    <div class="stat-card"><span class="sv" id="kpiMargin">0%</span><span class="sl">Gross margin</span></div>
-    <div class="stat-card"><span class="sv" id="kpiNet">$0</span><span class="sl">Net profit / mo</span></div>
-    <div class="stat-card"><span class="sv" id="kpiBe">—</span><span class="sl">Break-even users</span></div>
-    <div class="stat-card"><span class="sv" id="kpiMonth">—</span><span class="sl">Profit starts month</span></div>
+  <div class="cost-step-nav">
+    <a href="#cost-market">1. Market</a>
+    <a href="#cost-fixed">2. Fixed</a>
+    <a href="#cost-variable">3. Variable</a>
+    <a href="#cost-revenue">4. Revenue</a>
+    <a href="#cost-breakeven">5. Break-even</a>
+    <a href="#cost-pnl">6. P&amp;L</a>
+    <a href="#cost-dashboard">7. Dashboard</a>
+    <a href="#cost-proj">8. 12-month</a>
   </div>
 
-  <div class="cost-block">
-    <div class="cost-block-head">
-      <h3>Growth assumptions</h3>
+  <!-- 1 Market -->
+  <div class="cost-block" id="cost-market">
+    <div class="cost-block-head"><h3><span class="cost-step-num">1</span> Market Size, TAM / SAM / SOM</h3></div>
+    <div class="cost-block-body">
+      <p class="cost-sub">Start with total possible market, then narrow to reachable and obtainable customers.</p>
+      <div class="cost-field" style="margin-bottom:14px;">
+        <label>TAM — Total Addressable Market</label>
+        <input type="number" id="costTam" step="1" value="8000000">
+        <div class="hint">e.g. freelancers + SMBs + agencies across PK / IN / BD</div>
+      </div>
+      <div class="cost-grid2">
+        <div class="cost-field">
+          <label>SAM % of TAM (reachable)</label>
+          <input type="number" id="costSamPct" step="0.1" value="8">
+        </div>
+        <div class="cost-funnel">
+          <div class="val" id="costSamVal">—</div>
+          <div class="lbl">SAM (Serviceable Addressable Market)</div>
+        </div>
+      </div>
+      <div class="cost-grid2">
+        <div class="cost-field">
+          <label>SOM % of SAM (obtainable)</label>
+          <input type="number" id="costSomPct" step="0.1" value="3">
+        </div>
+        <div class="cost-funnel">
+          <div class="val" id="costSomVal">—</div>
+          <div class="lbl">SOM — default customer base for revenue</div>
+        </div>
+      </div>
+      <div class="cost-note">SOM auto-fills Total paying customers in Step 4. You can override customers manually there.</div>
     </div>
-    <div class="cost-assumptions" id="costAssumptions"></div>
-    <div class="cost-alert" id="costMarginAlert"></div>
   </div>
 
-  <div class="cost-block">
+  <!-- 2 Fixed -->
+  <div class="cost-block" id="cost-fixed">
     <div class="cost-block-head">
-      <h3>Products &amp; add-ons</h3>
-      <button type="button" class="btn" id="addProductBtn">+ Add product</button>
-    </div>
-    <div class="sheet-wrap">
-      <table class="sheet" id="sheetProducts">
-        <thead>
-          <tr>
-            <th>Label</th><th>Sell $/mo</th><th>COGS $/mo</th><th>Paying users</th>
-            <th>Attach %</th><th>Type</th><th>Revenue</th><th>Gross profit</th><th>Margin</th><th></th>
-          </tr>
-        </thead>
-        <tbody id="tbodyProducts"></tbody>
-        <tfoot><tr class="tot"><td colspan="6">Totals</td><td id="totProdRev" class="ro">$0</td><td id="totProdGp" class="ro">$0</td><td id="totProdMargin" class="ro">0%</td><td></td></tr></tfoot>
-      </table>
-    </div>
-  </div>
-
-  <div class="cost-block">
-    <div class="cost-block-head">
-      <h3>Fixed costs (monthly)</h3>
+      <h3><span class="cost-step-num">2</span> Fixed Costs (Monthly)</h3>
       <button type="button" class="btn" id="addFixedBtn">+ Add fixed cost</button>
     </div>
-    <div class="sheet-wrap">
-      <table class="sheet" id="sheetFixed">
-        <thead><tr><th>Item</th><th>Amount $/mo</th><th>Notes</th><th></th></tr></thead>
-        <tbody id="tbodyFixed"></tbody>
-        <tfoot><tr class="tot"><td>Total fixed</td><td id="totFixed" class="ro">$0</td><td colspan="2"></td></tr></tfoot>
-      </table>
+    <div class="cost-block-body">
+      <p class="cost-sub">Costs that stay the same regardless of customer count — salaries, tools, hosting.</p>
+      <div class="sheet-wrap">
+        <table class="sheet" style="min-width:420px;">
+          <thead><tr><th>Item</th><th style="width:140px;">Monthly $</th><th style="width:44px;"></th></tr></thead>
+          <tbody id="tbodyFixed"></tbody>
+        </table>
+      </div>
+      <div class="cost-row-total"><span>Total Fixed / month</span><span id="totFixed">$0</span></div>
     </div>
   </div>
 
-  <div class="cost-block">
+  <!-- 3 Variable -->
+  <div class="cost-block" id="cost-variable">
     <div class="cost-block-head">
-      <h3>Variable costs</h3>
+      <h3><span class="cost-step-num">3</span> Variable Costs (Per Customer)</h3>
       <button type="button" class="btn" id="addVariableBtn">+ Add variable cost</button>
     </div>
-    <div class="sheet-wrap">
-      <table class="sheet" id="sheetVariable">
-        <thead><tr><th>Item</th><th>Driver</th><th>Rate</th><th>Amount $/mo</th><th>Notes</th><th></th></tr></thead>
-        <tbody id="tbodyVariable"></tbody>
-        <tfoot><tr class="tot"><td colspan="3">Total variable</td><td id="totVariable" class="ro">$0</td><td colspan="2"></td></tr></tfoot>
-      </table>
+    <div class="cost-block-body">
+      <p class="cost-sub">Costs that scale with each paying customer — number COGS, gateway, support, CAC.</p>
+      <div class="sheet-wrap">
+        <table class="sheet" style="min-width:420px;">
+          <thead><tr><th>Item</th><th style="width:160px;">$/customer</th><th style="width:44px;"></th></tr></thead>
+          <tbody id="tbodyVariable"></tbody>
+        </table>
+      </div>
+      <div class="cost-row-total"><span>Total Variable / customer</span><span id="totVariable">$0</span></div>
     </div>
   </div>
 
-  <div class="cost-block">
-    <div class="cost-block-head"><h3>Market size, TAM / SAM / SOM</h3></div>
-    <div class="cost-assumptions" id="costMarket"></div>
-    <div class="sheet-wrap" style="padding:0 14px 14px;">
-      <table class="sheet" style="min-width:480px;">
-        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
-        <tbody>
-          <tr><td>SOM customers (auto)</td><td class="ro" id="mktSomCust">0</td></tr>
-          <tr><td>Implied Year-1 MRR at avg ARPU</td><td class="ro" id="mktY1Mrr">$0</td></tr>
-          <tr><td>Avg ARPU (from products)</td><td class="ro" id="mktArpu">$0</td></tr>
-        </tbody>
-      </table>
+  <!-- 4 Revenue -->
+  <div class="cost-block" id="cost-revenue">
+    <div class="cost-block-head"><h3><span class="cost-step-num">4</span> Revenue Model</h3></div>
+    <div class="cost-block-body">
+      <p class="cost-sub">Subscription mix first, then add-ons. Customer count defaults from SOM.</p>
+      <div class="cost-field" style="max-width:260px;margin-bottom:16px;">
+        <label>Total paying customers this month</label>
+        <input type="number" id="costTotalCustomers" step="1" value="300">
+      </div>
+      <div class="cost-field" style="max-width:260px;margin-bottom:18px;">
+        <label>Monthly growth (new net users for projection)</label>
+        <input type="number" id="costMonthlyNew" step="1" value="40">
+      </div>
+      <div class="cost-field" style="max-width:260px;margin-bottom:18px;">
+        <label>Monthly churn %</label>
+        <input type="number" id="costChurnPct" step="0.1" value="5">
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 8px;">
+        <strong style="font-size:13.5px;">Subscription Plans</strong>
+        <button type="button" class="btn" id="addPlanBtn">+ Add plan</button>
+      </div>
+      <div class="sheet-wrap">
+        <table class="sheet">
+          <thead><tr><th>Plan</th><th style="width:110px;">Price $/mo</th><th style="width:110px;">% of customers</th><th style="width:120px;">Revenue</th><th style="width:44px;"></th></tr></thead>
+          <tbody id="tbodyPlans"></tbody>
+        </table>
+      </div>
+      <div class="cost-warn" id="planPctWarning"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 8px;">
+        <strong style="font-size:13.5px;">Add-ons</strong>
+        <button type="button" class="btn" id="addAddonBtn">+ Add add-on</button>
+      </div>
+      <div class="sheet-wrap">
+        <table class="sheet">
+          <thead><tr><th>Add-on</th><th style="width:110px;">Price $/mo</th><th style="width:110px;">Attach %</th><th style="width:120px;">Revenue</th><th style="width:44px;"></th></tr></thead>
+          <tbody id="tbodyAddons"></tbody>
+        </table>
+      </div>
+      <div class="cost-row-total"><span>Total MRR</span><span id="totMrr">$0</span></div>
     </div>
   </div>
 
-  <div class="cost-block">
-    <div class="cost-block-head"><h3>Monthly P&amp;L snapshot</h3></div>
-    <div class="sheet-wrap">
-      <table class="sheet" style="min-width:420px;">
-        <thead><tr><th>Line</th><th>Amount</th></tr></thead>
-        <tbody id="tbodyPnl"></tbody>
-      </table>
+  <!-- 5 Break-even -->
+  <div class="cost-block" id="cost-breakeven">
+    <div class="cost-block-head"><h3><span class="cost-step-num">5</span> Break-Even Analysis</h3></div>
+    <div class="cost-block-body">
+      <p class="cost-sub">Customers needed before the business stops losing money.</p>
+      <div class="cost-grid3">
+        <div class="cost-funnel"><div class="val" id="beAvgPrice">—</div><div class="lbl">Avg revenue / customer</div></div>
+        <div class="cost-funnel"><div class="val" id="beContribution">—</div><div class="lbl">Contribution / customer</div></div>
+        <div class="cost-funnel"><div class="val" id="beCustomers">—</div><div class="lbl">Break-even customers</div></div>
+      </div>
+      <div class="cost-note">Break-even = Fixed Costs ÷ (ARPU − Variable cost per customer).</div>
+      <div class="cost-be-status" id="beStatus">—</div>
     </div>
   </div>
 
-  <div class="cost-block">
-    <div class="cost-block-head"><h3>12-month projection</h3></div>
-    <div class="sheet-wrap proj-wrap">
-      <table class="sheet" id="sheetProj">
-        <thead>
-          <tr>
-            <th>Month</th><th>Users</th><th>MRR</th><th>COGS</th><th>Variable</th><th>Fixed</th>
-            <th>Net</th><th>Cumulative</th>
-          </tr>
-        </thead>
-        <tbody id="tbodyProj"></tbody>
-      </table>
+  <!-- 6 P&L -->
+  <div class="cost-block" id="cost-pnl">
+    <div class="cost-block-head"><h3><span class="cost-step-num">6</span> Profit &amp; Loss Summary</h3></div>
+    <div class="cost-block-body" style="padding:0;">
+      <div class="sheet-wrap">
+        <table class="sheet" style="min-width:420px;">
+          <thead><tr><th>Line</th><th style="width:140px;">Amount</th></tr></thead>
+          <tbody id="tbodyPnl"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 Dashboard -->
+  <div class="cost-block" id="cost-dashboard">
+    <div class="cost-block-head"><h3><span class="cost-step-num">7</span> Dashboard</h3></div>
+    <div class="cost-block-body">
+      <div class="cost-kpi">
+        <div class="stat-card"><span class="sv" id="dashMrr">$0</span><span class="sl">Monthly Recurring Revenue</span></div>
+        <div class="stat-card"><span class="sv" id="dashCost">$0</span><span class="sl">Total Monthly Cost</span></div>
+        <div class="stat-card"><span class="sv" id="dashProfit">$0</span><span class="sl">Net Monthly Profit</span></div>
+        <div class="stat-card"><span class="sv" id="dashMargin">0%</span><span class="sl">Net Margin %</span></div>
+      </div>
+      <div class="cost-bars">
+        <div class="cost-bar-row">
+          <div class="cost-bar-label">Revenue</div>
+          <div class="cost-bar-track"><div class="cost-bar-fill" id="barRevenue" style="width:0%;background:var(--brand);"></div></div>
+          <div class="cost-bar-value" id="barRevenueVal">$0</div>
+        </div>
+        <div class="cost-bar-row">
+          <div class="cost-bar-label">Variable</div>
+          <div class="cost-bar-track"><div class="cost-bar-fill" id="barVar" style="width:0%;background:var(--cyan);"></div></div>
+          <div class="cost-bar-value" id="barVarVal">$0</div>
+        </div>
+        <div class="cost-bar-row">
+          <div class="cost-bar-label">Fixed</div>
+          <div class="cost-bar-track"><div class="cost-bar-fill" id="barFixed" style="width:0%;background:#dc2626;"></div></div>
+          <div class="cost-bar-value" id="barFixedVal">$0</div>
+        </div>
+        <div class="cost-bar-row">
+          <div class="cost-bar-label">Net Profit</div>
+          <div class="cost-bar-track"><div class="cost-bar-fill" id="barProfit" style="width:0%;background:var(--green);"></div></div>
+          <div class="cost-bar-value" id="barProfitVal">$0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 Projection -->
+  <div class="cost-block" id="cost-proj">
+    <div class="cost-block-head"><h3><span class="cost-step-num">8</span> 12-month Projection</h3></div>
+    <div class="cost-block-body" style="padding-top:8px;">
+      <div class="sheet-wrap proj-wrap">
+        <table class="sheet" id="sheetProj">
+          <thead>
+            <tr>
+              <th>Month</th><th>Users</th><th>MRR</th><th>Variable</th><th>Fixed</th>
+              <th>Net</th><th>Cumulative</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyProj"></tbody>
+          <tfoot id="tfootProj"></tfoot>
+        </table>
+      </div>
+      <div class="cost-row-total" style="margin-top:12px;">
+        <span>12-month total profit</span>
+        <span id="projTotalProfit">$0</span>
+      </div>
+      <div class="cost-note" id="projProfitNote" style="margin-top:8px;"></div>
     </div>
   </div>
 </section>
+
 
 <!-- 7. JOURNEY -->
 <section id="journey">
@@ -3148,6 +3306,10 @@ document.querySelectorAll('nav a').forEach(a => {
     window.scrollTo(0, 0);
   };
 });
+document.getElementById('flagsBarClose')?.addEventListener('click', () => {
+  const bar = document.getElementById('flagsBar');
+  if (bar) bar.style.display = 'none';
+});
 /* -- Desktop sidebar collapse (icon rail) -- */
 (function initSidebarCollapse() {
   const sb = document.getElementById('sidebar');
@@ -3160,6 +3322,16 @@ document.querySelectorAll('nav a').forEach(a => {
     btn.setAttribute('aria-label', btn.title);
     try { localStorage.setItem(KEY, collapsed ? '1' : '0'); } catch (_) {}
   }
+  function syncForViewport() {
+    if (window.innerWidth <= 960) {
+      // Mobile drawer should never stay in desktop rail mode
+      if (sb.classList.contains('collapsed')) apply(false);
+    } else {
+      try {
+        if (localStorage.getItem(KEY) === '1') apply(true);
+      } catch (_) {}
+    }
+  }
   try {
     if (localStorage.getItem(KEY) === '1' && window.innerWidth > 960) apply(true);
   } catch (_) {}
@@ -3168,6 +3340,7 @@ document.querySelectorAll('nav a').forEach(a => {
     if (window.innerWidth <= 960) return;
     apply(!sb.classList.contains('collapsed'));
   };
+  window.addEventListener('resize', syncForViewport);
 })();
 
 /* -- Mobile sidebar toggle -- */
@@ -3626,30 +3799,34 @@ document.querySelectorAll('nav a').forEach(a=>{
 loadTasks();
 
 /* ============================================================
-   COSTING CALCULATOR
+   COSTING CALCULATOR — 7-step growth model + Supabase
    ============================================================ */
 let costingScenario = null;
 let costingItems = [];
 let costingLoaded = false;
 let costingSaveTimer = null;
 let costingBusy = false;
+let costingRtBound = false;
+let costSomLock = false;
 
 const COST_DEFAULT_ASSUMPTIONS = {
-  start_users: 50,
+  tam: 8000000,
+  sam_pct: 8,
+  som_pct: 3,
+  total_customers: 300,
   monthly_new: 40,
   churn_pct: 5,
-  target_margin_pct: 60,
-  tam: 5000000,
-  sam: 800000,
-  som_pct: 1.5,
-  ig_reach: 250000,
-  months: 12
+  months: 12,
+  sync_customers_from_som: true
 };
 
 function money(n) {
   const v = Number(n) || 0;
   const sign = v < 0 ? '-' : '';
   return sign + '$' + Math.abs(v).toLocaleString(undefined, { maximumFractionDigits: 2, minimumFractionDigits: 0 });
+}
+function fmtNum(n) {
+  return Math.round(Number(n) || 0).toLocaleString();
 }
 function pct(n) {
   return (Number(n) || 0).toFixed(1) + '%';
@@ -3664,238 +3841,191 @@ function setCostStatus(text, color) {
   el.textContent = text;
   if (color) el.style.color = color;
 }
+function localId() {
+  return 'local-' + Math.random().toString(36).slice(2, 10);
+}
+function getAssumptions() {
+  return { ...COST_DEFAULT_ASSUMPTIONS, ...(costingScenario?.assumptions || {}) };
+}
+function setAssumption(key, value) {
+  if (!costingScenario) return;
+  costingScenario.assumptions = { ...getAssumptions(), [key]: value };
+  scheduleCostingSave();
+}
 
 function defaultSeedItems() {
   return [
-    { section:'product', label:'Personal Base calling', price:8.5, cogs:0.5, qty:50, rate:0, amount:0, driver:'flat', notes:'Unlimited US/CA calls', sort_order:1, meta:{ kind:'base' } },
-    { section:'product', label:'US/CA Number', price:3.99, cogs:1, qty:40, rate:0, amount:0, driver:'flat', notes:'Dedicated number', sort_order:2, meta:{ kind:'number' } },
-    { section:'product', label:'Unlimited US/CA Calls add-on', price:9.99, cogs:1.5, qty:50, rate:25, amount:0, driver:'flat', notes:'Attach % of base users', sort_order:3, meta:{ kind:'addon' } },
-    { section:'fixed', label:'Product development (amortized)', price:0, cogs:0, qty:0, rate:0, amount:2500, driver:'flat', notes:'Monthly amortized', sort_order:1, meta:{} },
-    { section:'fixed', label:'Hosting / infra', price:0, cogs:0, qty:0, rate:0, amount:400, driver:'flat', notes:'', sort_order:2, meta:{} },
-    { section:'fixed', label:'Tools / SaaS', price:0, cogs:0, qty:0, rate:0, amount:200, driver:'flat', notes:'', sort_order:3, meta:{} },
-    { section:'variable', label:'Marketing (Meta + Google)', price:0, cogs:0, qty:0, rate:0, amount:800, driver:'flat', notes:'Paid acquisition', sort_order:1, meta:{} },
-    { section:'variable', label:'Payment processing fees', price:0, cogs:0, qty:0, rate:2.9, amount:0, driver:'pct_mrr', notes:'% of MRR', sort_order:2, meta:{} },
-    { section:'variable', label:'Support cost per user', price:0, cogs:0, qty:0, rate:0.4, amount:0, driver:'per_user', notes:'$/paying user', sort_order:3, meta:{} },
+    { section:'fixed', label:'Salaries (marketing + support)', price:0, cogs:0, qty:0, rate:0, amount:1500, driver:'flat', notes:'', sort_order:1, meta:{} },
+    { section:'fixed', label:'Tools & subscriptions', price:0, cogs:0, qty:0, rate:0, amount:100, driver:'flat', notes:'', sort_order:2, meta:{} },
+    { section:'fixed', label:'Hosting / infrastructure', price:0, cogs:0, qty:0, rate:0, amount:150, driver:'flat', notes:'', sort_order:3, meta:{} },
+    { section:'fixed', label:'Misc / admin', price:0, cogs:0, qty:0, rate:0, amount:100, driver:'flat', notes:'', sort_order:4, meta:{} },
+    { section:'variable', label:'Number cost (telecom)', price:1, cogs:0, qty:0, rate:0, amount:1, driver:'flat', notes:'$/customer', sort_order:1, meta:{} },
+    { section:'variable', label:'Payment gateway (~3% of ARPU proxy)', price:0.35, cogs:0, qty:0, rate:0, amount:0.35, driver:'flat', notes:'$/customer', sort_order:2, meta:{} },
+    { section:'variable', label:'Customer support cost', price:0.2, cogs:0, qty:0, rate:0, amount:0.2, driver:'flat', notes:'$/customer', sort_order:3, meta:{} },
+    { section:'variable', label:'Marketing CAC (amortized / mo)', price:1.5, cogs:0, qty:0, rate:0, amount:1.5, driver:'flat', notes:'$/customer', sort_order:4, meta:{} },
+    { section:'plan', label:'Personal Base ($8.50)', price:8.5, cogs:0, qty:0, rate:35, amount:0, driver:'flat', notes:'No dedicated number', sort_order:1, meta:{} },
+    { section:'plan', label:'Personal With US/CA Number ($15)', price:15, cogs:0, qty:0, rate:50, amount:0, driver:'flat', notes:'Primary offer', sort_order:2, meta:{} },
+    { section:'plan', label:'Standalone Number ($4.50)', price:4.5, cogs:0, qty:0, rate:15, amount:0, driver:'flat', notes:'Number only', sort_order:3, meta:{} },
+    { section:'addon', label:'Unlimited US/CA calling', price:9.99, cogs:0, qty:0, rate:25, amount:0, driver:'flat', notes:'Attach %', sort_order:1, meta:{} },
   ];
 }
 
-function productUnits(item) {
-  const kind = (item.meta && item.meta.kind) || 'base';
-  if (kind === 'addon') {
-    const bases = costingItems.filter(i => i.section === 'product' && (i.meta?.kind === 'base' || (!i.meta?.kind && i.sort_order === 1)));
-    const baseUsers = bases.reduce((s, i) => s + num(i.qty), 0) || num(item.qty);
-    return baseUsers * (num(item.rate) / 100);
-  }
-  return num(item.qty);
+/** Always map legacy product rows into plan/addon so new plan/addon rows don't drop them from compute */
+function normalizedItems() {
+  return costingItems.map(i => {
+    if (i.section !== 'product') return i;
+    const kind = (i.meta && i.meta.kind) || 'base';
+    if (kind === 'addon') return { ...i, section: 'addon' };
+    return { ...i, section: 'plan', rate: num(i.rate) };
+  });
 }
 
 function computeCosting() {
-  const a = { ...COST_DEFAULT_ASSUMPTIONS, ...(costingScenario?.assumptions || {}) };
-  const products = costingItems.filter(i => i.section === 'product');
-  let mrr = 0, addonMrr = 0, cogs = 0, payingUsers = 0;
+  const a = getAssumptions();
+  const items = normalizedItems();
+  const tam = num(a.tam);
+  const samPct = num(a.sam_pct);
+  const somPct = num(a.som_pct);
+  const sam = tam * (samPct / 100);
+  const som = sam * (somPct / 100);
 
-  const lines = products.map(p => {
-    const kind = (p.meta && p.meta.kind) || 'base';
-    const units = productUnits(p);
-    const rev = num(p.price) * units;
-    const cost = num(p.cogs) * units;
-    const gp = rev - cost;
-    const margin = rev > 0 ? (gp / rev) * 100 : 0;
-    if (kind === 'addon') addonMrr += rev;
-    else {
-      mrr += rev;
-      payingUsers += num(p.qty);
-    }
-    cogs += cost;
-    return { p, units, rev, cost, gp, margin, kind };
-  });
-
-  const totalMrr = mrr + addonMrr;
-  const gross = totalMrr - cogs;
-  const grossMargin = totalMrr > 0 ? (gross / totalMrr) * 100 : 0;
+  let totalCustomers = num(a.total_customers);
+  if (a.sync_customers_from_som !== false && !a._customers_manual) {
+    // keep stored value; UI syncs from SOM when market inputs change
+  }
 
   let fixed = 0;
-  costingItems.filter(i => i.section === 'fixed').forEach(i => { fixed += num(i.amount); });
+  items.filter(i => i.section === 'fixed').forEach(i => { fixed += num(i.amount); });
 
-  let variable = 0;
-  const varLines = costingItems.filter(i => i.section === 'variable').map(i => {
-    let amt = 0;
-    if (i.driver === 'pct_mrr') amt = totalMrr * (num(i.rate) / 100);
-    else if (i.driver === 'per_user') amt = payingUsers * num(i.rate);
-    else amt = num(i.amount);
-    variable += amt;
-    return { i, amt };
+  let varPerCustomer = 0;
+  items.filter(i => i.section === 'variable').forEach(i => {
+    varPerCustomer += num(i.price) || num(i.amount);
   });
 
-  const contribution = gross - variable;
-  const net = contribution - fixed;
+  let planRevenue = 0;
+  let planPctSum = 0;
+  const planLines = items.filter(i => i.section === 'plan').sort((x,y)=>x.sort_order-y.sort_order).map(p => {
+    const price = num(p.price);
+    const pctShare = num(p.rate);
+    planPctSum += pctShare;
+    const cust = totalCustomers * (pctShare / 100);
+    const rev = cust * price;
+    planRevenue += rev;
+    return { p, price, pctShare, cust, rev };
+  });
 
-  // contribution per user (approx using base paying users)
-  const arpuGross = payingUsers > 0 ? gross / payingUsers : 0;
-  const varPerUser = payingUsers > 0 ? variable / payingUsers : 0;
-  const unitContrib = arpuGross - varPerUser;
-  const beUsers = unitContrib > 0 ? Math.ceil(fixed / unitContrib) : null;
+  let addonRevenue = 0;
+  const addonLines = items.filter(i => i.section === 'addon').sort((x,y)=>x.sort_order-y.sort_order).map(p => {
+    const price = num(p.price);
+    const attach = num(p.rate);
+    const buyers = totalCustomers * (attach / 100);
+    const rev = buyers * price;
+    addonRevenue += rev;
+    return { p, price, attach, buyers, rev };
+  });
 
-  const somCustomers = Math.round(num(a.sam) * (num(a.som_pct) / 100));
-  const avgArpu = payingUsers > 0 ? totalMrr / payingUsers : (products.reduce((s,p)=>s+num(p.price),0) / Math.max(products.length,1));
-  const y1Mrr = somCustomers * avgArpu;
+  const mrr = planRevenue + addonRevenue;
+  const totalVariableCost = varPerCustomer * totalCustomers;
+  const avgPrice = totalCustomers > 0 ? mrr / totalCustomers : 0;
+  const contribution = avgPrice - varPerCustomer;
+  const beCustomers = contribution > 0 ? fixed / contribution : Infinity;
+  const netProfit = mrr - totalVariableCost - fixed;
+  const margin = mrr > 0 ? (netProfit / mrr) * 100 : 0;
 
-  // 12 month projection using growth assumptions; scale product mix by user growth
+  // 12-month projection
   const months = Math.min(24, Math.max(1, parseInt(a.months, 10) || 12));
-  const startUsers = num(a.start_users);
   const monthlyNew = num(a.monthly_new);
   const churn = num(a.churn_pct) / 100;
-  const baseScale = payingUsers > 0 ? payingUsers : startUsers || 1;
-
   const proj = [];
-  let users = startUsers || payingUsers;
+  let users = totalCustomers;
   let cum = 0;
   let profitMonth = null;
   for (let m = 1; m <= months; m++) {
-    if (m > 1) users = users * (1 - churn) + monthlyNew;
-    const scale = users / baseScale;
-    let mMrr = 0, mCogs = 0;
-    products.forEach(p => {
-      const kind = (p.meta && p.meta.kind) || 'base';
-      let units;
-      if (kind === 'addon') units = users * (num(p.rate) / 100);
-      else units = num(p.qty) * scale;
-      mMrr += num(p.price) * units;
-      mCogs += num(p.cogs) * units;
-    });
-    let mVar = 0;
-    costingItems.filter(i => i.section === 'variable').forEach(i => {
-      if (i.driver === 'pct_mrr') mVar += mMrr * (num(i.rate) / 100);
-      else if (i.driver === 'per_user') mVar += users * num(i.rate);
-      else mVar += num(i.amount);
-    });
-    const mGross = mMrr - mCogs;
-    const mNet = mGross - mVar - fixed;
+    if (m > 1) users = Math.max(0, users * (1 - churn) + monthlyNew);
+    let pRev = 0, aRev = 0;
+    planLines.forEach(pl => { pRev += users * (pl.pctShare / 100) * pl.price; });
+    addonLines.forEach(al => { aRev += users * (al.attach / 100) * al.price; });
+    const mMrr = pRev + aRev;
+    const mVar = varPerCustomer * users;
+    const mNet = mMrr - mVar - fixed;
     cum += mNet;
-    if (profitMonth === null && cum >= 0 && m >= 1) profitMonth = m;
-    proj.push({ m, users, mrr:mMrr, cogs:mCogs, variable:mVar, fixed, net:mNet, cum });
+    if (profitMonth === null && cum >= 0) profitMonth = m;
+    proj.push({ m, users, mrr: mMrr, variable: mVar, fixed, net: mNet, cum });
   }
   if (cum < 0) profitMonth = null;
 
-  const lowMargin = lines.filter(l => l.rev > 0 && l.margin < num(a.target_margin_pct));
-
   return {
-    a, lines, varLines, mrr, addonMrr, totalMrr, cogs, gross, grossMargin,
-    payingUsers, fixed, variable, contribution, net, beUsers, unitContrib,
-    somCustomers, avgArpu, y1Mrr, proj, profitMonth, lowMargin
+    a, tam, samPct, somPct, sam, som, totalCustomers, fixed, varPerCustomer,
+    planLines, addonLines, planPctSum, planRevenue, addonRevenue, mrr,
+    totalVariableCost, avgPrice, contribution, beCustomers, netProfit, margin,
+    proj, profitMonth
   };
 }
 
-function renderAssumptions() {
-  const a = { ...COST_DEFAULT_ASSUMPTIONS, ...(costingScenario?.assumptions || {}) };
-  const wrap = document.getElementById('costAssumptions');
-  if (!wrap) return;
-  const fields = [
-    ['start_users', 'Starting paying users', 'number'],
-    ['monthly_new', 'New paying users / mo', 'number'],
-    ['churn_pct', 'Monthly churn %', 'number'],
-    ['target_margin_pct', 'Target gross margin %', 'number'],
-    ['months', 'Projection months', 'number'],
-  ];
-  wrap.innerHTML = fields.map(([key, label]) => `
-    <div class="cost-field">
-      <label>${label}</label>
-      <input type="number" step="any" data-assump="${key}" value="${a[key] ?? ''}">
-    </div>`).join('');
-  wrap.querySelectorAll('input').forEach(inp => {
-    inp.onchange = inp.oninput = () => {
-      if (!costingScenario) return;
-      costingScenario.assumptions = { ...COST_DEFAULT_ASSUMPTIONS, ...(costingScenario.assumptions || {}) };
-      costingScenario.assumptions[inp.dataset.assump] = num(inp.value);
-      scheduleCostingSave();
-      renderCostingResults();
-    };
-  });
-
-  const mkt = document.getElementById('costMarket');
-  if (mkt) {
-    const mfields = [
-      ['tam', 'TAM (people)'],
-      ['sam', 'SAM (people)'],
-      ['som_pct', 'SOM capture % of SAM'],
-      ['ig_reach', 'Instagram / group reach proxy'],
-    ];
-    mkt.innerHTML = mfields.map(([key, label]) => `
-      <div class="cost-field">
-        <label>${label}</label>
-        <input type="number" step="any" data-assump="${key}" value="${a[key] ?? ''}">
-      </div>`).join('');
-    mkt.querySelectorAll('input').forEach(inp => {
-      inp.onchange = inp.oninput = () => {
-        if (!costingScenario) return;
-        costingScenario.assumptions = { ...COST_DEFAULT_ASSUMPTIONS, ...(costingScenario.assumptions || {}) };
-        costingScenario.assumptions[inp.dataset.assump] = num(inp.value);
-        scheduleCostingSave();
-        renderCostingResults();
-      };
-    });
-  }
+function bindAssumpInput(id, key, onAfter) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.oninput = el.onchange = () => {
+    const v = num(el.value);
+    if (key === 'total_customers') {
+      setAssumption('total_customers', v);
+      setAssumption('_customers_manual', true);
+      setAssumption('sync_customers_from_som', false);
+    } else {
+      setAssumption(key, v);
+    }
+    if (key === 'tam' || key === 'sam_pct' || key === 'som_pct') {
+      const c = computeCosting();
+      if (costingScenario?.assumptions?.sync_customers_from_som !== false && !costingScenario?.assumptions?._customers_manual) {
+        const somCust = Math.round(c.som);
+        costSomLock = true;
+        const tc = document.getElementById('costTotalCustomers');
+        if (tc) tc.value = somCust;
+        setAssumption('total_customers', somCust);
+        costSomLock = false;
+      }
+    }
+    if (typeof onAfter === 'function') onAfter();
+    renderCostingResults();
+  };
 }
 
-function bindItemInput(inp, item, field, isMetaKind) {
+function renderMarketFields() {
+  const a = getAssumptions();
+  const map = {
+    costTam: 'tam',
+    costSamPct: 'sam_pct',
+    costSomPct: 'som_pct',
+    costTotalCustomers: 'total_customers',
+    costMonthlyNew: 'monthly_new',
+    costChurnPct: 'churn_pct'
+  };
+  Object.entries(map).forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (el && document.activeElement !== el) el.value = a[key] ?? '';
+  });
+  bindAssumpInput('costTam', 'tam');
+  bindAssumpInput('costSamPct', 'sam_pct');
+  bindAssumpInput('costSomPct', 'som_pct');
+  bindAssumpInput('costTotalCustomers', 'total_customers');
+  bindAssumpInput('costMonthlyNew', 'monthly_new');
+  bindAssumpInput('costChurnPct', 'churn_pct');
+}
+
+function bindItemInput(inp, item, field) {
   const apply = () => {
-    if (isMetaKind) {
-      item.meta = { ...(item.meta || {}), kind: inp.value };
-    } else if (field === 'label' || field === 'notes' || field === 'driver') {
-      item[field] = inp.value;
-    } else {
-      item[field] = num(inp.value);
+    if (field === 'label' || field === 'notes' || field === 'driver') item[field] = inp.value;
+    else item[field] = num(inp.value);
+    // keep price/amount in sync for variable rows
+    if (item.section === 'variable' && (field === 'price' || field === 'amount')) {
+      item.price = num(inp.value);
+      item.amount = num(inp.value);
     }
     scheduleItemSave(item);
     renderCostingResults();
   };
-  inp.oninput = () => { if (!isMetaKind && field !== 'driver') apply(); };
-  inp.onchange = () => {
-    apply();
-    if (isMetaKind || field === 'driver') {
-      if (item.section === 'product') renderProducts();
-      if (item.section === 'variable') renderVariable();
-      renderCostingResults();
-    }
-  };
-}
-
-function renderProducts() {
-  const tb = document.getElementById('tbodyProducts');
-  if (!tb) return;
-  const products = costingItems.filter(i => i.section === 'product').sort((a,b)=>a.sort_order-b.sort_order);
-  const c = computeCosting();
-  tb.innerHTML = products.map(p => {
-    const line = c.lines.find(l => l.p.id === p.id) || { rev:0, gp:0, margin:0 };
-    const kind = (p.meta && p.meta.kind) || 'base';
-    const low = line.margin < (c.a.target_margin_pct || 60) && line.rev > 0;
-    return `<tr data-id="${p.id}">
-      <td><input type="text" value="${escHtml(p.label)}" data-f="label"></td>
-      <td><input type="number" step="0.01" value="${p.price}" data-f="price"></td>
-      <td><input type="number" step="0.01" value="${p.cogs}" data-f="cogs"></td>
-      <td><input type="number" step="1" value="${p.qty}" data-f="qty" ${kind==='addon'?'title="Base users used with attach %"':''}></td>
-      <td><input type="number" step="0.1" value="${p.rate}" data-f="rate" ${kind!=='addon'?'disabled':''}></td>
-      <td><select data-f="kind">
-        <option value="base" ${kind==='base'?'selected':''}>Base</option>
-        <option value="number" ${kind==='number'?'selected':''}>Number</option>
-        <option value="addon" ${kind==='addon'?'selected':''}>Add-on</option>
-      </select></td>
-      <td><span class="ro">${money(line.rev)}</span></td>
-      <td><span class="ro ${line.gp>=0?'pos':'neg'}">${money(line.gp)}</span></td>
-      <td><span class="ro ${low?'margin-low':''}">${pct(line.margin)}</span></td>
-      <td><button type="button" class="del-row" title="Delete">&times;</button></td>
-    </tr>`;
-  }).join('');
-
-  tb.querySelectorAll('tr').forEach(tr => {
-    const item = costingItems.find(i => i.id === tr.dataset.id);
-    if (!item) return;
-    tr.querySelectorAll('input,select').forEach(inp => {
-      if (inp.dataset.f === 'kind') bindItemInput(inp, item, 'kind', true);
-      else bindItemInput(inp, item, inp.dataset.f, false);
-    });
-    tr.querySelector('.del-row').onclick = () => deleteCostItem(item.id);
-  });
+  inp.oninput = apply;
+  inp.onchange = apply;
 }
 
 function renderFixed() {
@@ -3905,13 +4035,12 @@ function renderFixed() {
   tb.innerHTML = rows.map(p => `<tr data-id="${p.id}">
     <td><input type="text" value="${escHtml(p.label)}" data-f="label"></td>
     <td><input type="number" step="0.01" value="${p.amount}" data-f="amount"></td>
-    <td><input type="text" value="${escHtml(p.notes||'')}" data-f="notes"></td>
-    <td><button type="button" class="del-row">&times;</button></td>
+    <td><button type="button" class="del-row" title="Delete">&times;</button></td>
   </tr>`).join('');
   tb.querySelectorAll('tr').forEach(tr => {
     const item = costingItems.find(i => i.id === tr.dataset.id);
     if (!item) return;
-    tr.querySelectorAll('input').forEach(inp => bindItemInput(inp, item, inp.dataset.f, false));
+    tr.querySelectorAll('input').forEach(inp => bindItemInput(inp, item, inp.dataset.f));
     tr.querySelector('.del-row').onclick = () => deleteCostItem(item.id);
   });
 }
@@ -3919,134 +4048,223 @@ function renderFixed() {
 function renderVariable() {
   const tb = document.getElementById('tbodyVariable');
   if (!tb) return;
-  const c = computeCosting();
   const rows = costingItems.filter(i => i.section === 'variable').sort((a,b)=>a.sort_order-b.sort_order);
   tb.innerHTML = rows.map(p => {
-    const vl = c.varLines.find(v => v.i.id === p.id);
-    const amt = vl ? vl.amt : num(p.amount);
+    const val = num(p.price) || num(p.amount);
     return `<tr data-id="${p.id}">
       <td><input type="text" value="${escHtml(p.label)}" data-f="label"></td>
-      <td><select data-f="driver">
-        <option value="flat" ${p.driver==='flat'?'selected':''}>Flat $/mo</option>
-        <option value="pct_mrr" ${p.driver==='pct_mrr'?'selected':''}>% of MRR</option>
-        <option value="per_user" ${p.driver==='per_user'?'selected':''}>Per user</option>
-      </select></td>
-      <td><input type="number" step="0.01" value="${p.driver==='flat'?p.amount:p.rate}" data-f="${p.driver==='flat'?'amount':'rate'}"></td>
-      <td><span class="ro">${money(amt)}</span></td>
-      <td><input type="text" value="${escHtml(p.notes||'')}" data-f="notes"></td>
+      <td><input type="number" step="0.01" value="${val}" data-f="price"></td>
       <td><button type="button" class="del-row">&times;</button></td>
     </tr>`;
   }).join('');
   tb.querySelectorAll('tr').forEach(tr => {
     const item = costingItems.find(i => i.id === tr.dataset.id);
     if (!item) return;
-    tr.querySelectorAll('input,select').forEach(inp => {
-      if (inp.dataset.f === 'driver') {
-        inp.onchange = () => {
-          item.driver = inp.value;
-          scheduleItemSave(item);
-          renderVariable();
-          renderCostingResults();
-        };
-      } else bindItemInput(inp, item, inp.dataset.f, false);
-    });
+    tr.querySelectorAll('input').forEach(inp => bindItemInput(inp, item, inp.dataset.f));
+    tr.querySelector('.del-row').onclick = () => deleteCostItem(item.id);
+  });
+}
+
+function planEditableRows() {
+  return [
+    ...costingItems.filter(i => i.section === 'plan'),
+    ...costingItems.filter(i => i.section === 'product' && (i.meta?.kind !== 'addon'))
+  ].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+}
+function addonEditableRows() {
+  return [
+    ...costingItems.filter(i => i.section === 'addon'),
+    ...costingItems.filter(i => i.section === 'product' && i.meta?.kind === 'addon')
+  ].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+}
+
+function renderPlans() {
+  const tb = document.getElementById('tbodyPlans');
+  if (!tb) return;
+  const c = computeCosting();
+  const editable = planEditableRows();
+  tb.innerHTML = editable.map(p => {
+    const line = c.planLines.find(l => l.p.id === p.id) || { rev: 0 };
+    return `<tr data-id="${p.id}">
+      <td><input type="text" value="${escHtml(p.label)}" data-f="label"></td>
+      <td><input type="number" step="0.01" value="${p.price}" data-f="price"></td>
+      <td><input type="number" step="0.1" value="${p.rate}" data-f="rate"></td>
+      <td><span class="ro">${money(line.rev)}</span></td>
+      <td><button type="button" class="del-row">&times;</button></td>
+    </tr>`;
+  }).join('');
+  tb.querySelectorAll('tr').forEach(tr => {
+    const item = costingItems.find(i => i.id === tr.dataset.id);
+    if (!item) return;
+    tr.querySelectorAll('input').forEach(inp => bindItemInput(inp, item, inp.dataset.f));
+    tr.querySelector('.del-row').onclick = () => deleteCostItem(item.id);
+  });
+}
+
+function renderAddons() {
+  const tb = document.getElementById('tbodyAddons');
+  if (!tb) return;
+  const c = computeCosting();
+  const editable = addonEditableRows();
+  tb.innerHTML = editable.map(p => {
+    const line = c.addonLines.find(l => l.p.id === p.id) || { rev: 0 };
+    return `<tr data-id="${p.id}">
+      <td><input type="text" value="${escHtml(p.label)}" data-f="label"></td>
+      <td><input type="number" step="0.01" value="${p.price}" data-f="price"></td>
+      <td><input type="number" step="0.1" value="${p.rate}" data-f="rate"></td>
+      <td><span class="ro">${money(line.rev)}</span></td>
+      <td><button type="button" class="del-row">&times;</button></td>
+    </tr>`;
+  }).join('');
+  tb.querySelectorAll('tr').forEach(tr => {
+    const item = costingItems.find(i => i.id === tr.dataset.id);
+    if (!item) return;
+    tr.querySelectorAll('input').forEach(inp => bindItemInput(inp, item, inp.dataset.f));
     tr.querySelector('.del-row').onclick = () => deleteCostItem(item.id);
   });
 }
 
 function renderCostingResults() {
   const c = computeCosting();
-  const set = (id, val, cls) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = val;
-    if (cls !== undefined) el.className = 'sv' + (cls ? ' ' + cls : '');
-  };
-  document.getElementById('kpiUsers').textContent = Math.round(c.payingUsers).toLocaleString();
-  document.getElementById('kpiMrr').textContent = money(c.totalMrr);
-  document.getElementById('kpiAddon').textContent = money(c.addonMrr);
-  document.getElementById('kpiMargin').textContent = pct(c.grossMargin);
-  const netEl = document.getElementById('kpiNet');
-  if (netEl) {
-    netEl.textContent = money(c.net);
-    netEl.style.color = c.net >= 0 ? '#15803d' : '#b91c1c';
+  const samEl = document.getElementById('costSamVal');
+  const somEl = document.getElementById('costSomVal');
+  if (samEl) samEl.textContent = fmtNum(c.sam);
+  if (somEl) somEl.textContent = fmtNum(c.som);
+
+  const totFixed = document.getElementById('totFixed');
+  if (totFixed) totFixed.textContent = money(c.fixed);
+  const totVar = document.getElementById('totVariable');
+  if (totVar) totVar.textContent = money(c.varPerCustomer) + ' / customer';
+  const totMrr = document.getElementById('totMrr');
+  if (totMrr) totMrr.textContent = money(c.mrr);
+
+  const warn = document.getElementById('planPctWarning');
+  if (warn) {
+    if (c.planPctSum > 0 && Math.abs(c.planPctSum - 100) > 0.5) {
+      warn.textContent = 'Plan percentages add up to ' + c.planPctSum.toFixed(1) + '% — should total 100%.';
+      warn.style.color = '#b91c1c';
+    } else {
+      warn.textContent = '';
+    }
   }
-  document.getElementById('kpiBe').textContent = c.beUsers != null ? c.beUsers.toLocaleString() : '—';
-  document.getElementById('kpiMonth').textContent = c.profitMonth != null ? ('M' + c.profitMonth) : 'Beyond horizon';
 
-  document.getElementById('totProdRev').textContent = money(c.totalMrr);
-  document.getElementById('totProdGp').textContent = money(c.gross);
-  document.getElementById('totProdMargin').textContent = pct(c.grossMargin);
-  document.getElementById('totFixed').textContent = money(c.fixed);
-  document.getElementById('totVariable').textContent = money(c.variable);
+  // Update plan/addon readonly revenues without destroying inputs
+  c.planLines.forEach(line => {
+    const tr = document.querySelector(`#tbodyPlans tr[data-id="${line.p.id}"]`);
+    if (tr) {
+      const ro = tr.querySelector('.ro');
+      if (ro) ro.textContent = money(line.rev);
+    }
+  });
+  c.addonLines.forEach(line => {
+    const tr = document.querySelector(`#tbodyAddons tr[data-id="${line.p.id}"]`);
+    if (tr) {
+      const ro = tr.querySelector('.ro');
+      if (ro) ro.textContent = money(line.rev);
+    }
+  });
 
-  document.getElementById('mktSomCust').textContent = c.somCustomers.toLocaleString();
-  document.getElementById('mktY1Mrr').textContent = money(c.y1Mrr);
-  document.getElementById('mktArpu').textContent = money(c.avgArpu);
+  document.getElementById('beAvgPrice').textContent = money(c.avgPrice);
+  document.getElementById('beContribution').textContent = money(c.contribution);
+  document.getElementById('beCustomers').textContent = isFinite(c.beCustomers) ? fmtNum(c.beCustomers) : '—';
+  const beStatus = document.getElementById('beStatus');
+  if (beStatus) {
+    if (!isFinite(c.beCustomers)) {
+      beStatus.textContent = 'Contribution margin is zero or negative — review pricing or variable costs.';
+      beStatus.style.color = '#b91c1c';
+    } else if (c.totalCustomers >= c.beCustomers) {
+      beStatus.textContent = 'Above break-even — ' + fmtNum(c.totalCustomers - c.beCustomers) + ' customers past the line.';
+      beStatus.style.color = '#15803d';
+    } else {
+      beStatus.textContent = 'Below break-even — need ' + fmtNum(c.beCustomers - c.totalCustomers) + ' more customers.';
+      beStatus.style.color = '#b91c1c';
+    }
+  }
 
   const pnl = document.getElementById('tbodyPnl');
   if (pnl) {
     pnl.innerHTML = [
-      ['Product MRR', money(c.mrr)],
-      ['Add-on MRR', money(c.addonMrr)],
-      ['Total MRR', money(c.totalMrr)],
-      ['COGS', money(-c.cogs)],
-      ['Gross profit', money(c.gross)],
-      ['Variable costs', money(-c.variable)],
-      ['Contribution', money(c.contribution)],
-      ['Fixed costs', money(-c.fixed)],
-      ['Net profit', money(c.net)],
-    ].map(([k,v]) => `<tr><td>${k}</td><td class="ro">${v}</td></tr>`).join('');
+      ['Monthly Recurring Revenue', money(c.mrr), ''],
+      ['− Variable costs (' + fmtNum(c.totalCustomers) + ' × ' + money(c.varPerCustomer) + ')', money(-c.totalVariableCost), 'neg'],
+      ['− Fixed costs', money(-c.fixed), 'neg'],
+      ['Net Profit', money(c.netProfit), c.netProfit >= 0 ? 'pos' : 'neg'],
+      ['Net Margin', pct(c.margin), ''],
+    ].map(([k,v,cls]) => `<tr><td>${k}</td><td><span class="ro ${cls}">${v}</span></td></tr>`).join('');
   }
+
+  document.getElementById('dashMrr').textContent = money(c.mrr);
+  document.getElementById('dashCost').textContent = money(c.totalVariableCost + c.fixed);
+  const dp = document.getElementById('dashProfit');
+  if (dp) {
+    dp.textContent = money(c.netProfit);
+    dp.style.color = c.netProfit >= 0 ? '#15803d' : '#b91c1c';
+  }
+  document.getElementById('dashMargin').textContent = pct(c.margin);
+
+  const maxBar = Math.max(c.mrr, c.totalVariableCost, c.fixed, Math.abs(c.netProfit), 1);
+  const setBar = (fillId, valId, val, color) => {
+    const f = document.getElementById(fillId);
+    const v = document.getElementById(valId);
+    if (f) { f.style.width = (Math.abs(val) / maxBar * 100) + '%'; if (color) f.style.background = color; }
+    if (v) v.textContent = money(val);
+  };
+  setBar('barRevenue', 'barRevenueVal', c.mrr, 'var(--brand)');
+  setBar('barVar', 'barVarVal', c.totalVariableCost, 'var(--cyan)');
+  setBar('barFixed', 'barFixedVal', c.fixed, '#dc2626');
+  setBar('barProfit', 'barProfitVal', c.netProfit, c.netProfit >= 0 ? 'var(--green)' : '#dc2626');
 
   const proj = document.getElementById('tbodyProj');
   if (proj) {
     proj.innerHTML = c.proj.map(r => `<tr>
       <td>M${r.m}</td>
-      <td class="ro">${Math.round(r.users).toLocaleString()}</td>
-      <td class="ro">${money(r.mrr)}</td>
-      <td class="ro">${money(r.cogs)}</td>
-      <td class="ro">${money(r.variable)}</td>
-      <td class="ro">${money(r.fixed)}</td>
-      <td class="ro ${r.net>=0?'pos':'neg'}">${money(r.net)}</td>
-      <td class="ro ${r.cum>=0?'pos':'neg'}">${money(r.cum)}</td>
+      <td><span class="ro">${fmtNum(r.users)}</span></td>
+      <td><span class="ro">${money(r.mrr)}</span></td>
+      <td><span class="ro">${money(r.variable)}</span></td>
+      <td><span class="ro">${money(r.fixed)}</span></td>
+      <td><span class="ro ${r.net>=0?'pos':'neg'}">${money(r.net)}</span></td>
+      <td><span class="ro ${r.cum>=0?'pos':'neg'}">${money(r.cum)}</span></td>
     </tr>`).join('');
   }
-
-  const alert = document.getElementById('costMarginAlert');
-  if (alert) {
-    if (c.lowMargin.length) {
-      alert.classList.add('show');
-      alert.textContent = 'Margin alert: ' + c.lowMargin.map(l => l.p.label + ' at ' + pct(l.margin)).join(', ') +
-        ' (target ' + pct(c.a.target_margin_pct) + ').';
+  const totalNet = c.proj.reduce((s, r) => s + r.net, 0);
+  const totalMrr = c.proj.reduce((s, r) => s + r.mrr, 0);
+  const totalVar = c.proj.reduce((s, r) => s + r.variable, 0);
+  const totalFixed = c.proj.reduce((s, r) => s + r.fixed, 0);
+  const finalCum = c.proj.length ? c.proj[c.proj.length - 1].cum : 0;
+  const tfoot = document.getElementById('tfootProj');
+  if (tfoot) {
+    tfoot.innerHTML = `<tr>
+      <td>Total</td>
+      <td><span class="ro">—</span></td>
+      <td><span class="ro">${money(totalMrr)}</span></td>
+      <td><span class="ro">${money(totalVar)}</span></td>
+      <td><span class="ro">${money(totalFixed)}</span></td>
+      <td><span class="ro ${totalNet>=0?'pos':'neg'}">${money(totalNet)}</span></td>
+      <td><span class="ro ${finalCum>=0?'pos':'neg'}">${money(finalCum)}</span></td>
+    </tr>`;
+  }
+  const totProfitEl = document.getElementById('projTotalProfit');
+  if (totProfitEl) {
+    totProfitEl.textContent = money(finalCum);
+    totProfitEl.style.color = finalCum >= 0 ? '#15803d' : '#b91c1c';
+  }
+  const noteEl = document.getElementById('projProfitNote');
+  if (noteEl) {
+    if (c.profitMonth) {
+      noteEl.textContent = 'Cumulative turns profitable in month ' + c.profitMonth + '. Last column = running total profit.';
+    } else if (finalCum < 0) {
+      noteEl.textContent = 'Still cumulative-negative after ' + c.proj.length + ' months. Last Cumulative column is total profit to date.';
     } else {
-      alert.classList.remove('show');
-      alert.textContent = '';
+      noteEl.textContent = 'Last Cumulative value is total profit over the full projection.';
     }
   }
-
-  // Live-update product / variable read-only cells without rebuilding inputs
-  c.lines.forEach(line => {
-    const tr = document.querySelector(`#tbodyProducts tr[data-id="${line.p.id}"]`);
-    if (!tr) return;
-    const ros = tr.querySelectorAll('.ro');
-    if (ros[0]) ros[0].textContent = money(line.rev);
-    if (ros[1]) { ros[1].textContent = money(line.gp); ros[1].className = 'ro ' + (line.gp>=0?'pos':'neg'); }
-    if (ros[2]) { ros[2].textContent = pct(line.margin); ros[2].className = 'ro' + (line.margin < (c.a.target_margin_pct||60) && line.rev>0 ? ' margin-low' : ''); }
-  });
-  c.varLines.forEach(vl => {
-    const tr = document.querySelector(`#tbodyVariable tr[data-id="${vl.i.id}"]`);
-    if (!tr) return;
-    const ro = tr.querySelector('.ro');
-    if (ro) ro.textContent = money(vl.amt);
-  });
 }
 
 function renderCosting() {
-  renderAssumptions();
-  renderProducts();
+  renderMarketFields();
   renderFixed();
   renderVariable();
+  renderPlans();
+  renderAddons();
   renderCostingResults();
 }
 
@@ -4096,10 +4314,11 @@ async function persistItem(item) {
     notes: item.notes || '',
     sort_order: item.sort_order || 0,
     meta: item.meta || {},
+    section: item.section,
     updated_at: new Date().toISOString()
   };
   const { error } = await sb.from('costing_items').update(payload).eq('id', item.id);
-  if (error) { setCostStatus('Save error', '#dc2626'); console.error(error); return; }
+  if (error) { setCostStatus('Save error — run supabase_costing.sql if plan/addon rejected', '#dc2626'); console.error(error); return; }
   setCostStatus('Saved', '#0891b2');
 }
 
@@ -4116,30 +4335,31 @@ async function deleteCostItem(id) {
   renderCosting();
 }
 
-function localId() {
-  return 'local-' + Math.random().toString(36).slice(2, 10);
-}
-
 async function addCostItem(section) {
   if (!costingScenario) return;
   const maxSort = costingItems.filter(i => i.section === section).reduce((m,i)=>Math.max(m,i.sort_order||0),0);
+  const labels = { fixed:'New fixed cost', variable:'New variable cost', plan:'New plan', addon:'New add-on' };
   const row = {
     scenario_id: costingScenario.id,
     section,
-    label: section === 'product' ? 'New product' : (section === 'fixed' ? 'New fixed cost' : 'New variable cost'),
-    price: section === 'product' ? 0 : 0,
+    label: labels[section] || 'New item',
+    price: section === 'variable' || section === 'plan' || section === 'addon' ? 0 : 0,
     cogs: 0,
-    qty: section === 'product' ? 0 : 0,
-    rate: 0,
-    amount: section === 'fixed' || section === 'variable' ? 0 : 0,
+    qty: 0,
+    rate: section === 'plan' || section === 'addon' ? 0 : 0,
+    amount: section === 'fixed' ? 0 : 0,
     driver: 'flat',
     notes: '',
     sort_order: maxSort + 1,
-    meta: section === 'product' ? { kind: 'base' } : {}
+    meta: {}
   };
   if (supabaseReady) {
     const { data, error } = await sb.from('costing_items').insert(row).select().single();
-    if (error) { setCostStatus('Add error', '#dc2626'); console.error(error); return; }
+    if (error) {
+      setCostStatus('Add error — run updated supabase_costing.sql for plan/addon', '#dc2626');
+      console.error(error);
+      return;
+    }
     costingItems.push(data);
   } else {
     row.id = localId();
@@ -4162,9 +4382,7 @@ async function seedCostingIfEmpty(force) {
         const { data: items, error: e2 } = await sb.from('costing_items').select('*').eq('scenario_id', costingScenario.id).order('sort_order');
         if (e2) throw e2;
         costingItems = items || [];
-        if (!costingItems.length) {
-          await insertSeedItems(costingScenario.id);
-        }
+        if (!costingItems.length) await insertSeedItems(costingScenario.id);
         return;
       }
       if (force && costingScenario) {
@@ -4185,7 +4403,6 @@ async function seedCostingIfEmpty(force) {
       return;
     }
 
-    // local fallback
     if (!force) {
       const s = localStorage.getItem('efone-costing-scenario');
       const i = localStorage.getItem('efone-costing-items');
@@ -4223,8 +4440,7 @@ async function loadCosting(forceReload) {
     setCostStatus(supabaseReady ? 'Synced · Supabase' : 'Local only (run supabase_costing.sql)', supabaseReady ? '#0891b2' : '#d97706');
   } catch (err) {
     console.error(err);
-    setCostStatus('Costing DB missing — run supabase_costing.sql (using local fallback)', '#d97706');
-    // local fallback on schema missing
+    setCostStatus('Costing DB missing — using local fallback (run supabase_costing.sql)', '#d97706');
     if (!costingScenario) {
       costingScenario = { id: localId(), name: 'Base Case', is_active: true, assumptions: { ...COST_DEFAULT_ASSUMPTIONS } };
       costingItems = defaultSeedItems().map((r, idx) => ({ ...r, id: localId(), scenario_id: costingScenario.id }));
@@ -4234,7 +4450,6 @@ async function loadCosting(forceReload) {
   }
 }
 
-let costingRtBound = false;
 function subscribeCostingRealtime() {
   if (!supabaseReady || costingRtBound) return;
   costingRtBound = true;
@@ -4254,16 +4469,16 @@ function subscribeCostingRealtime() {
     .subscribe();
 }
 
-document.getElementById('addProductBtn')?.addEventListener('click', () => addCostItem('product'));
 document.getElementById('addFixedBtn')?.addEventListener('click', () => addCostItem('fixed'));
 document.getElementById('addVariableBtn')?.addEventListener('click', () => addCostItem('variable'));
+document.getElementById('addPlanBtn')?.addEventListener('click', () => addCostItem('plan'));
+document.getElementById('addAddonBtn')?.addEventListener('click', () => addCostItem('addon'));
 document.getElementById('costRecalcBtn')?.addEventListener('click', () => { renderCosting(); setCostStatus('Recalculated', '#0891b2'); });
 document.getElementById('costSeedBtn')?.addEventListener('click', async () => {
-  if (!confirm('Reset costing sheet to seed defaults? This replaces current rows.')) return;
+  if (!confirm('Reset costing sheet to Personal seed defaults? This replaces current rows.')) return;
   setCostStatus('Resetting…', '#dc2626');
   try {
     await seedCostingIfEmpty(true);
-    // if force path didn't reload items from empty scenario creation:
     if (supabaseReady && costingScenario) {
       const { data } = await sb.from('costing_items').select('*').eq('scenario_id', costingScenario.id).order('sort_order');
       costingItems = data || costingItems;
@@ -4274,7 +4489,7 @@ document.getElementById('costSeedBtn')?.addEventListener('click', async () => {
     setCostStatus('Reset to seed', '#0891b2');
   } catch (e) {
     console.error(e);
-    setCostStatus('Reset failed', '#dc2626');
+    setCostStatus('Reset failed — run updated supabase_costing.sql', '#dc2626');
   }
 });
 
