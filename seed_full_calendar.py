@@ -60,50 +60,569 @@ BLOGS = [
     ("Cheap US Canada Phone Number App — Plans from $3.99", "cheap us canada phone number app", "all"),
 ]
 
-CAROUSELS = [
-    ("How to get a US number from Pakistan", "how to get a USA phone number in Pakistan", 7),
-    ("5 reasons freelancers need a US number", "us number for freelancers", 6),
-    ("Call US clients with a local-looking number", "call us clients from pakistan", 6),
-    ("Real US/Canada number from $3.99", "Get a real US or Canada number from $3.99", 6),
-    ("Setup your number in 3 minutes", "how to get us phone number without sim", 6),
-    ("Second line for work, keep personal private", "second line for work", 6),
-    ("US number for Upwork and Fiverr clients", "phone number for upwork clients", 7),
-    ("Unlimited US/CA calling add-on $9.99", "unlimited us canada calling", 6),
-    ("US number for freelancers in India", "best app to get a US number in India", 6),
-    ("Canada number for freelance work", "canada virtual phone number", 6),
-    ("US number Bangladesh — start calling clients", "us phone number bangladesh", 6),
-    ("Value stack: number + calls + no contract", "real us phone number", 7),
+CAROUSEL_DATA = [
+    {  # W1
+        "topic": "How to get a US number from Pakistan",
+        "kw": "how to get a USA phone number in Pakistan",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: Get a US Number From Pakistan\nSub: No SIM · No US address · From $3.99/mo",
+            "Page 2\nDownload eFone.app (Official) on iPhone or Android",
+            "Page 3\nCreate account → choose US or Canada (+1) number",
+            "Page 4\nVerify email — your line is active in minutes",
+            "Page 5\nReceive SMS & OTP codes on your US/Canada number",
+            "Page 6 (Proof)\nCall US clients with +1 caller ID · Unlimited US/CA from $9.99",
+            "Page 7 (CTA)\nStart from $3.99/mo · eFone.app · Install now",
+        ],
+        "caption": """Still using your personal PK number for Upwork clients?
+
+Get a real US or Canada +1 line from $3.99/mo — no SIM, no US address.
+
+Save this 7-step carousel ↓
+1) Install eFone.app
+2) Pick US or Canada
+3) Receive OTP/SMS on your line
+4) Call clients — they see +1
+
+Unlimited US/CA calling add-on from $9.99.
+Share with a freelancer in Pakistan 🇵🇰
+
+#USNumberPakistan #VirtualNumber #UpworkPakistan #FreelancerPakistan #SecondNumber #eFone""",
+    },
+    {  # W2
+        "topic": "5 reasons freelancers need a US number",
+        "kw": "us number for freelancers",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: 5 Reasons Freelancers Need a US Number\nSub: Upwork · Fiverr · Remote client work",
+            "Page 2\n#1 — US clients answer +1, not +92/+91/+880",
+            "Page 3\n#2 — Receive OTP & SMS verification on your line",
+            "Page 4\n#3 — Separate work calls from personal WhatsApp",
+            "Page 5\n#4 — Professional caller ID on Zoom & phone",
+            "Page 6 (CTA)\n#5 — From $3.99/mo · No contract · eFone.app",
+        ],
+        "caption": """5 reasons every freelancer needs a US number 👇
+
+Clients trust a +1. You get OTP on the same line. Personal number stays private.
+
+US/Canada number from $3.99/mo.
+Unlimited US/CA calling from $9.99.
+
+Save & send to your freelancer group.
+#Freelancer #USNumber #Upwork #Fiverr #RemoteWork #eFone""",
+    },
+    {  # W3
+        "topic": "Call US clients with a local-looking number",
+        "kw": "call us clients from pakistan",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: US Clients Ignore Unknown Numbers\nSub: Fix it with a real +1 line",
+            "Page 2\nYour PK/IN/BD code → low answer rate on cold calls",
+            "Page 3\nA US or Canada number → clients pick up faster",
+            "Page 4\nHD calls over Wi‑Fi — call from home or co-working",
+            "Page 5 (Proof)\nUnlimited US/CA calling add-on from $9.99/mo",
+            "Page 6 (CTA)\nGet +1 from $3.99 · eFone.app Official",
+        ],
+        "caption": """Calling US clients from Pakistan?
+
+They see your local number and skip.
+
+Switch to a real +1 caller ID from $3.99/mo.
+Add unlimited US/Canada calling from $9.99.
+
+Link in bio → eFone.app
+#CallUSClients #USNumber #FreelancerPakistan #VoIP #eFone""",
+    },
+    {  # W4
+        "topic": "Real US/Canada number from $3.99",
+        "kw": "Get a real US or Canada number from $3.99",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: Real US/Canada Number\nSub: From $3.99/mo — not a fake app line",
+            "Page 2\nDedicated +1 for calls, SMS & voicemail",
+            "Page 3\nReceive OTP verification on your number",
+            "Page 4\nFree eFone-to-eFone calls worldwide",
+            "Page 5 (Proof)\nUnlimited US/CA calling add-on $9.99 · Cancel anytime",
+            "Page 6 (CTA)\nGet your number · eFone.app · Install now",
+        ],
+        "caption": """Real US or Canada number — from $3.99/mo.
+
+✓ Calls + SMS + OTP
+✓ Visual voicemail
+✓ No SIM required
+✓ Unlimited US/CA calling from $9.99
+
+Official app: eFone.app
+#VirtualNumber #USNumber #CanadaNumber #eFone""",
+    },
+    {  # W5
+        "topic": "Setup your number in 3 minutes",
+        "kw": "how to get us phone number without sim",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: US Number in 3 Minutes\nSub: No SIM · No US address needed",
+            "Page 2\nStep 1 — Install eFone.app & sign up",
+            "Page 3\nStep 2 — Select US or Canada number plan",
+            "Page 4\nStep 3 — Start calling & receiving SMS/OTP",
+            "Page 5 (Proof)\nWorks on Wi‑Fi from PK, India, Bangladesh",
+            "Page 6 (CTA)\nFrom $3.99/mo · eFone.app Official",
+        ],
+        "caption": """3-minute setup — US or Canada number, no SIM.
+
+1. Install eFone.app
+2. Pick your +1 line ($3.99/mo)
+3. Call & receive OTP instantly
+
+Save for later setup 📌
+#SecondPhoneNumber #NoSIM #USNumber #eFone""",
+    },
+    {  # W6
+        "topic": "Second line for work, keep personal private",
+        "kw": "second line for work",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: Second Line for Work\nSub: Keep personal number private",
+            "Page 2\nStop giving clients your personal WhatsApp number",
+            "Page 3\nDedicated US/Canada line for Upwork & Fiverr",
+            "Page 4\nVoicemail & SMS stay on work line only",
+            "Page 5 (Proof)\nFrom $3.99/mo · No second phone needed",
+            "Page 6 (CTA)\nGet work line · eFone.app",
+        ],
+        "caption": """One phone. Two lines. Zero drama.
+
+Work: US/Canada +1 on eFone
+Personal: stays personal
+
+From $3.99/mo. No contract.
+#SecondLine #WorkLife #Freelancer #eFone""",
+    },
+    {  # W7
+        "topic": "US number for Upwork and Fiverr clients",
+        "kw": "phone number for upwork clients",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: Upwork & Fiverr Need a US Line\nSub: Calls + OTP on one number",
+            "Page 2\nVerify platforms with SMS on your +1",
+            "Page 3\nCall clients — professional US/Canada caller ID",
+            "Page 4\nKeep gig work separate from family calls",
+            "Page 5\nFree eFone-to-eFone when both users have app",
+            "Page 6 (Proof)\nNumber from $3.99 · Unlimited US/CA from $9.99",
+            "Page 7 (CTA)\nStart on eFone.app · Install now",
+        ],
+        "caption": """Upwork or Fiverr freelancer?
+
+You need a US/Canada number for:
+→ OTP / SMS verification
+→ Client calls with +1 caller ID
+→ Privacy from personal number
+
+From $3.99/mo on eFone.app (Official)
+#Upwork #Fiverr #USNumber #Freelancer #eFone""",
+    },
+    {  # W8
+        "topic": "Unlimited US/CA calling add-on $9.99",
+        "kw": "unlimited us canada calling",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: Unlimited US & Canada Calling\nSub: Add-on from $9.99/mo",
+            "Page 2\nBase: US/Canada number from $3.99/mo",
+            "Page 3\nAdd-on: call US & Canada as much as you need",
+            "Page 4\nPerfect for daily client calls & follow-ups",
+            "Page 5 (Proof)\nHD over Wi‑Fi · No per-minute surprise bills",
+            "Page 6 (CTA)\nGet number first · eFone.app",
+        ],
+        "caption": """Already have your eFone number?
+
+Add unlimited US & Canada calling from $9.99/mo.
+
+No credit packs. No confusion.
+Number from $3.99 + calling add-on $9.99.
+
+eFone.app — Official
+#UnlimitedCalling #USNumber #CanadaNumber #eFone""",
+    },
+    {  # W9
+        "topic": "US number for freelancers in India",
+        "kw": "best app to get a US number in India",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: US Number for India Freelancers\nSub: Upwork · Remote US clients",
+            "Page 2\nGet +1 from India — no US visa needed",
+            "Page 3\nReceive OTP & client SMS on US/Canada line",
+            "Page 4\nCall US clients with local-looking caller ID",
+            "Page 5 (Proof)\nFrom $3.99/mo · Works on Wi‑Fi/data",
+            "Page 6 (CTA)\nInstall eFone.app · Official",
+        ],
+        "caption": """Freelancers in India 🇮🇳 — US clients want a +1.
+
+Get US or Canada number from $3.99/mo.
+Unlimited US/CA calling from $9.99.
+
+No SIM. Setup in minutes.
+#IndiaFreelancer #USNumber #UpworkIndia #eFone""",
+    },
+    {  # W10
+        "topic": "Canada number for freelance work",
+        "kw": "canada virtual phone number",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: Need a Canada Number?\nSub: For freelance & remote work",
+            "Page 2\nReal +1 Canada line — calls, SMS, OTP",
+            "Page 3\nGreat for Toronto/Vancouver remote clients",
+            "Page 4\nSame app: US or Canada — you choose",
+            "Page 5 (Proof)\nFrom $3.99/mo · Unlimited CA/US from $9.99",
+            "Page 6 (CTA)\nGet Canada number · eFone.app",
+        ],
+        "caption": """Working with Canadian clients?
+
+Get a Canada virtual number from $3.99/mo.
+Calls, SMS, OTP — one app.
+
+Unlimited US/Canada calling add-on $9.99.
+#CanadaNumber #Freelancer #RemoteWork #eFone""",
+    },
+    {  # W11
+        "topic": "US number Bangladesh — start calling clients",
+        "kw": "us phone number bangladesh",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: Bangladesh → US Client Calls\nSub: Real +1 from Dhaka or anywhere",
+            "Page 2\nNo US address · No SIM card required",
+            "Page 3\nReceive verification SMS on your US line",
+            "Page 4\nCall US/Canada clients with trusted caller ID",
+            "Page 5 (Proof)\nFrom $3.99/mo · Wi‑Fi calling HD quality",
+            "Page 6 (CTA)\nStart today · eFone.app Official",
+        ],
+        "caption": """Freelancers in Bangladesh 🇧🇩
+
+Get a US or Canada number from $3.99/mo.
+Call clients. Receive OTP. Keep personal number private.
+
+eFone.app — link in bio
+#BangladeshFreelancer #USNumber #RemoteWork #eFone""",
+    },
+    {  # W12
+        "topic": "Value stack: number + calls + no contract",
+        "kw": "real us phone number",
+        "slides": [
+            "Page 1 (Hook)\nHeadline: Everything in One App\nSub: eFone Personal — simple pricing",
+            "Page 2\nUS/Canada number — from $3.99/mo",
+            "Page 3\nCalls · SMS · OTP · Visual voicemail",
+            "Page 4\nUnlimited US/CA calling — from $9.99/mo add-on",
+            "Page 5\nFree eFone-to-eFone calls worldwide",
+            "Page 6 (Proof)\nNo contract · Cancel anytime · eFone.app Official",
+            "Page 7 (CTA)\nGet started from $3.99 · Install now",
+        ],
+        "caption": """Month 3 recap — what you get with eFone Personal:
+
+📞 US/Canada number from $3.99
+📱 SMS + OTP on your line
+🌍 Unlimited US/CA calling from $9.99
+🆓 Free eFone-to-eFone calls
+
+No contract. Official: eFone.app
+#VirtualNumber #Freelancer #USNumber #eFone""",
+    },
 ]
 
-POSTS = [
-    ("Pricing: from $3.99 + Unlimited calling $9.99", "unlimited us canada calling"),
-    ("No SIM. No US address. Number in minutes.", "how to get us phone number without sim"),
-    ("US clients answer when they see a +1 number", "US number for client calls"),
-    ("Keep personal number private — second line for work", "second line for work"),
-    ("Freelancers in PK: get a USA number for client calls", "how to get a USA phone number in Pakistan"),
-    ("India freelancers: US number for Upwork clients", "how to get a US phone number from India"),
-    ("Bangladesh: USA number for freelancing", "how to get a USA number in Bangladesh"),
-    ("Wifi + US number = call clients from anywhere", "wifi calling us number"),
-    ("What is a virtual US phone number?", "virtual us phone number"),
-    ("Second phone number app — what to look for", "second phone number app"),
-    ("LLC abroad? You still need a US contact number", "us phone number for llc"),
-    ("Month wrap: install eFone.app Official", "virtual phone number app"),
+POST_DATA = [
+    {  # W1
+        "topic": "Pricing: from $3.99 + Unlimited calling $9.99",
+        "kw": "unlimited us canada calling",
+        "image": "Line 1: Simple pricing. No surprises.\nLine 2: US/Canada number from $3.99/mo\nLine 3: Unlimited US/CA calling from $9.99/mo\nFooter: eFone.app · Official",
+        "caption": """Transparent pricing — no credit packs.
+
+US/Canada number: from $3.99/mo
+Unlimited US/CA calling add-on: from $9.99/mo
+
+Install eFone.app · link in bio
+#USNumber #Pricing #Freelancer #eFone""",
+    },
+    {  # W2
+        "topic": "No SIM. No US address. Number in minutes.",
+        "kw": "how to get us phone number without sim",
+        "image": "Line 1: No SIM card needed\nLine 2: No US or Canada address\nLine 3: Your +1 line in minutes\nFooter: From $3.99/mo · eFone.app",
+        "caption": """You don't need to move abroad for a US number.
+
+No SIM. No US address.
+Pick US or Canada → start calling from $3.99/mo.
+
+#VirtualNumber #NoSIM #USNumber #eFone""",
+    },
+    {  # W3
+        "topic": "US clients answer when they see a +1 number",
+        "kw": "US number for client calls",
+        "image": "Line 1: +1 caller ID = higher answer rate\nLine 2: Call from PK / IN / BD\nLine 3: Clients see a US or Canada number\nFooter: eFone.app",
+        "caption": """Cold call from a local code? Ignored.
+
+Call from a real +1? Answered.
+
+Get your US/Canada line from $3.99/mo.
+#ClientCalls #USNumber #Freelancer #eFone""",
+    },
+    {  # W4
+        "topic": "Keep personal number private — second line for work",
+        "kw": "second line for work",
+        "image": "Line 1: Work line ≠ Personal line\nLine 2: US/Canada number for clients\nLine 3: WhatsApp stays personal\nFooter: From $3.99 · eFone.app",
+        "caption": """Stop mixing client calls with family WhatsApp.
+
+Second line for work — from $3.99/mo.
+Keep your personal number private.
+
+#SecondLine #Freelancer #Privacy #eFone""",
+    },
+    {  # W5
+        "topic": "Freelancers in PK: get a USA number for client calls",
+        "kw": "how to get a USA phone number in Pakistan",
+        "image": "Line 1: Pakistan freelancers 🇵🇰\nLine 2: Get a USA +1 for client work\nLine 3: From $3.99/mo · No SIM\nFooter: eFone.app Official",
+        "caption": """Pakistani freelancer? US clients expect a +1.
+
+Get yours from $3.99/mo on eFone.app.
+Unlimited US/CA calling from $9.99.
+
+#FreelancerPakistan #USNumber #Upwork #eFone""",
+    },
+    {  # W6
+        "topic": "India freelancers: US number for Upwork clients",
+        "kw": "how to get a US phone number from India",
+        "image": "Line 1: India freelancers 🇮🇳\nLine 2: US number for Upwork & calls\nLine 3: OTP + SMS on your +1 line\nFooter: From $3.99 · eFone.app",
+        "caption": """India-based Upwork freelancer?
+
+US/Canada number from $3.99/mo.
+Receive OTP. Call clients with +1 caller ID.
+
+#IndiaFreelancer #Upwork #USNumber #eFone""",
+    },
+    {  # W7
+        "topic": "Bangladesh: USA number for freelancing",
+        "kw": "how to get a USA number in Bangladesh",
+        "image": "Line 1: Bangladesh freelancers 🇧🇩\nLine 2: USA/Canada number for gigs\nLine 3: Wi‑Fi calling · From $3.99\nFooter: eFone.app",
+        "caption": """Freelancing from Bangladesh?
+
+Get a US or Canada number from $3.99/mo.
+Call international clients professionally.
+
+#BangladeshFreelancer #USNumber #eFone""",
+    },
+    {  # W8
+        "topic": "Wifi + US number = call clients from anywhere",
+        "kw": "wifi calling us number",
+        "image": "Line 1: HD calls over Wi‑Fi\nLine 2: US/Canada number on your phone\nLine 3: Home · café · co-working\nFooter: eFone.app · From $3.99",
+        "caption": """Good Wi‑Fi + eFone = client calls anywhere.
+
+No SIM swap. Real +1 line from $3.99/mo.
+Unlimited US/CA calling from $9.99.
+
+#WiFiCalling #USNumber #RemoteWork #eFone""",
+    },
+    {  # W9
+        "topic": "What is a virtual US phone number?",
+        "kw": "virtual us phone number",
+        "image": "Line 1: Virtual ≠ Fake\nLine 2: Real +1 for calls, SMS, OTP\nLine 3: Runs in an app — no SIM\nFooter: eFone.app · $3.99/mo",
+        "caption": """Virtual US number = real +1 line in an app.
+
+Use it for client calls, SMS, and OTP verification.
+From $3.99/mo on eFone.app.
+
+#VirtualNumber #USPhoneNumber #eFone""",
+    },
+    {  # W10
+        "topic": "Second phone number app — what to look for",
+        "kw": "second phone number app",
+        "image": "Line 1: Checklist for freelancers\nLine 2: ✓ Real US/CA number\nLine 3: ✓ OTP/SMS · ✓ No contract\nFooter: eFone.app Official",
+        "caption": """Picking a second number app? Look for:
+
+✓ Real US/Canada +1
+✓ OTP & SMS receive
+✓ Clear pricing ($3.99 / $9.99)
+✓ No competitor lock-in
+
+eFone.app — Official
+#SecondPhoneNumber #App #Freelancer #eFone""",
+    },
+    {  # W11
+        "topic": "LLC abroad? You still need a US contact number",
+        "kw": "us phone number for llc",
+        "image": "Line 1: LLC in the US?\nLine 2: You still need a +1 contact line\nLine 3: Banks, clients, vendors call this\nFooter: From $3.99 · eFone.app",
+        "caption": """US LLC from abroad?
+
+You need a reliable US contact number for banks, vendors, and clients.
+
+From $3.99/mo · eFone.app
+#LLC #USNumber #Entrepreneur #eFone""",
+    },
+    {  # W12
+        "topic": "Month wrap: install eFone.app Official",
+        "kw": "virtual phone number app",
+        "image": "Line 1: 3 months of freelancer tips\nLine 2: Ready for your US/Canada line?\nLine 3: From $3.99/mo · Install now\nFooter: eFone.app · Official app",
+        "caption": """3-month content wrap 🎯
+
+If you saved our tips — time to get your number.
+
+US/Canada from $3.99/mo.
+Unlimited US/CA calling from $9.99.
+
+Official app only: eFone.app
+#USNumber #Freelancer #eFone""",
+    },
 ]
 
-REELS = [
-    ("How to buy USA/Canada number from Pakistan", "how to buy a Canada/USA number from Pakistan", 45),
-    ("Get your US number in 3 minutes", "second phone number app", 40),
-    ("Call a US client from Pakistan (live demo)", "call us clients from pakistan", 50),
-    ("Unlimited US/CA calling add-on $9.99", "unlimited us canada calling", 35),
-    ("SMS + voicemail on your US number", "receive sms usa", 40),
-    ("Second line for freelancers", "freelancer phone number", 35),
-    ("Canada number for freelance work", "canada virtual phone number", 40),
-    ("Full eFone app walkthrough", "virtual phone number app", 60),
-    ("US number India — setup on phone", "best app to get a US number in India", 45),
-    ("Bangladesh freelancer gets USA number", "how to get a USA number in Bangladesh", 45),
-    ("No SIM needed — US number abroad", "how to get us phone number without sim", 35),
-    ("Why freelancers need a +1 number", "us number for freelancers", 40),
+REEL_DATA = [
+    {  # W1
+        "topic": "How to buy USA/Canada number from Pakistan",
+        "kw": "how to buy a Canada/USA number from Pakistan",
+        "seconds": 45,
+        "hook": "Pakistani freelancer? Here's how to get a US number in under 3 minutes.",
+        "problem": "Clients don't pick up when they see a +92 number.",
+        "demo": "Screen-record: App Store → eFone → sign up → pick US number → show dialer with +1.",
+        "on_screen": ["US number from Pakistan?", "Install eFone.app", "Pick US or Canada", "From $3.99/mo", "eFone.app Official"],
+        "caption": """How to buy a USA/Canada number from Pakistan (45s walkthrough)
+
+From $3.99/mo · No SIM · eFone.app Official
+#USNumberPakistan #Reels #Freelancer #eFone""",
+    },
+    {  # W2
+        "topic": "Get your US number in 3 minutes",
+        "kw": "second phone number app",
+        "seconds": 40,
+        "hook": "3 minutes. One app. Real US number.",
+        "problem": "Still using personal WhatsApp for Upwork clients?",
+        "demo": "Fast cuts: install → account → number selection → first test call.",
+        "on_screen": ["3 min setup", "No SIM needed", "US/Canada +1", "$3.99/mo", "Link in bio"],
+        "caption": """US number in 3 minutes — screen demo.
+
+eFone.app · From $3.99/mo
+#SecondPhoneNumber #USNumber #Reels #eFone""",
+    },
+    {  # W3
+        "topic": "Call a US client from Pakistan (live demo)",
+        "kw": "call us clients from pakistan",
+        "seconds": 50,
+        "hook": "Watch me call a US client from Lahore — they see +1.",
+        "problem": "Local caller ID kills your answer rate.",
+        "demo": "Place real or staged call; show outgoing +1 on screen; mention Wi‑Fi.",
+        "on_screen": ["Calling from PK", "Client sees +1", "HD Wi‑Fi call", "Unlimited from $9.99", "eFone.app"],
+        "caption": """Live demo: calling a US client from Pakistan with eFone.
+
+Number from $3.99 · Unlimited US/CA from $9.99
+#CallUSClients #FreelancerPakistan #eFone""",
+    },
+    {  # W4
+        "topic": "Unlimited US/CA calling add-on $9.99",
+        "kw": "unlimited us canada calling",
+        "seconds": 35,
+        "hook": "Call the US & Canada unlimited — $9.99 add-on.",
+        "problem": "Tired of per-minute credits?",
+        "demo": "Show pricing screen: $3.99 number + $9.99 unlimited add-on.",
+        "on_screen": ["Number $3.99", "Unlimited $9.99", "No surprise bills", "eFone Personal", "Official app"],
+        "caption": """Unlimited US & Canada calling add-on explained in 35s.
+
+eFone.app — Official
+#UnlimitedCalling #USNumber #eFone""",
+    },
+    {  # W5
+        "topic": "SMS + voicemail on your US number",
+        "kw": "receive sms usa",
+        "seconds": 40,
+        "hook": "Your US number can receive SMS & OTP — here's proof.",
+        "problem": "Platforms send verification codes — you need a real inbox.",
+        "demo": "Show incoming SMS/OTP notification on US line + voicemail screen.",
+        "on_screen": ["Receive SMS", "OTP verify", "Visual voicemail", "One US/CA line", "eFone.app"],
+        "caption": """SMS + OTP + voicemail on your US/Canada number.
+
+From $3.99/mo · eFone.app
+#OTP #SMS #USNumber #eFone""",
+    },
+    {  # W6
+        "topic": "Second line for freelancers",
+        "kw": "freelancer phone number",
+        "seconds": 35,
+        "hook": "Freelancers: stop giving clients your personal number.",
+        "problem": "One number for everything = no boundaries.",
+        "demo": "Split screen: personal phone vs eFone work line with +1.",
+        "on_screen": ["Work line", "Personal stays private", "From $3.99", "Upwork · Fiverr", "eFone.app"],
+        "caption": """Second line for freelancers — 35s.
+
+US/Canada from $3.99/mo
+#Freelancer #SecondLine #eFone""",
+    },
+    {  # W7
+        "topic": "Canada number for freelance work",
+        "kw": "canada virtual phone number",
+        "seconds": 40,
+        "hook": "Need a Canada number for freelance clients?",
+        "problem": "Canadian clients want a local +1 — not your personal cell.",
+        "demo": "Select Canada in app → show number → sample outbound call.",
+        "on_screen": ["Canada +1", "Freelance ready", "SMS & calls", "$3.99/mo", "eFone.app"],
+        "caption": """Canada virtual number for freelancers — setup demo.
+
+eFone.app Official
+#CanadaNumber #Freelancer #eFone""",
+    },
+    {  # W8
+        "topic": "Full eFone app walkthrough",
+        "kw": "virtual phone number app",
+        "seconds": 60,
+        "hook": "Full eFone Personal walkthrough in 60 seconds.",
+        "problem": "Too many apps — here's one for number + calls + SMS.",
+        "demo": "Complete tour: home → dialer → messages → voicemail → settings → pricing.",
+        "on_screen": ["eFone tour", "Calls", "SMS/OTP", "Voicemail", "From $3.99", "eFone.app"],
+        "caption": """60s full app walkthrough — eFone Personal.
+
+Official: eFone.app
+#AppDemo #VirtualNumber #eFone""",
+    },
+    {  # W9
+        "topic": "US number India — setup on phone",
+        "kw": "best app to get a US number in India",
+        "seconds": 45,
+        "hook": "India freelancer — get a US number on your phone now.",
+        "problem": "US clients expect +1 on calls and contracts.",
+        "demo": "Install from Play/App Store in India → pick US → test SMS receive.",
+        "on_screen": ["India → US number", "Upwork ready", "OTP on +1", "$3.99/mo", "eFone.app"],
+        "caption": """US number setup for India freelancers (45s).
+
+eFone.app · Official
+#IndiaFreelancer #USNumber #eFone""",
+    },
+    {  # W10
+        "topic": "Bangladesh freelancer gets USA number",
+        "kw": "how to get a USA number in Bangladesh",
+        "seconds": 45,
+        "hook": "Bangladesh → USA number in minutes. No SIM.",
+        "problem": "International clients want a US line, not personal BD number.",
+        "demo": "BD context hook → app signup → US number active → first call.",
+        "on_screen": ["BD freelancer", "USA +1 line", "Wi‑Fi calls", "From $3.99", "eFone.app"],
+        "caption": """Bangladesh freelancer gets a USA number — walkthrough.
+
+eFone.app Official
+#BangladeshFreelancer #USNumber #eFone""",
+    },
+    {  # W11
+        "topic": "No SIM needed — US number abroad",
+        "kw": "how to get us phone number without sim",
+        "seconds": 35,
+        "hook": "No SIM. No US address. Still get a +1.",
+        "problem": "People think you need a physical SIM in America.",
+        "demo": "Show app-only setup; emphasize Wi‑Fi/data calling.",
+        "on_screen": ["No SIM", "No US address", "Real +1", "$3.99/mo", "eFone.app"],
+        "caption": """US number abroad without a SIM — 35s.
+
+eFone.app
+#NoSIM #VirtualNumber #eFone""",
+    },
+    {  # W12
+        "topic": "Why freelancers need a +1 number",
+        "kw": "us number for freelancers",
+        "seconds": 40,
+        "hook": "If you freelance for US clients — you need this.",
+        "problem": "Trust, OTP, and answer rate all suffer without +1.",
+        "demo": "Talking head + b-roll: Upwork logo area (no trademark abuse) → app → +1 call.",
+        "on_screen": ["Freelancers need +1", "OTP + calls", "From $3.99", "Free eFone-to-eFone", "Install now"],
+        "caption": """Why freelancers need a +1 number — 40s recap.
+
+Month 3 CTA: eFone.app · From $3.99/mo
+#Freelancer #USNumber #eFone""",
+    },
 ]
+
+MARKETER_OPS = {
+    1: "GUIDE — Week 1\n1. Join these 5 Facebook groups (search & request join):\n   · Upwork Pakistan Freelancers\n   · Fiverr Sellers Pakistan\n   · Remote Work Pakistan\n   · Freelancers India (US clients)\n   · Bangladesh Freelancers Community\n2. Read group rules — no spam links on day 1.\n3. Introduce yourself as eFone team sharing US-number tips (value first).\n4. Track group names + join date in sheet.",
+    4: "GUIDE — Week 4\n1. Pick top 3 Month 1 Reels by views/saves.\n2. Upload same files to TikTok + YouTube Shorts within 24h.\n3. Use identical caption; adjust hashtags per platform.\n4. Pin comment: Official app eFone.app · from $3.99/mo.",
+    5: "GUIDE — Week 5\n1. Export analytics: best hook, best geo, best CTA from Month 1 Reels.\n2. Brief designer on winning visual style for Month 2.\n3. Draft Meta ad angles (3 variants): PK freelancer / OTP use case / $3.99 price.\n4. Do NOT launch ads until /personal + pricing pages live.",
+    8: "GUIDE — Week 8\n1. Spreadsheet: each Week 1–8 post — reach, saves, link clicks.\n2. Mark WIN / KILL for formats.\n3. Double down: top carousel + top reel topic for Month 3.\n4. Share 1-page summary with writer + designer.",
+    9: "GUIDE — Week 9\n1. Clone winning Reel format (hook structure + pacing) for Weeks 9–12.\n2. Schedule 3 Reels/week minimum.\n3. Test one Urdu/English mix hook for PK audience.\n4. CTA always: eFone.app Official · $3.99.",
+    12: "GUIDE — Week 12\n1. Export Keyword Bank — which phrases have content live.\n2. Review App Store / Play Store rank movement (manual search).\n3. List top 5 blogs + top 3 Reels — propose Month 4 repeat.\n4. Present 3-month ROI: installs, link clicks, reviews gained.",
+}
 
 SEO_BACKLINKS = [
     (1, "Submit eFone to Product Hunt (Personal angle)", "high"),
@@ -124,7 +643,7 @@ FOUNDATION = [
     ("seo_dev", "ASO: App Store + Play Store metadata", "seo", "critical", 1,
      "GUIDE\n1. App Store Connect → title ≤30: eFone: US & Canada Number\n2. Subtitle ≤30: Call, SMS & OTP Verify (no price in subtitle)\n3. Keyword field (97 chars, no competitor brands, no title/subtitle repeats):\n   virtual,second,2nd,sms,otp,verify,receive,wifi,voip,upwork,fiverr,client,pakistan,india,bangladesh\n4. Paste full long description from Audit → App Store ASO Pack.\n5. Promo text ($3.99) + mention free eFone-to-eFone + OTP in description + SS4.\nCTA: Submit for review after screenshots."),
     ("seo_dev", "ASO: Upload 5 iPhone screenshots (Hero → Setup)", "design", "critical", 1,
-     "GUIDE — 5 screens\n1. Hero: Get a real US or Canada number\n2. Price: from $3.99\n3. Use case: Call US clients\n4. Features: Calls / SMS / Voicemail\n5. Setup in under 3 minutes\nAvoid: group call, Business tier pricing, enterprise features."),
+     "GUIDE — 5 screens\n1. Hero: Get a real US or Canada number\n2. Price: from $3.99\n3. Use case: Call US clients\n4. Features: Calls / SMS / OTP / Voicemail\n5. Setup in under 3 minutes\nAvoid: group call, Business tier pricing, enterprise features."),
     ("seo_dev", "Fix /personal page: $3.99 framing + strong CTA", "dev", "critical", 1,
      "GUIDE\nAbove the fold: Personal value prop + from $3.99.\nAdd FAQ (LLMO questions).\nCTA: Get your number → install / signup.\nNo Business homepage messaging."),
     ("seo_dev", "Publish pricing page (Personal + add-ons)", "dev", "critical", 1,
@@ -152,103 +671,70 @@ def blog_guide(title, kw, geo):
 7. After publish: add URL to Keyword Bank notes for that SEO phrase."""
 
 
-def carousel_guide(topic, kw, pages):
-    slides = []
-    for i in range(1, pages + 1):
-        if i == 1:
-            slides.append(f"Page {i} (Hook): Bold headline about {topic}. Sub: for freelancers in PK/IN/BD.")
-        elif i == pages:
-            slides.append(f"Page {i} (CTA): Get your number from $3.99 · eFone.app Official · Install now")
-        elif i == pages - 1:
-            slides.append(f"Page {i} (Proof/Offer): Unlimited US/CA calling from $9.99 · No SIM · No contract")
-        else:
-            slides.append(f"Page {i}: One clear benefit or step related to «{topic}». Keep text ≤12 words.")
-    slides_txt = "\n".join(slides)
-    return f"""CAROUSEL GUIDE — {pages} pages
-Keyword: {kw}
-Topic: {topic}
+def carousel_guide(data):
+    slides_txt = "\n".join(data["slides"])
+    return f"""CAROUSEL GUIDE — {len(data["slides"])} pages
+Keyword: {data["kw"]}
+Topic: {data["topic"]}
 
-SLIDES:
+SLIDES (copy text onto each page — designer fills visuals):
 {slides_txt}
 
 DESIGN NOTES:
-- Brand colors; readable on mobile
-- Page 1 = stop scroll; last page = CTA only
-- No competitor logos/names
+- Colors: blue #2563eb + cyan #0891b2 + white · max 6–8 words per headline
+- Page 1 = stop scroll · last page = CTA only · mobile-readable type
+- No competitor logos or brand names
 
-CAPTION (Instagram / Facebook):
-{topic} — for freelancers who need a real US or Canada number.
+CAPTION (Instagram / Facebook — paste as-is):
+{data["caption"]}
 
-From $3.99. Unlimited US/CA calling add-on from $9.99.
-No SIM. No US address. eFone.app is Official.
-
-Save this · Share with a freelancer friend
-#USNumber #VirtualNumber #FreelancerPakistan #Upwork #SecondNumber #eFone
-
-HASHTAGS (mix 8–12): #VirtualNumber #USNumber #CanadaNumber #Freelancer #Upwork #Fiverr #RemoteWork #SecondPhoneNumber"""
+HASHTAGS (add 2–4 from bank if needed): #VirtualNumber #USNumber #Freelancer #eFone"""
 
 
-def post_guide(topic, kw):
-    return f"""STATIC POST — IMAGE CONTENT
-Keyword: {kw}
+def post_guide(data):
+    return f"""STATIC POST — FINAL COPY
+Keyword: {data["kw"]}
 
-IMAGE TEXT (on creative):
-Line 1: {topic}
-Line 2: US/Canada number from $3.99
-Line 3 (small): Unlimited calling add-on from $9.99
-Footer: eFone.app · Official
+IMAGE TEXT (put on creative exactly):
+{data["image"]}
 
-LAYOUT: Full-bleed brand background, product/phone mock if available, high contrast text. No competitor mentions.
+LAYOUT: Full-bleed brand background · phone mock optional · high contrast · logo bottom-right
 
-CAPTION:
-{topic}
-
-If US clients ignore local numbers, get a real +1 line.
-Plans from $3.99. Unlimited US & Canada calling from $9.99.
-
-Link in bio → eFone.app
-
-#USPhoneNumber #VirtualNumber #Freelancer #RemoteWork #eFone"""
+CAPTION (paste as-is):
+{data["caption"]}"""
 
 
-def reel_guide(topic, kw, seconds):
-    # rough beat sheet by seconds
-    beats = max(4, seconds // 8)
-    return f"""REEL / VIDEO GUIDE — {seconds} seconds
-Keyword / search intent: {kw}
-Topic: {topic}
+def reel_guide(data):
+    s = data["seconds"]
+    cards = "\n".join(f"{i}. {t}" for i, t in enumerate(data["on_screen"], 1))
+    return f"""REEL / VIDEO GUIDE — {s} seconds
+Keyword: {data["kw"]}
+Topic: {data["topic"]}
 
-FORMAT: 9:16 vertical · captions on-screen · face or screen-record OK
+HOOK (0–3s — say or show on screen):
+{data["hook"]}
 
-SCRIPT / VOICEOVER (read naturally):
-[0–3s HOOK] Stop losing US clients because of a local number.
-[3–8s PROBLEM] Freelancers in Pakistan, India, and Bangladesh get ignored on calls.
-[8–{seconds-12}s DEMO] Show: open eFone → pick US or Canada number → call/SMS ready.
-[Price beat] From $3.99. Unlimited US/Canada calling add-on from $9.99.
-[{seconds-8}s–{seconds-3}s] No SIM. No US address. Official app: eFone.app
-[LAST 3s CTA] Get your number today. Link in bio.
+PROBLEM (3–8s):
+{data["problem"]}
 
-ON-SCREEN TEXT BEATS (~{beats} cards):
-1. Hook question or pain
-2. «US/Canada number»
-3. «From $3.99»
-4. Demo label
-5. CTA: eFone.app Official
+DEMO / B-ROLL (8–{s - 10}s):
+{data["demo"]}
 
-EDITING GUIDE:
-- Jump cuts every 1.5–2.5s
-- Burned-in captions (large)
-- Soft brand music under VO (−18dB)
-- End card 2s with logo + CTA
-- Export 1080×1920, 30fps
+PRICE BEAT (~{s - 12}s):
+US/Canada number from $3.99/mo · Unlimited US/CA calling add-on from $9.99/mo
 
-CAPTION:
-{topic} ({seconds}s)
+CTA (last 3s):
+eFone.app — Official · Link in bio · Install now
 
-Real US/Canada number for freelancers — from $3.99.
-Unlimited US/CA calling from $9.99.
+ON-SCREEN TEXT CARDS:
+{cards}
 
-#USNumber #VirtualNumber #Freelancer #Reels #eFone"""
+EDITING:
+- 9:16 vertical · 1080×1920 · jump cuts every 1.5–2s
+- Burned-in captions · soft brand music −18dB · 2s end card with logo
+
+CAPTION (paste as-is):
+{data["caption"]}"""
 
 
 def seo_guide(title, week):
@@ -287,37 +773,37 @@ def build_tasks():
                 description=blog_guide(title, kw, geo),
             ))
         # carousel
-        c_topic, c_kw, pages = CAROUSELS[w - 1]
+        c_data = CAROUSEL_DATA[w - 1]
         tasks.append(dict(
             team_role="designer",
-            title=f"Carousel: {c_topic}",
+            title=f"Carousel: {c_data['topic']}",
             task_type="carousel",
             priority="high",
             status="todo",
             week_number=w,
-            description=carousel_guide(c_topic, c_kw, pages),
+            description=carousel_guide(c_data),
         ))
         # post
-        p_topic, p_kw = POSTS[w - 1]
+        p_data = POST_DATA[w - 1]
         tasks.append(dict(
             team_role="designer",
-            title=f"Post: {p_topic}",
+            title=f"Post: {p_data['topic']}",
             task_type="design",
             priority="medium",
             status="todo",
             week_number=w,
-            description=post_guide(p_topic, p_kw),
+            description=post_guide(p_data),
         ))
         # reel
-        r_topic, r_kw, secs = REELS[w - 1]
+        r_data = REEL_DATA[w - 1]
         tasks.append(dict(
             team_role="marketer",
-            title=f"Reel: {r_topic} ({secs}s)",
+            title=f"Reel: {r_data['topic']} ({r_data['seconds']}s)",
             task_type="reel",
             priority="high",
             status="todo",
             week_number=w,
-            description=reel_guide(r_topic, r_kw, secs),
+            description=reel_guide(r_data),
         ))
         # SEO backlink
         bw, btitle, bpri = SEO_BACKLINKS[w - 1]
@@ -347,7 +833,7 @@ def build_tasks():
             priority="medium",
             status="todo",
             week_number=w,
-            description=f"GUIDE\nOperational task for Week {w}.\nAlign all posts with Keyword Bank.\nReport what worked (saves, shares, link clicks).",
+            description=MARKETER_OPS[w],
         ))
 
     return tasks
