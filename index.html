@@ -948,17 +948,20 @@ tbody td b { color: var(--text); font-weight: 700; }
 .empty-col{border:2px dashed var(--border);border-radius:9px;padding:24px 10px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6;}
 .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.44);z-index:9998;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
 .modal-overlay.open{opacity:1;pointer-events:all;}
-.modal{background:var(--surface);border-radius:16px;padding:28px 30px;width:min(420px,95vw);box-shadow:0 24px 80px rgba(0,0,0,.22);transform:translateY(16px);transition:transform .22s;}
+.modal{background:var(--surface);border-radius:16px;padding:28px 30px;width:min(720px,95vw);max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.22);transform:translateY(16px);transition:transform .22s;}
 .modal-overlay.open .modal{transform:translateY(0);}
+.modal textarea#taskDescription{min-height:220px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.5;}
 .modal h2{margin:0 0 22px;font-size:17px;color:var(--text);font-weight:700;}
 .modal label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 5px;}
 .modal label:first-of-type{margin-top:0;}
-.modal input,.modal select{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:13.5px;font-family:inherit;background:var(--bg);color:var(--text);box-sizing:border-box;transition:border-color .15s;}
-.modal input:focus,.modal select:focus{outline:none;border-color:var(--accent);background:var(--surface);}
+.modal input,.modal select,.modal textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:13.5px;font-family:inherit;background:var(--bg);color:var(--text);box-sizing:border-box;transition:border-color .15s;}
+.modal textarea{min-height:220px;resize:vertical;line-height:1.5;font-size:12.5px;white-space:pre-wrap;}
+.modal input:focus,.modal select:focus,.modal textarea:focus{outline:none;border-color:var(--accent);background:var(--surface);}
 .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .modal-grid>div{display:flex;flex-direction:column;}
 .modal-grid label{margin-top:0;}
-.modal-actions{display:flex;gap:10px;margin-top:24px;justify-content:flex-end;}
+.modal-actions{display:flex;gap:10px;margin-top:24px;justify-content:flex-end;position:sticky;bottom:0;background:var(--surface);padding-top:12px;}
+.modal-guide-hint{font-size:12px;color:var(--muted);margin:0 0 8px;line-height:1.45;}
 .btn-modal-save{background:var(--accent);color:#fff;border:none;padding:10px 26px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(14,165,233,.25);transition:all .15s;}
 .btn-modal-save:hover{background:var(--accent-dark);transform:translateY(-1px);}
 .btn-modal-cancel{background:transparent;color:var(--muted);border:1.5px solid var(--border);padding:10px 18px;border-radius:9px;font-size:13.5px;cursor:pointer;transition:all .15s;}
@@ -967,15 +970,16 @@ tbody td b { color: var(--text); font-weight: 700; }
 .cal-pill{padding:7px 16px;border-radius:99px;border:1.5px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;background:var(--surface);color:var(--muted);transition:all .15s;white-space:nowrap;}
 .cal-pill:hover{border-color:var(--accent);color:var(--accent);}
 .cal-pill.active{background:var(--text);border-color:var(--text);color:#fff;}
-.cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.cal-grid{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;}
+.cal-scroll-wrap{overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch;}
 .cal-week-col{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);}
 .cal-week-head{padding:13px 16px;font-size:13px;font-weight:700;color:#fff;}
 .cal-week-head.w1 {background:linear-gradient(135deg,#1e40af,#1d4ed8);}
 .cal-week-head.w2 {background:linear-gradient(135deg,#0891b2,#0891b2);}
 .cal-week-head.w3 {background:linear-gradient(135deg,#0891b2,#15803d);}
 .cal-week-head.w4 {background:linear-gradient(135deg,#16a34a,#0891b2);}
-.cal-week-head.wm2{background:linear-gradient(135deg,#2563eb,#1d4ed8);}
-.cal-week-head.wm3{background:linear-gradient(135deg,#64748b,#475569);}
+.cal-week-head.w5,.cal-week-head.w6,.cal-week-head.w7,.cal-week-head.w8{background:linear-gradient(135deg,#2563eb,#1d4ed8);}
+.cal-week-head.w9,.cal-week-head.w10,.cal-week-head.w11,.cal-week-head.w12{background:linear-gradient(135deg,#64748b,#475569);}
 .cal-week-body{padding:10px;min-height:80px;}
 .cal-task-item{padding:7px 10px;border-radius:7px;margin-bottom:6px;font-size:12px;border-left:3px solid;cursor:pointer;transition:opacity .12s;}
 .cal-task-item:hover{opacity:.8;}
@@ -986,6 +990,20 @@ tbody td b { color: var(--text); font-weight: 700; }
 .ct-title{font-weight:600;color:var(--text);line-height:1.35;}
 .ct-role{font-size:10px;color:var(--muted);margin-top:2px;}
 .cal-empty{color:var(--muted);font-size:12px;text-align:center;padding:16px 0;}
+.recycle-tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap;}
+.recycle-tab{padding:8px 16px;border-radius:99px;border:1.5px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;background:var(--surface);color:var(--muted);}
+.recycle-tab.active{background:var(--text);border-color:var(--text);color:#fff;}
+.recycle-list{display:flex;flex-direction:column;gap:8px;}
+.recycle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);}
+.recycle-row__meta{min-width:0;flex:1;}
+.recycle-row__title{font-size:13.5px;font-weight:600;color:var(--text);line-height:1.35;}
+.recycle-row__sub{font-size:11px;color:var(--muted);margin-top:3px;}
+.recycle-actions{display:flex;gap:8px;flex-shrink:0;}
+.btn-restore{background:#ecfdf5;color:#047857;border:1px solid #86efac;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;}
+.btn-restore:hover{background:#d1fae5;}
+.btn-purge{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;}
+.btn-purge:hover{background:#fee2e2;}
+.recycle-empty{border:2px dashed var(--border);border-radius:10px;padding:28px;text-align:center;color:var(--muted);font-size:13px;}
 /* Screenshots in audit */
 .ss-row{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0 20px;}
 .ss-item{flex:1;min-width:220px;max-width:520px;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(15,23,42,.1);}
@@ -1482,6 +1500,46 @@ body { overflow-x: hidden; }
   .cost-kpi { grid-template-columns:1fr 1fr; }
 }
 
+
+/* -- Keyword Bank -- */
+.kw-toolbar {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:10px; margin-bottom:16px;
+}
+.kw-filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+.kw-filters button {
+  border:1px solid var(--border-soft); background:var(--surface); color:var(--muted);
+  font-size:12px; font-weight:650; padding:7px 12px; border-radius:8px; cursor:pointer;
+}
+.kw-filters button.on { color:var(--brand); border-color:var(--brand-soft); background:var(--brand-bg); }
+.kw-form {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr auto;
+  gap:8px; margin-bottom:16px; align-items:end;
+}
+.kw-form label {
+  display:block; font-size:10.5px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.04em; color:var(--muted); margin-bottom:4px;
+}
+.kw-form input, .kw-form select {
+  width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid var(--border);
+  border-radius:8px; font:inherit; background:#fff;
+}
+.kw-count {
+  font-size:12px; font-weight:700; color:var(--muted);
+  padding:6px 10px; border-radius:8px; background:var(--bg-soft); border:1px solid var(--border-soft);
+}
+.kw-count strong { color:var(--brand-deep); }
+#tbodyKeywords td input, #tbodyKeywords td select {
+  width:100%; box-sizing:border-box; border:1px solid transparent; background:transparent;
+  font:inherit; padding:6px 8px; border-radius:6px;
+}
+#tbodyKeywords td input:focus, #tbodyKeywords td select:focus {
+  outline:none; border-color:var(--brand); background:#fff;
+}
+@media (max-width:900px) {
+  .kw-form { grid-template-columns:1fr 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -1526,6 +1584,7 @@ body { overflow-x: hidden; }
     <a href="#" data-s="costing" title="Costing Calculator"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg><span class="nav-label">Costing Calculator</span></a>
     <a href="#" data-s="journey" title="Customer Journey / Funnel"><svg class="nav-ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Customer Journey / Funnel</span></a>
     <div class="ng" data-n="2"><div class="ng-line"></div><span class="ng-text">2 · Go-to-Market</span><div class="ng-line"></div></div>
+    <a href="#" data-s="keywords" title="Keyword Research"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-label">Keyword Research</span></a>
     <a href="#" data-s="organic" title="Organic Marketing"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="nav-label">Organic Marketing</span></a>
     <a href="#" data-s="paid" title="Paid Marketing"><svg class="nav-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span class="nav-label">Paid Marketing</span></a>
     <a href="#" data-s="budget" title="Budget &amp; Resource Plan"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="nav-label">Budget &amp; Resource Plan</span></a>
@@ -1535,6 +1594,7 @@ body { overflow-x: hidden; }
     <div class="ng" data-n="3"><div class="ng-line"></div><span class="ng-text">3 · Team Board</span><div class="ng-line"></div></div>
     <a href="#" data-s="team-tasks" title="Team Tasks (Kanban)"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="10" rx="1"/></svg><span class="nav-label">Team Tasks (Kanban)</span></a>
     <a href="#" data-s="content-cal" title="Content Calendar"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label">Content Calendar</span></a>
+    <a href="#" data-s="recycle-bin" title="Recycle Bin"><svg class="nav-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span class="nav-label">Recycle Bin</span></a>
     <div class="ng" data-n="4"><div class="ng-line"></div><span class="ng-text">4 · Track</span><div class="ng-line"></div></div>
     <a href="#" data-s="flags" title="Key Findings &amp; Flags"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span class="nav-label">Key Findings &amp; Flags</span></a>
     <a href="#" data-s="checklist" title="Progress Checklist"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="nav-label">Progress Checklist</span></a>
@@ -1574,7 +1634,7 @@ body { overflow-x: hidden; }
   <h1>Current State Audit &amp; Remediation Plan</h1>
   <p class="lead">A platform-by-platform audit of eFone's digital presence, verified against live screenshots captured in July 2026. Each finding is rated by severity and accompanied by a specific, actionable resolution. This document is prepared for internal team review and executive decision-making.</p>
 
-  <div class="audit-alert audit-alert--success" style="margin-bottom:18px;"><strong>Website Verified, July 21, 2026:</strong> efone.app is live with updated branding and correct Personal pricing ($8.50/mo base | $15/mo with US/CA number | $4.50/mo standalone number). This plan focuses on eFone Personal only. Business Phone is not in scope for the current launch. All pricing references in this document match the live Personal tiers.</div>
+  <div class="audit-alert audit-alert--success" style="margin-bottom:18px;"><strong>Campaign pricing locked:</strong> US/Canada number from <b>$3.99/mo</b> · Unlimited US/CA calling add-on from <b>$9.99/mo</b>. This plan is Personal-only. Business Phone / PBX is out of scope. Historical audit notes below may reference older site pricing — always use $3.99 / $9.99 in new content.</div>
 
   <div class="stat-row">
     <div class="stat-card" style="border-top:3px solid #ef4444"><span class="sv" style="color:#ef4444">1 ?</span><span class="sl">App Store, 1 Rating · Screenshot Verified</span></div>
@@ -2018,7 +2078,7 @@ body { overflow-x: hidden; }
 
   <div class="value-prop">
     <p class="value-prop__quote">"A real US or Canada number. No contracts. No hardware."</p>
-    <p class="value-prop__sub">Win freelancers, small businesses, outreach agencies, and US e-commerce / LLC owners across Pakistan, India, and Bangladesh. Dedicated US/CA number from $15/mo (base calling from $8.50/mo). No ads, no VPN tricks, no confusing credit system.</p>
+    <p class="value-prop__sub">Win freelancers, small businesses, outreach agencies, and US e-commerce / LLC owners across Pakistan, India, and Bangladesh. US/Canada number from $3.99/mo · Unlimited US/CA calling add-on from $9.99/mo. No ads, no VPN tricks, no confusing credit system.</p>
   </div>
 
   <p class="block-label">3-Month Targets</p>
@@ -2248,12 +2308,12 @@ body { overflow-x: hidden; }
 
   <div class="hero" style="border-left-color:var(--green);background:linear-gradient(135deg,#fff,#f0fdf4,#fff);">
     <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:8px;">Value Proposition Headline</div>
-    <span style="font-size:20px;color:var(--text);">"A real US or Canada number, from $8.50/mo. No contracts. No hardware."</span>
+    <span style="font-size:20px;color:var(--text);">"A real US or Canada number, from $3.99/mo. No contracts. No hardware."</span>
   </div>
 
   <h2>Supporting pillars</h2>
   <div class="grid2">
-    <div class="pillar-box"><h3>Price</h3><p>Half the cost of 2SIM, cheaper than every paid alternative at every tier. Use "half the cost, same real number", not "cheapest".</p></div>
+    <div class="pillar-box"><h3>Price</h3><p>Clear entry at $3.99 for a real US/Canada number. Unlimited US/CA calling add-on from $9.99. Use "real number, simple pricing", not "cheapest".</p></div>
     <div class="pillar-box"><h3>Simplicity</h3><p>One app, number, calls, SMS, voicemail, international calling. No credit systems, no VPN required.</p></div>
     <div class="pillar-box"><h3>Legitimacy</h3><p>Transparent pricing, real reviews, no ads-supported compromise. No gray-market friction.</p></div>
     <div class="pillar-box"><h3>Purpose-Built for the Region</h3><p>Speaks directly to Pakistani/Indian/Bangladeshi freelancers and e-commerce sellers, not generic US SMB messaging.</p></div>
@@ -2289,22 +2349,21 @@ body { overflow-x: hidden; }
 <section id="pricing">
   <div class="sec-label">06 · Pricing</div>
   <h1>Pricing</h1>
-  <p class="lead">Cost basis $1/number/month. Margin never drops below 60% even on yearly plan. Cheaper than 2SIM at every tier.</p>
+  <p class="lead">Cost basis $1/number/month. Campaign pricing locked at $3.99 (number) + $9.99 (Unlimited US/CA calling add-on). All content, ads, and pages use these figures.</p>
 
-  <h2>Current Live Pricing, Verified Jul 2026</h2>
-  <div class="audit-alert audit-alert--warning"><strong>Pricing Updated:</strong> The live efone.app website has been verified on July 21, 2026. Current pricing differs from the previous internal reference price. All campaigns and content must use the figures below. All campaigns and content must use the figures below.</div>
+  <h2>Campaign Pricing — Locked for This Plan</h2>
+  <div class="audit-alert audit-alert--success"><strong>Use everywhere:</strong> US/Canada number from <b>$3.99/mo</b> · Unlimited US/CA calling add-on from <b>$9.99/mo</b>. Every blog, reel, carousel, ad, landing page, and LLMO block must match these figures.</div>
   <div class="tbl-wrap">
     <table>
-      <thead><tr><th>Plan / Tier</th><th>Current Live Price</th><th>What's Included</th><th>vs 2SIM ($7.99)</th><th>Status</th></tr></thead>
+      <thead><tr><th>Plan / Add-on</th><th>Price</th><th>What's Included</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td><b>Personal, Base</b></td><td class="win">$8.50/mo</td><td>Unlimited US &amp; Canada calls, incoming SMS, voicemail, web phone, iOS &amp; Android apps</td><td>Comparable (+$0.51)</td><td><span class="priority p-p1">Live</span></td></tr>
-        <tr><td><b>Personal, With US/CA Number</b></td><td>$15/mo</td><td>Everything in base + dedicated US or Canada number + outbound SMS</td><td>Higher ($7/mo more)</td><td><span class="priority p-p1">Live</span></td></tr>
-        <tr><td><b>Standalone Number</b></td><td class="win">$4.50/mo</td><td>US or Canada local, toll-free, or vanity number only, no contract, free porting</td><td>N/A (add-on)</td><td><span class="priority p-p1">Live</span></td></tr>
-        <tr><td><b>Quarterly / Yearly tiers</b></td><td> </td><td>Not yet available on live pricing page</td><td> </td><td><span class="priority p-p2">Recommended to add</span></td></tr>
+        <tr><td><b>US/Canada Number</b></td><td class="win">$3.99/mo</td><td>Dedicated US or Canada number · calls · SMS · voicemail · no SIM · no contract</td><td><span class="priority p-p1">Primary offer</span></td></tr>
+        <tr><td><b>Unlimited US/CA Calling Add-on</b></td><td class="win">$9.99/mo</td><td>Unlimited calling to US &amp; Canada · attach to number plan</td><td><span class="priority p-p1">Upsell</span></td></tr>
+        <tr><td><b>Combined value stack</b></td><td>$13.98/mo</td><td>Number + unlimited calling (mention both prices separately in content)</td><td><span class="priority p-p2">Bundle messaging</span></td></tr>
       </tbody>
     </table>
   </div>
-  <div class="note"><b>Positioning note (updated):</b> With the $15/mo number plan, eFone is priced above 2SIM ($7.99). The competitive angle must shift from "cheapest" to "most reliable + no ads + real business features." The $8.50/mo base plan is price-comparable to 2SIM but does not include a dedicated number, this distinction must be clear in all advertising copy.</div>
+  <div class="note"><b>Positioning note:</b> Lead with reliability + no ads + official app (eFone.app). Do not create competitor comparison pages or "vs/alternative" content.</div>
 
   <div class="note"><b>Messaging note:</b> "Not looking cheap" is a messaging problem, not a price problem. Avoid "cheapest/lowest price", use <b>"half the cost, same real number"</b> instead. The review campaign fixes the cheap-quality perception faster than raising the price would.</div>
 
@@ -2328,7 +2387,7 @@ body { overflow-x: hidden; }
       <thead><tr><th>Stage</th><th>Estimate</th><th>Basis</th></tr></thead>
       <tbody>
         <tr><td>Number purchases (cumulative M3)</td><td>250–400</td><td>Organic + Meta + Google</td></tr>
-        <tr><td>Base number revenue (MRR)</td><td>~$2,250–$3,750/mo</td><td>At $15/mo (number plan) avg, verify against actual plan mix</td></tr>
+        <tr><td>Base number revenue (MRR)</td><td>~$1,000–$1,600/mo</td><td>At $3.99/mo number plan avg, verify against actual plan mix + $9.99 add-on attach</td></tr>
         <tr><td>Add-on attach (20–30%)</td><td>+$200–$500/mo</td><td>50–100 buyers × $9.99</td></tr>
         <tr><td><b>Target new MRR by Month 3</b></td><td class="win"><b>$1,200–$2,100</b></td><td>Grows with organic compounding + paid scale</td></tr>
       </tbody>
@@ -2594,7 +2653,7 @@ body { overflow-x: hidden; }
     <div class="j-step">
       <div class="n">Stage 5, <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;color:#d97706"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Fix</div>
       <h3>First Purchase</h3>
-      <p>Buys US/CA number plan ($15/mo with number, or $8.50/mo base + $4.50 standalone number). Price clarity + trust signals at purchase screen critical.</p>
+      <p>Buys US/CA number plan ($3.99/mo) · optional Unlimited US/CA calling add-on ($9.99/mo). Price clarity + trust signals at purchase screen critical.</p>
     </div>
   </div>
   <div class="journey" style="margin-top:0;">
@@ -2637,7 +2696,7 @@ body { overflow-x: hidden; }
 <section id="organic">
   <div class="sec-label">08 · Organic Marketing</div>
   <h1>Organic Marketing</h1>
-  <p class="lead">ASO + SEO (on/off-page) + Social + Blog (8 posts Month 1). Organic runs Month 1+ and compounds forever. No ad spend until Month 2.</p>
+  <p class="lead">ASO + SEO + Social + Blog (3 posts/week × 12 weeks). Organic never stops — ads can start Month 2 but content cadence stays full.</p>
 
   <h2>A · App Store Optimization (ASO)</h2>
   <div class="tbl-wrap">
@@ -2646,8 +2705,8 @@ body { overflow-x: hidden; }
       <tbody>
         <tr><td>Title</td><td><b>"eFone: US &amp; Canada Number"</b>, keyword + clarity</td><td>Week 1</td></tr>
         <tr><td>Subtitle</td><td><b>"Freelancer Phone · No Ads"</b>, ICP + differentiator</td><td>Week 1</td></tr>
-        <tr><td>Short description</td><td>Price upfront ("from $8.50/mo"), core benefit in one line, "eFone.app, Official"</td><td>Week 1</td></tr>
-        <tr><td>Screenshots (P0)</td><td>5 locked screens: Hero US number → Price $8.50/$15 → Call US clients → Calls/SMS/Voicemail → Setup in 3 minutes</td><td>Week 1–2</td></tr>
+        <tr><td>Short description</td><td>Price upfront ("from $3.99"), core benefit in one line, "eFone.app, Official"</td><td>Week 1</td></tr>
+        <tr><td>Screenshots (P0)</td><td>5 locked screens: Hero US number → Price from $3.99 → Call US clients → Calls/SMS/Voicemail → Setup in 3 minutes</td><td>Week 1–2</td></tr>
         <tr><td>In-app review prompt</td><td>Trigger after successful first call or purchase, currently weak/absent</td><td>Week 1</td></tr>
         <tr><td>Respond to all reviews</td><td>Every existing review responded to, shows active, builds trust</td><td>Week 1</td></tr>
         <tr><td>A/B test screenshots</td><td>Test price-first vs benefit-first variants</td><td>Week 3–4</td></tr>
@@ -2655,7 +2714,7 @@ body { overflow-x: hidden; }
       </tbody>
     </table>
   </div>
-  <div class="info"><b>ASO keywords (locked):</b> Title/Subtitle words not repeated. Keyword field: <code>virtual,second,voip,Pakistan,Upwork,international,TextNow,verify,OTP,line,SMS,India,Bangladesh</code>. Full research table is in Audit → App Store section.</div>
+  <div class="info"><b>ASO keywords (from Keyword Bank):</b> Title <code>eFone: US Phone Number</code> · Subtitle <code>Canada Call &amp; Text $3.99</code> · Keyword field: <code>virtual,second,2nd,wifi,sms,freelancer,upwork,american,abroad,pakistan,india,bangladesh</code>. Edit final list in Keyword Research section.</div>
 
   <h2>B · SEO, On-page + Off-page + GEO/AEO/LLMO</h2>
   <h3>On-page priority (Month 1)</h3>
@@ -2663,12 +2722,11 @@ body { overflow-x: hidden; }
     <table>
       <thead><tr><th>Page / asset</th><th>Action</th><th>Priority</th><th>Week</th></tr></thead>
       <tbody>
-        <tr><td>Homepage + /personal</td><td>Fix Business-led conflict, Personal value prop above the fold, $8.50/$15 pricing visible</td><td class="win">P0</td><td>Week 1</td></tr>
-        <tr><td>Pricing page</td><td>Clear 3-tier table (monthly/quarterly/yearly), no hidden costs</td><td class="win">P0</td><td>Week 1</td></tr>
-        <tr><td>eFone vs 2SIM</td><td>Comparison page with feature + price table + FAQ</td><td class="win">P0</td><td>Week 1</td></tr>
-        <tr><td>Country pages (PK/IN/BD)</td><td>Dedicated pages with local use cases, FAQ block, CTA</td><td>P1</td><td>Week 2–3</td></tr>
-        <tr><td>eFone vs TextNow / Google Voice</td><td>Displacement content for "banned" + "alternative" queries</td><td>P1</td><td>Week 3–4</td></tr>
-        <tr><td>FAQ schema</td><td>On every key page, feeds Google rich results + GEO/AEO</td><td>P1</td><td>Week 2</td></tr>
+        <tr><td>Homepage + /personal</td><td>Personal value prop above the fold, from $3.99 framing, no Business-led conflict</td><td class="win">P0</td><td>Week 1</td></tr>
+        <tr><td>Pricing page</td><td>Personal tiers + add-ons (Unlimited US/CA from $9.99), clear CTA</td><td class="win">P0</td><td>Week 1</td></tr>
+        <tr><td>Country pages (PK/IN/BD)</td><td>Dedicated pages: how to get US/Canada number from each market + FAQ</td><td class="win">P0</td><td>Week 2–3</td></tr>
+        <tr><td>How-to hub pages</td><td>Virtual US number, second phone number app, US number without SIM</td><td>P1</td><td>Week 2–3</td></tr>
+        <tr><td>FAQ schema + LLMO blocks</td><td>On every key page, feeds Google rich results + AI answers</td><td>P1</td><td>Week 2</td></tr>
       </tbody>
     </table>
   </div>
@@ -2681,13 +2739,13 @@ body { overflow-x: hidden; }
         <tr><td>Reddit / Quora</td><td>Genuine answers in r/pakistan, r/freelance, r/forhire, relevant Quora threads</td><td>Week 2+</td></tr>
         <tr><td>Directories</td><td>Product Hunt, AlternativeTo, SaaS directories (3–5)</td><td>Week 3</td></tr>
         <tr><td>Backlinks</td><td>Guest posts, "best apps for freelancers" listicles</td><td>Month 2</td></tr>
-        <tr><td>GEO/AEO</td><td>Exact quotable facts: "US or Canada calling from $8.50/month, dedicated number from $15/mo", first 40–60 words of every key page</td><td>Month 1</td></tr>
+        <tr><td>GEO/AEO/LLMO</td><td>Exact quotable facts: "US or Canada number from $3.99/mo, unlimited US/CA calling from $9.99", first 40–60 words of every key page + FAQ matching how people ask AI</td><td>Month 1</td></tr>
       </tbody>
     </table>
   </div>
 
   <h2>C · Social Media</h2>
-  <div class="info"><b>Rule:</b> Instagram = master calendar. Create there first; republish to FB, TikTok, YouTube, LinkedIn same week. 3 Carousels + 2 Posts + 2 Reels/week + daily Stories.</div>
+  <div class="info"><b>Rule:</b> Instagram = master calendar. Create there first; republish to FB, TikTok, YouTube same week. Each week: 1 carousel + 1 post + 1 reel (full guides in Content Calendar). Daily Stories optional.</div>
 
   <div class="tbl-wrap">
     <table>
@@ -2702,66 +2760,63 @@ body { overflow-x: hidden; }
     </table>
   </div>
 
-  <h3>Month 1, 4-week content themes</h3>
+  <h3>Month 1, 4-week content themes (keyword-aligned)</h3>
   <div class="grid2">
     <div class="week-block">
       <div class="wh">Week 1, Foundation &amp; Core Feature</div>
-      <p>Number setup, TextNow-ban angle, eFone vs 2SIM value comparison, "Get a real US number in 3 minutes"</p>
+      <p>How to get US number from Pakistan, $3.99 pricing, setup in 3 minutes, second phone number for freelancers</p>
     </div>
     <div class="week-block">
-      <div class="wh">Week 2, SMS &amp; Outreach</div>
-      <p>SMS scheduling, voicemail, freelancer story (before/after), agency cold-calling workflow</p>
+      <div class="wh">Week 2, SMS &amp; Client Outreach</div>
+      <p>Call US clients from Pakistan/India, Upwork/Fiverr client calls, SMS + voicemail, virtual number for freelancer</p>
     </div>
     <div class="week-block">
-      <div class="wh">Week 3, Business &amp; E-commerce</div>
-      <p>LLC/Amazon Seller use case, call forwarding, group calling, US presence for your store</p>
+      <div class="wh">Week 3, Geo + E-commerce</div>
+      <p>Bangladesh + India how-to content, US number for LLC, unlimited calling $9.99 add-on, Canada virtual number</p>
     </div>
     <div class="week-block">
       <div class="wh">Week 4, Push &amp; Consolidate</div>
-      <p>Feature recap, referral teaser, testimonials, value stack (calls + number + no contracts), ads prep finalized</p>
+      <p>Feature recap, testimonials, value stack ($3.99 + $9.99), LLMO FAQ posts, Month 2 ads prep</p>
     </div>
   </div>
 
   <h3>Sample week (Instagram primary)</h3>
   <div class="tbl-wrap">
     <table>
-      <thead><tr><th>Day</th><th>Format</th><th>Topic</th></tr></thead>
+      <thead><tr><th>Deliverable</th><th>Format</th><th>Where to find guide</th></tr></thead>
       <tbody>
-        <tr><td>Mon</td><td><span class="fmt fmt-car">Carousel</span></td><td>Feature tutorial (e.g. number setup)</td></tr>
-        <tr><td>Tue</td><td><span class="fmt fmt-post">Post</span></td><td>Value comparison: eFone $8.50 base (calls) vs 2SIM $7.99, why reliability and no-ads matters more than $0.51</td></tr>
-        <tr><td>Wed</td><td><span class="fmt fmt-reel">Reel</span></td><td>Tutorial video (e.g. cold calling US client)</td></tr>
-        <tr><td>Thu</td><td><span class="fmt fmt-car">Carousel</span></td><td>Freelancer story / before-after</td></tr>
-        <tr><td>Fri</td><td><span class="fmt fmt-post">Post</span></td><td>Review / rating screenshot</td></tr>
-        <tr><td>Sat</td><td><span class="fmt fmt-reel">Reel</span></td><td>Tutorial (different feature, SMS, voicemail, etc.)</td></tr>
-        <tr><td>Sun</td><td><span class="fmt fmt-car">Carousel</span></td><td>Price &amp; plans explainer</td></tr>
+        <tr><td>1× Carousel</td><td><span class="fmt fmt-car">Carousel</span></td><td>Designer task — slide-by-slide + caption in modal</td></tr>
+        <tr><td>1× Feed post</td><td><span class="fmt fmt-post">Post</span></td><td>Designer task — image text + caption in modal</td></tr>
+        <tr><td>1× Reel</td><td><span class="fmt fmt-reel">Reel</span></td><td>Marketer task — seconds, VO script, edit guide + caption</td></tr>
+        <tr><td>3× Blogs</td><td>Blog</td><td>Writer tasks — keyword, sample title, structure in modal</td></tr>
+        <tr><td>1× Backlink / SEO</td><td>Off-page</td><td>SEO+Dev task — directory, guest post, Quora, etc.</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h2>D · Blog Plan, 8 posts in Month 1 (2/week)</h2>
+  <h2>D · Blog Plan, 3 posts per week (36 in 3 months)</h2>
+  <div class="info"><b>Cadence (every week for 12 weeks):</b> 3 blogs · 1 carousel · 1 post · 1 reel · 1 SEO backlink task. Open each task in Team Tasks / Content Calendar for title, slides, captions, or reel script. No competitor comparison pages.</div>
   <div class="tbl-wrap">
     <table>
-      <thead><tr><th>#</th><th>Post title</th><th>Keyword target</th><th>ICP</th></tr></thead>
+      <thead><tr><th>#</th><th>Sample Month 1 titles</th><th>Keyword target</th><th>Week</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td>How to Get a US Phone Number in Pakistan (2026 Guide)</td><td>US phone number Pakistan</td><td>Freelancer</td></tr>
-        <tr><td>2</td><td>eFone vs 2SIM: Full Comparison</td><td>eFone vs 2SIM</td><td>All</td></tr>
-        <tr><td>3</td><td>Why TextNow Doesn't Work in Pakistan (and What Does)</td><td>TextNow alternative Pakistan</td><td>All</td></tr>
-        <tr><td>4</td><td>How to Get Clients to Answer Your Calls on Upwork/Fiverr</td><td>US number Upwork</td><td>Freelancer</td></tr>
-        <tr><td>5</td><td>Setting Up a US Number for Your Amazon Seller Account</td><td>US number Amazon Seller</td><td>E-commerce</td></tr>
-        <tr><td>6</td><td>Google Voice Alternative for Pakistan, India, Bangladesh</td><td>Google Voice alternative</td><td>All</td></tr>
-        <tr><td>7</td><td>Cold Calling US Clients: A Setup Guide for Agencies</td><td>cold calling US clients Pakistan</td><td>Agency</td></tr>
-        <tr><td>8</td><td>US LLC Owners: Why You Need a Real US Number</td><td>US number for LLC</td><td>LLC / E-commerce</td></tr>
+        <tr><td>1</td><td>How to Get a USA Phone Number in Pakistan (2026 Guide)</td><td>how to get a USA phone number in Pakistan</td><td>1</td></tr>
+        <tr><td>2</td><td>Buy USA Canada Number from Pakistan</td><td>buy USA Canada number from Pakistan</td><td>1</td></tr>
+        <tr><td>3</td><td>Virtual Number for Freelancers: Complete Guide</td><td>virtual number for freelancer</td><td>1</td></tr>
+        <tr><td>4–12</td><td>See Content Calendar Weeks 2–4 (3 blogs/week)</td><td>Keyword Bank P0/P1</td><td>2–4</td></tr>
+        <tr><td>13–24</td><td>Month 2 blogs (India/BD/LLC/calling add-on)</td><td>Keyword Bank</td><td>5–8</td></tr>
+        <tr><td>25–36</td><td>Month 3 blogs (compound + FAQ/LLMO)</td><td>Keyword Bank</td><td>9–12</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="info"><b>Post structure (every post):</b> Direct answer in first 2 lines ? body ? FAQ block (3–5 Q&amp;A) ? comparison table where relevant ? clear CTA to install / get number.</div>
+  <div class="info"><b>Post structure (every post):</b> Direct answer in first 2 lines · body · FAQ block (3–5 Q&amp;A from LLMO bank) · clear CTA to install / get number. <b>No competitor comparison pages.</b></div>
 </section>
 
 <!-- 9. PAID -->
 <section id="paid">
   <div class="sec-label">09 · Paid Marketing</div>
   <h1>Paid Marketing, Month 2</h1>
-  <p class="lead">Budget stays conservative until the funnel is validated. Current Personal plan: $8.50/mo (base) or $15/mo (with US/CA number). Cost per number purchase must stay well below the gross margin to achieve positive payback within Month 1.</p>
+  <p class="lead">Budget stays conservative until the funnel is validated. Campaign pricing: number from $3.99/mo · Unlimited US/CA calling add-on from $9.99/mo. Cost per number purchase must stay well below gross margin for positive Month 1 payback.</p>
 
   <div class="risk-box"><b>Why the budget is conservative:</b> The funnel (install ? number purchase ? subscription) must be validated organically first. Once conversion rates are established from Month 1 organic data, CPA targets and budget allocation can be set accurately. Scale only when organic data confirms it works.</div>
 
@@ -2773,7 +2828,7 @@ body { overflow-x: hidden; }
         <tr><td>Objective</td><td>Conversions, optimize for number purchase (not installs alone)</td></tr>
         <tr><td>Audience</td><td>Pakistan, age 22–38, interests: Upwork, Fiverr, freelancing, remote work, small business</td></tr>
         <tr><td>Creative source</td><td>Top-performing organic Reels/carousels from Month 1, not new untested creative</td></tr>
-        <tr><td>Hook</td><td>Ignored calls ? US number ? client picks up ? "from $8.50/mo" (or TextNow-ban angle for PK)</td></tr>
+        <tr><td>Hook</td><td>Ignored calls → US number → client picks up → "from $3.99" + optional "$9.99 unlimited calling"</td></tr>
         <tr><td>Test budget</td><td>$15–$25/day ($450–$750/month)</td></tr>
         <tr><td><b>Target CPA (number purchase)</b></td><td class="win"><b>Under $1.50</b></td></tr>
         <tr><td>Retargeting</td><td>Pricing-page visitors who didn't buy, 3–5× cheaper to convert</td></tr>
@@ -2836,7 +2891,7 @@ body { overflow-x: hidden; }
       <thead><tr><th>Role</th><th>Can be</th><th>Main tasks</th></tr></thead>
       <tbody>
         <tr><td>Content creator</td><td>You, or freelancer</td><td>Reels, carousels, posts production</td></tr>
-        <tr><td>Blog writer</td><td>You, or freelance writer</td><td>8 posts Month 1, 1/week ongoing</td></tr>
+        <tr><td>Blog writer</td><td>You, or freelance writer</td><td>3 blogs/week × 12 weeks (36 total) — guides in Content Calendar</td></tr>
         <tr><td>Community manager</td><td>You, <b>must sound like a peer, native speaker</b></td><td>FB groups, Reddit/Quora, comments, not brand-speak</td></tr>
         <tr><td>Ads manager</td><td>You, or freelancer for setup</td><td>Meta + Google, Month 2 only</td></tr>
         <tr><td>Website / dev</td><td>Existing dev team</td><td>Landing page, pricing page, schema fixes</td></tr>
@@ -2853,19 +2908,19 @@ body { overflow-x: hidden; }
 
   <div class="week-block">
     <div class="wh">Month 1, Week 1</div>
-    <p>Personal landing page live · ASO rewrite + screenshots + review prompt · Pricing page with 3 tiers · Content calendar Week 1 live · Blog posts 1–2 published · eFone vs 2SIM page up</p>
+    <p>Personal landing page live · ASO rewrite + screenshots · Pricing page from $3.99 · Content calendar Week 1 live · 3 blogs published · Pakistan how-to page up</p>
   </div>
   <div class="week-block">
     <div class="wh">Month 1, Week 2</div>
-    <p>Review campaign fully active · Facebook group participation starts · Content calendar Week 2 live · Blog posts 3–4 published · 2–3 SEO pages with FAQ live · Schema markup added</p>
+    <p>Review campaign fully active · Facebook group participation starts · Content calendar Week 2 live · 3 blogs published · 2–3 SEO pages with FAQ live · Schema markup added</p>
   </div>
   <div class="week-block">
     <div class="wh">Month 1, Week 3</div>
-    <p>Content calendar Week 3 live · Blog posts 5–6 published · Directory submissions (Product Hunt, AlternativeTo) · Reddit/Quora participation begins · Ad creatives prepared from best organic</p>
+    <p>Content calendar Week 3 live · 3 blogs published · Directory submissions (Product Hunt, AlternativeTo) · Reddit/Quora participation begins · Ad creatives prepared from best organic</p>
   </div>
   <div class="week-block">
     <div class="wh">Month 1, Week 4</div>
-    <p>Content calendar Week 4 live · Blog posts 7–8 published · Full funnel review (Install ? Purchase) before ads go live · Month 2 ad setup finalized, pixels verified</p>
+    <p>Content calendar Week 4 live · 3 blogs published (12 total Month 1) · Full funnel review (Install → Purchase) before ads go live · Month 2 ad setup finalized, pixels verified</p>
   </div>
   <div class="week-block">
     <div class="wh">Month 2, Paid Launch + Revenue Start</div>
@@ -2951,7 +3006,7 @@ body { overflow-x: hidden; }
 <section id="team-tasks">
   <div class="sec-label">Team Board</div>
   <h1>Team Tasks</h1>
-  <p class="lead">Add tasks to your section, update status, and track progress in real time, shared across the team.</p>
+  <p class="lead">3-month plan (96 tasks). Click any card to open the full guide — blog structure, carousel slides, post copy, reel script, or backlink steps.</p>
 
   <!-- Role Tabs + Add -->
   <div class="team-board-toolbar">
@@ -2963,6 +3018,7 @@ body { overflow-x: hidden; }
   </div>
 
   <button class="add-task-btn" id="addTaskBtn">+ Add Task</button>
+  <button class="btn" id="taskSeedBtn" type="button" style="margin-left:8px;">Reset 3-month calendar</button>
   </div>
 
   <!-- Kanban Columns -->
@@ -2998,7 +3054,7 @@ body { overflow-x: hidden; }
 <section id="content-cal">
   <div class="sec-label">Content Calendar</div>
   <h1>Content Calendar</h1>
-  <p class="lead">All tasks assigned a week number are displayed here in a single consolidated view.</p>
+  <p class="lead">All tasks with a week number show here across 12 weeks (3 months). Cadence: 3 blogs + 1 carousel + 1 post + 1 reel per week. Click any card to open the full guide.</p>
 
   <div class="cal-filter">
     <button class="cal-pill active" data-role="all">All Teams</button>
@@ -3008,7 +3064,23 @@ body { overflow-x: hidden; }
     <button class="cal-pill" data-role="seo_dev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> SEO+Dev</button>
   </div>
 
+  <div class="cal-scroll-wrap">
   <div class="cal-grid" id="calGrid"></div>
+  </div>
+</section>
+
+<section id="recycle-bin">
+  <div class="sec-label">Recycle Bin</div>
+  <h1>Recycle Bin</h1>
+  <p class="lead">Deleted tasks, keywords, and costing rows are kept here first. Restore anytime — or delete permanently when you are sure.</p>
+
+  <div class="recycle-tabs">
+    <button type="button" class="recycle-tab active" data-rb="tasks">Tasks <span id="rbCountTasks">0</span></button>
+    <button type="button" class="recycle-tab" data-rb="keywords">Keywords <span id="rbCountKeywords">0</span></button>
+    <button type="button" class="recycle-tab" data-rb="costing">Costing rows <span id="rbCountCosting">0</span></button>
+  </div>
+
+  <div id="recyclePanel"></div>
 </section>
 
 <!-- ============================================================
@@ -3060,16 +3132,26 @@ body { overflow-x: hidden; }
       <div>
         <label>Week</label>
         <select id="taskWeek">
-          <option value="">  No week  </option>
-          <option value="1">Week 1</option>
-          <option value="2">Week 2</option>
-          <option value="3">Week 3</option>
-          <option value="4">Week 4</option>
-          <option value="5">Month 2</option>
-          <option value="9">Month 3</option>
+          <option value="">No week</option>
+          <option value="1">W1 · Month 1</option>
+          <option value="2">W2 · Month 1</option>
+          <option value="3">W3 · Month 1</option>
+          <option value="4">W4 · Month 1</option>
+          <option value="5">W5 · Month 2</option>
+          <option value="6">W6 · Month 2</option>
+          <option value="7">W7 · Month 2</option>
+          <option value="8">W8 · Month 2</option>
+          <option value="9">W9 · Month 3</option>
+          <option value="10">W10 · Month 3</option>
+          <option value="11">W11 · Month 3</option>
+          <option value="12">W12 · Month 3</option>
         </select>
       </div>
     </div>
+
+    <label>Task guide (how to do it · editable)</label>
+    <p class="modal-guide-hint">Open any task to see the full brief: blog title/structure, carousel pages + caption, post image text, or reel script / VO / edit guide. Update and Save.</p>
+    <textarea id="taskDescription" placeholder="Guide, script, captions, slide plan…"></textarea>
 
     <div class="modal-actions">
       <button class="btn-modal-cancel" id="modalCancel">Cancel</button>
@@ -3077,6 +3159,92 @@ body { overflow-x: hidden; }
     </div>
   </div>
 </div>
+
+
+<!-- KEYWORD RESEARCH BANK -->
+<section id="keywords">
+  <div class="sec-label">Keyword Research</div>
+  <h1>Final Keyword Bank</h1>
+  <p class="lead">Personal-only keyword list for ASO, SEO, LLMO/GEO, and content. Delete anything you do not want. What remains here is the final set we will use everywhere. No competitor comparison keywords. Price framing: from $3.99 · Unlimited US/CA calling add-on from $9.99.</p>
+
+  <div class="info" style="margin-top:0;">
+    <b>How to verify:</b> Read each row. Edit phrase / lane / priority inline. Delete junk. Add missing terms. Team changes sync live via Supabase.
+  </div>
+
+  <div class="kw-toolbar">
+    <div class="kw-count" id="kwStatus">Loading…</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn" id="kwSeedBtn">Reset to research seed</button>
+      <button type="button" class="btn" id="kwReloadBtn">Reload</button>
+    </div>
+  </div>
+
+  <div class="kw-filters" id="kwFilters">
+    <button type="button" class="on" data-lane="all">All</button>
+    <button type="button" data-lane="aso">ASO</button>
+    <button type="button" data-lane="seo">SEO</button>
+    <button type="button" data-lane="llmo">LLMO / GEO</button>
+    <button type="button" data-lane="content">Content</button>
+  </div>
+
+  <div class="kw-form" id="kwAddForm">
+    <div>
+      <label>Keyword / phrase</label>
+      <input type="text" id="kwPhrase" placeholder="e.g. how to get us phone number from pakistan">
+    </div>
+    <div>
+      <label>Lane</label>
+      <select id="kwLane">
+        <option value="aso">ASO</option>
+        <option value="seo" selected>SEO</option>
+        <option value="llmo">LLMO / GEO</option>
+        <option value="content">Content</option>
+      </select>
+    </div>
+    <div>
+      <label>Priority</label>
+      <select id="kwPriority">
+        <option value="P0">P0</option>
+        <option value="P1" selected>P1</option>
+        <option value="P2">P2</option>
+      </select>
+    </div>
+    <div>
+      <label>Geo</label>
+      <select id="kwGeo">
+        <option value="all">All</option>
+        <option value="pk">Pakistan</option>
+        <option value="in">India</option>
+        <option value="bd">Bangladesh</option>
+        <option value="general">General</option>
+      </select>
+    </div>
+    <div>
+      <button type="button" class="btn" id="kwAddBtn" style="background:var(--brand);color:#fff;border-color:var(--brand);">+ Add</button>
+    </div>
+  </div>
+
+  <div class="sheet-wrap">
+    <table class="sheet" style="min-width:720px;">
+      <thead>
+        <tr>
+          <th style="width:42%">Keyword / phrase</th>
+          <th style="width:12%">Lane</th>
+          <th style="width:10%">Priority</th>
+          <th style="width:12%">Geo</th>
+          <th>Notes</th>
+          <th style="width:44px;"></th>
+        </tr>
+      </thead>
+      <tbody id="tbodyKeywords"></tbody>
+    </table>
+  </div>
+  <div class="cost-row-total" style="margin-top:12px;">
+    <span>Final keywords in bank</span>
+    <span id="kwFinalCount">0</span>
+  </div>
+  <div class="cost-note" id="kwLaneBreakdown" style="margin-top:8px;"></div>
+</section>
 
 <!-- KEY FLAGS -->
 <section id="flags">
@@ -3086,7 +3254,7 @@ body { overflow-x: hidden; }
 
   <div class="flag-item">
     <h3>Flag 1, Website / Messaging Conflict</h3>
-    <p>efone.app homepage currently leads with Business/Enterprise messaging ($29/user, marked Coming Soon), must be fixed before Personal campaigns scale. All Personal traffic must land on /personal or a dedicated page with clear $8.50/$15 pricing framing.</p>
+    <p>efone.app homepage currently leads with Business/Enterprise messaging ($29/user, marked Coming Soon), must be fixed before Personal campaigns scale. All Personal traffic must land on /personal or a dedicated page with clear $3.99 / $9.99 add-on framing.</p>
   </div>
   <div class="flag-item">
     <h3>Flag 2, Brand Confusion Risk (efon.io)</h3>
@@ -3114,11 +3282,11 @@ body { overflow-x: hidden; }
 
   <div class="cg">Week 1: Fix before anything else</div>
   <ul class="checklist">
-    <li><input type="checkbox" id="c1"><span>Fix /personal landing, $8.50/$15 framing, Personal value prop only, not Business</span></li>
+    <li><input type="checkbox" id="c1"><span>Fix /personal landing, $3.99 + $9.99 add-on framing, Personal value prop only, not Business</span></li>
     <li><input type="checkbox" id="c2"><span>Publish pricing page with monthly / quarterly / yearly tiers</span></li>
     <li><input type="checkbox" id="c3"><span>ASO: rewrite title ("eFone: US/Canada Number"), description, in-app review prompt</span></li>
     <li><input type="checkbox" id="c4"><span>Respond to all existing app store reviews</span></li>
-    <li><input type="checkbox" id="c5"><span>Publish eFone vs 2SIM comparison page</span></li>
+    <li><input type="checkbox" id="c5"><span>Publish Pakistan how-to page (US number from Pakistan)</span></li>
     <li><input type="checkbox" id="c6"><span>Lock Week 1 content calendar + post Day 1</span></li>
     <li><input type="checkbox" id="c7"><span>Blog posts 1–2 live</span></li>
   </ul>
@@ -3128,7 +3296,7 @@ body { overflow-x: hidden; }
     <li><input type="checkbox" id="c8"><span>All 4 weeks of content calendar live</span></li>
     <li><input type="checkbox" id="c9"><span>8 blog posts published (2/week)</span></li>
     <li><input type="checkbox" id="c10"><span>Country pages (PK, IN, BD) with FAQ schema live</span></li>
-    <li><input type="checkbox" id="c11"><span>eFone vs TextNow + Google Voice displacement pages live</span></li>
+    <li><input type="checkbox" id="c11"><span>LLMO FAQ blocks live on /personal + country pages</span></li>
     <li><input type="checkbox" id="c12"><span>Facebook group participation started (5 groups)</span></li>
     <li><input type="checkbox" id="c13"><span>Reddit/Quora participation started</span></li>
     <li><input type="checkbox" id="c14"><span>3–5 directories submitted (Product Hunt, AlternativeTo)</span></li>
@@ -3161,12 +3329,12 @@ body { overflow-x: hidden; }
       <thead><tr><th>#</th><th>Action</th><th>Owner</th><th>Deadline</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>Approve this strategy as the working plan</td><td>Leadership</td><td>This week</td></tr>
-        <tr><td>2</td><td>Fix /personal landing page, $8.50 base / $15 with number, Personal messaging only</td><td>Web / Dev</td><td>Week 1, Day 1–3</td></tr>
+        <tr><td>2</td><td>Fix /personal landing page, $3.99 number + $9.99 add-on framing, Personal messaging only</td><td>Web / Dev</td><td>Week 1, Day 1–3</td></tr>
         <tr><td>3</td><td>Rewrite ASO listing (title, description, screenshots)</td><td>Product / Marketing</td><td>Week 1</td></tr>
-        <tr><td>4</td><td>Publish pricing page with 3 tiers + eFone vs 2SIM comparison</td><td>Web</td><td>Week 1</td></tr>
+        <tr><td>4</td><td>Publish pricing page + /personal ($3.99 framing)</td><td>Web</td><td>Week 1</td></tr>
         <tr><td>5</td><td>Start review campaign, in-app prompt + outreach to existing users</td><td>Product / Marketing</td><td>Week 1</td></tr>
         <tr><td>6</td><td>Lock &amp; publish Week 1 content calendar</td><td>Content</td><td>Day 1</td></tr>
-        <tr><td>7</td><td>Blog posts 1–2 live (US number PK + eFone vs 2SIM)</td><td>SEO</td><td>Week 1</td></tr>
+        <tr><td>7</td><td>Blog posts 1–2 live (US number PK + Buy USA number PK)</td><td>SEO</td><td>Week 1</td></tr>
         <tr><td>8</td><td>Install Meta + Google conversion pixels</td><td>Tech</td><td>Week 1</td></tr>
       </tbody>
     </table>
@@ -3444,23 +3612,45 @@ const TYPE_SVG = {
 const WEEK_LABELS = {
   1: 'Week 1 / Month 1', 2: 'Week 2 / Month 1',
   3: 'Week 3 / Month 1', 4: 'Week 4 / Month 1',
-  5: 'Month 2',           9: 'Month 3'
+  5: 'Week 5 / Month 2', 6: 'Week 6 / Month 2',
+  7: 'Week 7 / Month 2', 8: 'Week 8 / Month 2',
+  9: 'Week 9 / Month 3', 10: 'Week 10 / Month 3',
+  11: 'Week 11 / Month 3', 12: 'Week 12 / Month 3'
 };
 
-const WEEK_CLASSES = { 1:'w1', 2:'w2', 3:'w3', 4:'w4', 5:'wm2', 9:'wm3' };
+const WEEK_CLASSES = {
+  1:'w1', 2:'w2', 3:'w3', 4:'w4',
+  5:'w5', 6:'w6', 7:'w7', 8:'w8',
+  9:'w9', 10:'w10', 11:'w11', 12:'w12'
+};
 
 let currentRole = 'designer';
 let allTasks    = [];
+let recycleTasks = [];
 let editingId   = null;
 let calFilter   = 'all';
+let recycleTab  = 'tasks';
+const SOFT_DELETE_MSG = 'Are you sure you want to delete this?\n\nIt will move to Recycle Bin. You can restore it anytime from Recycle Bin in the sidebar.';
+const PERMANENT_DELETE_MSG = 'Permanently delete this item?\n\nThis cannot be undone.';
+function isActiveRow(r) { return !r || !r.deleted_at; }
+function isRecycledRow(r) { return !!(r && r.deleted_at); }
+function nowIso() { return new Date().toISOString(); }
+function fmtDeletedAt(iso) {
+  if (!iso) return '';
+  try { return new Date(iso).toLocaleString(); } catch (_) { return String(iso); }
+}
 const STATUS_CYCLE = ['todo','in_progress','review','done','blocked'];
 const STATUS_ICONS = { todo:'', in_progress:'', review:'', done:'', blocked:'' }; // replaced by STATUS_SVG
 const TYPE_ICONS   = {}; // replaced by TYPE_SVG
 
 /* -- Sort helpers -- */
 const PRI_ORDER  = { critical:0, high:1, medium:2, low:3 };
-const WEEK_ORDER = { 1:0, 2:1, 3:2, 4:3, 5:4, 9:5 };   /* 5=Month2, 9=Month3 */
-const WEEK_URGENCY_CLASS = { 1:'uw1', 2:'uw2', 3:'uw3', 4:'uw4', 5:'uwm2', 9:'uwm3' };
+const WEEK_ORDER = { 1:0, 2:1, 3:2, 4:3, 5:4, 6:5, 7:6, 8:7, 9:8, 10:9, 11:10, 12:11 };
+const WEEK_URGENCY_CLASS = {
+  1:'uw1', 2:'uw2', 3:'uw3', 4:'uw4',
+  5:'uwm2', 6:'uwm2', 7:'uwm2', 8:'uwm2',
+  9:'uwm3', 10:'uwm3', 11:'uwm3', 12:'uwm3'
+};
 function sortTasks(arr) {
   return [...arr].sort((a, b) => {
     const wa = WEEK_ORDER[a.week_number] ?? 99;
@@ -3475,20 +3665,65 @@ function sortTasks(arr) {
 /* ---- Load tasks ---- */
 function isBusinessTask(t) {
   const title = (t && t.title) ? String(t.title) : '';
-  const notes = (t && (t.notes || t.description)) ? String(t.notes || t.description) : '';
-  const blob = (title + ' ' + notes).toLowerCase();
   if (/^\[\s*biz\s*\]/i.test(title)) return true;
   if (/\[\s*business\s*\]/i.test(title)) return true;
-  const keys = ['business phone','efone business','/business','bpo ','cloud pbx','pbx','ai help desk','helpdesk','per seat','seat/mo','ivr diagram'];
-  return keys.some(k => blob.includes(k));
+  // Title only — task guides legitimately say "no PBX/Business" in description
+  const tl = title.toLowerCase();
+  const keys = ['business phone', 'efone business', 'cloud pbx', 'ai help desk', 'helpdesk', 'per seat', 'seat/mo', 'ivr diagram'];
+  if (keys.some(k => tl.includes(k))) return true;
+  if (/\bbpo\b/.test(tl)) return true;
+  if (tl.includes('/business')) return true;
+  if (/\bpbx\b/.test(tl)) return true;
+  return false;
 }
 
 async function loadTasks() {
-  if (!supabaseReady) { allTasks = []; renderBoard(); renderCalendar(); return; }
+  if (!supabaseReady) { allTasks = []; recycleTasks = []; renderBoard(); renderCalendar(); renderRecycleBin(); return; }
   const { data, error } = await sb.from('tasks').select('*').order('created_at', { ascending: false });
-  if (!error) allTasks = (data || []).filter(t => !isBusinessTask(t));
-  renderBoard(); renderCalendar();
+  if (!error) {
+    const personal = (data || []).filter(t => !isBusinessTask(t));
+    allTasks = personal.filter(isActiveRow);
+    recycleTasks = personal.filter(isRecycledRow);
+    if (!allTasks.length && !recycleTasks.length) await seedKeywordTasks(false);
+  }
+  renderBoard(); renderCalendar(); renderRecycleBin();
 }
+
+async function loadCalendarSeed() {
+  const res = await fetch('task_calendar_seed.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('Could not load task_calendar_seed.json');
+  return await res.json();
+}
+
+async function seedKeywordTasks(force) {
+  const seed = await loadCalendarSeed();
+  if (!supabaseReady) return;
+  if (force) {
+    const { data: existing } = await sb.from('tasks').select('id, title');
+    const delIds = (existing || []).filter(t => !isBusinessTask(t)).map(t => t.id);
+    for (const id of delIds) {
+      await sb.from('tasks').delete().eq('id', id);
+    }
+  }
+  const { data, error } = await sb.from('tasks').insert(seed).select();
+  if (error) throw error;
+  allTasks = [...(data || []), ...allTasks.filter(t => isBusinessTask(t))];
+}
+
+document.getElementById('taskSeedBtn')?.addEventListener('click', async () => {
+  if (!confirm('Replace all Personal tasks with the 3-month calendar (12 weeks, guides included)? Business tasks are kept.')) return;
+  try {
+    showSync('Seeding…', '#1e40af');
+    await seedKeywordTasks(true);
+    const { data } = await sb.from('tasks').select('*').order('created_at', { ascending: false });
+    allTasks = (data || []).filter(t => !isBusinessTask(t));
+    renderBoard(); renderCalendar();
+    showSync('Keyword calendar loaded (' + allTasks.length + ' tasks)', '#0891b2');
+  } catch (e) {
+    console.error(e);
+    showSync('Seed failed', '#dc2626');
+  }
+});
 
 /* ---- Render Kanban ---- */
 function renderBoard() {
@@ -3506,7 +3741,7 @@ function renderBoard() {
     }
     body.innerHTML = filtered.map(taskCardHTML).join('');
     body.querySelectorAll('.tc-del').forEach(btn => {
-      btn.onclick = async e => { e.stopPropagation(); if (confirm('Delete?')) await deleteTask(btn.dataset.id); };
+      btn.onclick = async e => { e.stopPropagation(); await softDeleteTask(btn.dataset.id); };
     });
     body.querySelectorAll('.tc-status-badge').forEach(badge => {
       badge.onclick = async e => {
@@ -3678,7 +3913,7 @@ function taskCardHTML(t) {
   const wkCls      = t.week_number ? (WEEK_URGENCY_CLASS[t.week_number] || 'uwno') : 'uwno';
   const wkBadge    = wk ? `<span class="tc-week ${wkCls}">${wk}</span>` : '';
   return `<div class="task-card ${t.team_role}" data-id="${t.id}">
-    <button class="tc-del" data-id="${t.id}" title="Delete">&#10005;</button>
+    <button class="tc-del" data-id="${t.id}" title="Move to Recycle Bin">&#10005;</button>
     ${scope ? `<span class="tc-scope-badge">${escHtml(scope)}</span>` : ''}
     <div class="tc-title">${escHtml(cleanTitle)}</div>
     <div class="tc-tags">
@@ -3696,24 +3931,27 @@ function taskCardHTML(t) {
 function renderCalendar() {
   const grid = document.getElementById('calGrid');
   if (!grid) return;
-  grid.innerHTML = [1,2,3,4,5,9].map(wk => {
+  grid.innerHTML = [1,2,3,4,5,6,7,8,9,10,11,12].map(wk => {
     const tasks = sortTasks(allTasks.filter(t => (calFilter === 'all' || t.team_role === calFilter) && Number(t.week_number) === wk));
     const cls = WEEK_CLASSES[wk] || 'w1', label = WEEK_LABELS[wk] || 'Wk'+wk;
     return `<div class="cal-week-col">
       <div class="cal-week-head ${cls}">${label} <small style="opacity:.75;font-weight:500">(${tasks.length})</small></div>
       <div class="cal-week-body">${tasks.length ? tasks.map(t =>
-        `<div class="cal-task-item ${t.team_role}">
+        `<div class="cal-task-item ${t.team_role}" data-id="${t.id}" style="cursor:pointer" title="Open guide">
           <div class="ct-title">${escHtml(parseScopeTitle(t.title).title)}</div>
-          <div class="ct-role">${ROLES[t.team_role]?.label}</div>
+          <div class="ct-role">${ROLES[t.team_role]?.label} · ${t.task_type || 'task'}</div>
         </div>`).join('') : '<div class="cal-empty">No tasks</div>'}</div>
     </div>`;
   }).join('');
+  grid.querySelectorAll('.cal-task-item[data-id]').forEach(el => {
+    el.onclick = () => openModal(el.dataset.id);
+  });
 }
 
 /* ---- Modal open/close ---- */
 function openModal(id) {
   editingId = id || null;
-  document.getElementById('modalTitle').textContent = id ? 'Edit Task' : '+ Add Task';
+  document.getElementById('modalTitle').textContent = id ? 'Task guide' : '+ Add Task';
   document.getElementById('taskEditId').value = id || '';
   const t = id ? allTasks.find(x => x.id === id) : null;
   document.getElementById('taskTitle').value    = t?.title || '';
@@ -3721,8 +3959,15 @@ function openModal(id) {
   document.getElementById('taskPriority').value = t?.priority || 'medium';
   document.getElementById('taskStatus').value   = t?.status || 'todo';
   document.getElementById('taskWeek').value     = t?.week_number || '';
+  document.getElementById('taskDescription').value = t?.description || '';
+  if (t?.team_role && ROLES[t.team_role]) {
+    currentRole = t.team_role;
+    document.querySelectorAll('.role-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.role === currentRole);
+    });
+  }
   document.getElementById('taskModal').classList.add('open');
-  setTimeout(() => document.getElementById('taskTitle').focus(), 50);
+  setTimeout(() => document.getElementById(id ? 'taskDescription' : 'taskTitle').focus(), 50);
 }
 function closeModal() { document.getElementById('taskModal').classList.remove('open'); editingId = null; }
 
@@ -3730,12 +3975,14 @@ function closeModal() { document.getElementById('taskModal').classList.remove('o
 async function saveTask() {
   const title = document.getElementById('taskTitle').value.trim();
   if (!title) { document.getElementById('taskTitle').focus(); return; }
+  const existing = editingId ? allTasks.find(x => x.id === editingId) : null;
   const payload = {
-    team_role:   currentRole, title,
+    team_role:   existing?.team_role || currentRole, title,
     task_type:   document.getElementById('taskType').value,
     priority:    document.getElementById('taskPriority').value,
     status:      document.getElementById('taskStatus').value,
     week_number: document.getElementById('taskWeek').value ? Number(document.getElementById('taskWeek').value) : null,
+    description: document.getElementById('taskDescription').value || '',
     updated_at:  new Date().toISOString()
   };
   showSync('Saving…', '#1e40af');
@@ -3755,10 +4002,110 @@ async function updateTaskField(id, fields) {
   const idx=allTasks.findIndex(t=>t.id===id); if(idx>-1) allTasks[idx]={...allTasks[idx],...fields};
   showSync('Saved','#0891b2'); renderBoard(); renderCalendar();
 }
-async function deleteTask(id) {
-  if (supabaseReady) { const {error}=await sb.from('tasks').delete().eq('id',id); if(error){showSync('Error','#dc2626');return;} }
-  allTasks=allTasks.filter(t=>t.id!==id); showSync('Deleted','#dc2626'); renderBoard(); renderCalendar();
+async function softDeleteTask(id) {
+  if (!confirm(SOFT_DELETE_MSG)) return;
+  const t = allTasks.find(x => x.id === id);
+  const payload = { deleted_at: nowIso(), updated_at: nowIso() };
+  if (supabaseReady) {
+    const { error } = await sb.from('tasks').update(payload).eq('id', id);
+    if (error) { showSync('Error', '#dc2626'); return; }
+  }
+  allTasks = allTasks.filter(x => x.id !== id);
+  if (t) recycleTasks.unshift({ ...t, ...payload });
+  showSync('Moved to Recycle Bin', '#d97706');
+  renderBoard(); renderCalendar(); renderRecycleBin();
 }
+async function restoreTask(id) {
+  const t = recycleTasks.find(x => x.id === id);
+  const payload = { deleted_at: null, updated_at: nowIso() };
+  if (supabaseReady) {
+    const { error } = await sb.from('tasks').update(payload).eq('id', id);
+    if (error) { showSync('Restore failed', '#dc2626'); return; }
+  }
+  recycleTasks = recycleTasks.filter(x => x.id !== id);
+  if (t) allTasks.unshift({ ...t, ...payload });
+  showSync('Task restored', '#0891b2');
+  renderBoard(); renderCalendar(); renderRecycleBin();
+}
+async function permanentDeleteTask(id) {
+  if (!confirm(PERMANENT_DELETE_MSG)) return;
+  if (supabaseReady) {
+    const { error } = await sb.from('tasks').delete().eq('id', id);
+    if (error) { showSync('Delete failed', '#dc2626'); return; }
+  }
+  recycleTasks = recycleTasks.filter(x => x.id !== id);
+  showSync('Permanently deleted', '#dc2626');
+  renderRecycleBin();
+}
+
+function renderRecycleBin() {
+  const panel = document.getElementById('recyclePanel');
+  if (!panel) return;
+  const tEl = document.getElementById('rbCountTasks');
+  const kEl = document.getElementById('rbCountKeywords');
+  const cEl = document.getElementById('rbCountCosting');
+  if (tEl) tEl.textContent = '(' + recycleTasks.length + ')';
+  if (kEl) kEl.textContent = '(' + recycleKeywords.length + ')';
+  if (cEl) cEl.textContent = '(' + recycleCostItems.length + ')';
+
+  let rows = [];
+  if (recycleTab === 'tasks') {
+    rows = recycleTasks.map(t => ({
+      id: t.id,
+      title: parseScopeTitle(t.title).title,
+      sub: (ROLES[t.team_role]?.label || t.team_role) + ' · deleted ' + fmtDeletedAt(t.deleted_at),
+      restore: () => restoreTask(t.id),
+      purge: () => permanentDeleteTask(t.id)
+    }));
+  } else if (recycleTab === 'keywords') {
+    rows = recycleKeywords.map(k => ({
+      id: k.id,
+      title: k.phrase,
+      sub: (k.lane || 'seo').toUpperCase() + ' · ' + (k.priority || 'P1') + ' · deleted ' + fmtDeletedAt(k.deleted_at),
+      restore: () => restoreKeyword(k.id),
+      purge: () => permanentDeleteKeyword(k.id)
+    }));
+  } else {
+    rows = recycleCostItems.map(i => ({
+      id: i.id,
+      title: i.label || 'Costing row',
+      sub: (i.section || 'item') + ' · deleted ' + fmtDeletedAt(i.deleted_at),
+      restore: () => restoreCostItem(i.id),
+      purge: () => permanentDeleteCostItem(i.id)
+    }));
+  }
+
+  if (!rows.length) {
+    panel.innerHTML = '<div class="recycle-empty">Nothing in Recycle Bin for this tab.</div>';
+    return;
+  }
+  panel.innerHTML = '<div class="recycle-list">' + rows.map(r =>
+    `<div class="recycle-row" data-id="${r.id}">
+      <div class="recycle-row__meta">
+        <div class="recycle-row__title">${escHtml(r.title)}</div>
+        <div class="recycle-row__sub">${escHtml(r.sub)}</div>
+      </div>
+      <div class="recycle-actions">
+        <button type="button" class="btn-restore" data-act="restore">Restore</button>
+        <button type="button" class="btn-purge" data-act="purge">Delete forever</button>
+      </div>
+    </div>`
+  ).join('') + '</div>';
+
+  panel.querySelectorAll('.recycle-row').forEach((row, idx) => {
+    row.querySelector('[data-act="restore"]').onclick = () => rows[idx].restore();
+    row.querySelector('[data-act="purge"]').onclick = () => rows[idx].purge();
+  });
+}
+
+document.querySelectorAll('.recycle-tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.recycle-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    recycleTab = btn.dataset.rb;
+    renderRecycleBin();
+  };
+});
 function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 /* ---- Events ---- */
@@ -3780,9 +4127,22 @@ document.addEventListener('keydown', e => {
 /* ---- Real-time ---- */
 if(supabaseReady){
   sb.channel('tasks-rt')
-    .on('postgres_changes',{event:'INSERT',schema:'public',table:'tasks'},({new:t})=>{ if(isBusinessTask(t)) return; if(!allTasks.find(x=>x.id===t.id)){allTasks.unshift(t);renderBoard();renderCalendar();showSync('New task','#1e40af');} })
-    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'tasks'},({new:t})=>{ if(isBusinessTask(t)){ allTasks=allTasks.filter(x=>x.id!==t.id); renderBoard(); renderCalendar(); return; } const i=allTasks.findIndex(x=>x.id===t.id);if(i>-1){allTasks[i]=t;renderBoard();renderCalendar();showSync('Updated','#0891b2');} })
-    .on('postgres_changes',{event:'DELETE',schema:'public',table:'tasks'},({old:t})=>{ allTasks=allTasks.filter(x=>x.id!==t.id);renderBoard();renderCalendar(); })
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'tasks'},({new:t})=>{ if(isBusinessTask(t)||isRecycledRow(t)) return; if(!allTasks.find(x=>x.id===t.id)){allTasks.unshift(t);renderBoard();renderCalendar();showSync('New task','#1e40af');} })
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'tasks'},({new:t})=>{
+      if(isBusinessTask(t)){ allTasks=allTasks.filter(x=>x.id!==t.id); recycleTasks=recycleTasks.filter(x=>x.id!==t.id); renderBoard(); renderCalendar(); renderRecycleBin(); return; }
+      if(isRecycledRow(t)){
+        allTasks=allTasks.filter(x=>x.id!==t.id);
+        const ri=recycleTasks.findIndex(x=>x.id===t.id);
+        if(ri>-1) recycleTasks[ri]=t; else recycleTasks.unshift(t);
+      } else {
+        recycleTasks=recycleTasks.filter(x=>x.id!==t.id);
+        const i=allTasks.findIndex(x=>x.id===t.id);
+        if(i>-1) allTasks[i]=t; else allTasks.unshift(t);
+        showSync('Updated','#0891b2');
+      }
+      renderBoard(); renderCalendar(); renderRecycleBin();
+    })
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'tasks'},({old:t})=>{ allTasks=allTasks.filter(x=>x.id!==t.id); recycleTasks=recycleTasks.filter(x=>x.id!==t.id); renderBoard(); renderCalendar(); renderRecycleBin(); })
     .subscribe();
 }
 
@@ -3792,7 +4152,9 @@ document.querySelectorAll('nav a').forEach(a=>{
   a.onclick=e=>{
     if(orig) orig.call(a,e);
     if(a.dataset.s==='team-tasks'||a.dataset.s==='content-cal') loadTasks();
+    if(a.dataset.s==='recycle-bin') { loadTasks(); loadKeywords(true); loadCosting(true); }
     if(a.dataset.s==='costing') loadCosting();
+    if(a.dataset.s==='keywords') loadKeywords();
   };
 });
 
@@ -3803,6 +4165,7 @@ loadTasks();
    ============================================================ */
 let costingScenario = null;
 let costingItems = [];
+let recycleCostItems = [];
 let costingLoaded = false;
 let costingSaveTimer = null;
 let costingBusy = false;
@@ -3863,9 +4226,8 @@ function defaultSeedItems() {
     { section:'variable', label:'Payment gateway (~3% of ARPU proxy)', price:0.35, cogs:0, qty:0, rate:0, amount:0.35, driver:'flat', notes:'$/customer', sort_order:2, meta:{} },
     { section:'variable', label:'Customer support cost', price:0.2, cogs:0, qty:0, rate:0, amount:0.2, driver:'flat', notes:'$/customer', sort_order:3, meta:{} },
     { section:'variable', label:'Marketing CAC (amortized / mo)', price:1.5, cogs:0, qty:0, rate:0, amount:1.5, driver:'flat', notes:'$/customer', sort_order:4, meta:{} },
-    { section:'plan', label:'Personal Base ($8.50)', price:8.5, cogs:0, qty:0, rate:35, amount:0, driver:'flat', notes:'No dedicated number', sort_order:1, meta:{} },
-    { section:'plan', label:'Personal With US/CA Number ($15)', price:15, cogs:0, qty:0, rate:50, amount:0, driver:'flat', notes:'Primary offer', sort_order:2, meta:{} },
-    { section:'plan', label:'Standalone Number ($4.50)', price:4.5, cogs:0, qty:0, rate:15, amount:0, driver:'flat', notes:'Number only', sort_order:3, meta:{} },
+    { section:'plan', label:'US/CA Number ($3.99)', price:3.99, cogs:0, qty:0, rate:70, amount:0, driver:'flat', notes:'Primary offer', sort_order:1, meta:{} },
+    { section:'plan', label:'Number + Calling bundle ($13.98)', price:13.98, cogs:0, qty:0, rate:30, amount:0, driver:'flat', notes:'Number + $9.99 add-on', sort_order:2, meta:{} },
     { section:'addon', label:'Unlimited US/CA calling', price:9.99, cogs:0, qty:0, rate:25, amount:0, driver:'flat', notes:'Attach %', sort_order:1, meta:{} },
   ];
 }
@@ -4323,16 +4685,42 @@ async function persistItem(item) {
 }
 
 async function deleteCostItem(id) {
-  if (!confirm('Delete this row?')) return;
+  if (!confirm(SOFT_DELETE_MSG)) return;
+  const item = costingItems.find(i => i.id === id);
+  const payload = { deleted_at: nowIso(), updated_at: nowIso() };
   costingItems = costingItems.filter(i => i.id !== id);
   if (supabaseReady) {
-    const { error } = await sb.from('costing_items').delete().eq('id', id);
-    if (error) { setCostStatus('Delete error', '#dc2626'); return; }
+    const { error } = await sb.from('costing_items').update(payload).eq('id', id);
+    if (error) { setCostStatus('Move to Recycle Bin failed', '#dc2626'); return; }
   } else {
     localStorage.setItem('efone-costing-items', JSON.stringify(costingItems));
   }
-  setCostStatus('Deleted', '#dc2626');
-  renderCosting();
+  if (item) recycleCostItems.unshift({ ...item, ...payload });
+  setCostStatus('Moved to Recycle Bin', '#d97706');
+  renderCosting(); renderRecycleBin();
+}
+async function restoreCostItem(id) {
+  const item = recycleCostItems.find(i => i.id === id);
+  const payload = { deleted_at: null, updated_at: nowIso() };
+  if (supabaseReady) {
+    const { error } = await sb.from('costing_items').update(payload).eq('id', id);
+    if (error) { setCostStatus('Restore failed', '#dc2626'); return; }
+  }
+  recycleCostItems = recycleCostItems.filter(i => i.id !== id);
+  if (item) costingItems.push({ ...item, ...payload });
+  if (!supabaseReady) localStorage.setItem('efone-costing-items', JSON.stringify(costingItems));
+  setCostStatus('Row restored', '#0891b2');
+  renderCosting(); renderRecycleBin();
+}
+async function permanentDeleteCostItem(id) {
+  if (!confirm(PERMANENT_DELETE_MSG)) return;
+  if (supabaseReady) {
+    const { error } = await sb.from('costing_items').delete().eq('id', id);
+    if (error) { setCostStatus('Delete failed', '#dc2626'); return; }
+  }
+  recycleCostItems = recycleCostItems.filter(i => i.id !== id);
+  setCostStatus('Permanently deleted', '#dc2626');
+  renderRecycleBin();
 }
 
 async function addCostItem(section) {
@@ -4381,7 +4769,9 @@ async function seedCostingIfEmpty(force) {
         costingScenario = scenarios.find(s => s.is_active) || scenarios[0];
         const { data: items, error: e2 } = await sb.from('costing_items').select('*').eq('scenario_id', costingScenario.id).order('sort_order');
         if (e2) throw e2;
-        costingItems = items || [];
+        const allItems = items || [];
+        costingItems = allItems.filter(isActiveRow);
+        recycleCostItems = allItems.filter(isRecycledRow);
         if (!costingItems.length) await insertSeedItems(costingScenario.id);
         return;
       }
@@ -4437,6 +4827,7 @@ async function loadCosting(forceReload) {
       subscribeCostingRealtime();
     }
     renderCosting();
+    renderRecycleBin();
     setCostStatus(supabaseReady ? 'Synced · Supabase' : 'Local only (run supabase_costing.sql)', supabaseReady ? '#0891b2' : '#d97706');
   } catch (err) {
     console.error(err);
@@ -4457,7 +4848,12 @@ function subscribeCostingRealtime() {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'costing_items' }, async () => {
       if (!costingScenario) return;
       const { data } = await sb.from('costing_items').select('*').eq('scenario_id', costingScenario.id).order('sort_order');
-      if (data) { costingItems = data; renderCosting(); setCostStatus('Updated by team', '#1e40af'); }
+      if (data) {
+        costingItems = data.filter(isActiveRow);
+        recycleCostItems = data.filter(isRecycledRow);
+        renderCosting(); renderRecycleBin();
+        setCostStatus('Updated by team', '#1e40af');
+      }
     })
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'costing_scenarios' }, async ({ new: s }) => {
       if (costingScenario && s.id === costingScenario.id) {
@@ -4481,7 +4877,9 @@ document.getElementById('costSeedBtn')?.addEventListener('click', async () => {
     await seedCostingIfEmpty(true);
     if (supabaseReady && costingScenario) {
       const { data } = await sb.from('costing_items').select('*').eq('scenario_id', costingScenario.id).order('sort_order');
-      costingItems = data || costingItems;
+      const allItems = data || costingItems;
+      costingItems = allItems.filter(isActiveRow);
+      recycleCostItems = allItems.filter(isRecycledRow);
       const { data: sc } = await sb.from('costing_scenarios').select('*').eq('id', costingScenario.id).single();
       if (sc) costingScenario = sc;
     }
@@ -4492,6 +4890,401 @@ document.getElementById('costSeedBtn')?.addEventListener('click', async () => {
     setCostStatus('Reset failed — run updated supabase_costing.sql', '#dc2626');
   }
 });
+
+
+/* ============================================================
+   KEYWORD BANK — CRUD + Supabase (remaining rows = FINAL)
+   ============================================================ */
+let kwRows = [];
+let recycleKeywords = [];
+let kwLoaded = false;
+let kwFilter = 'all';
+let kwBusy = false;
+let kwRtBound = false;
+let kwSaveTimers = {};
+
+function defaultKeywordSeed() {
+  const rows = [];
+  const add = (lane, priority, geo, phrase, notes, sort) => {
+    rows.push({ lane, priority, geo, phrase, notes: notes || '', sort_order: sort });
+  };
+  let s = 1;
+  // ASO
+  [
+    ['second phone number', 'Core category'],
+    ['virtual number', 'Core category'],
+    ['virtual number app', 'Play/App discovery'],
+    ['second line', 'Second line app pattern'],
+    ['second line app', 'ASO listing pattern'],
+    ['US Canada number', 'Exact product'],
+    ['us number', 'Short ASO seed'],
+    ['usa number', 'Short ASO seed'],
+    ['canada number', 'Short ASO seed'],
+    ['private number', 'Work/personal separation'],
+    ['keep personal number private', 'Privacy-of-personal-line angle'],
+    ['freelancer', 'ICP seed for keyword field'],
+    ['upwork', 'ICP seed — client calls, not OTP promise'],
+    ['fiverr', 'ICP seed — client calls'],
+    ['sms', 'Feature seed'],
+    ['wifi', 'Feature seed'],
+    ['pakistan', 'Geo seed'],
+    ['india', 'Geo seed'],
+    ['bangladesh', 'Geo seed'],
+    ['american', 'Geo/intent seed'],
+    ['abroad', 'From-abroad intent'],
+    ['2nd', 'Synonym for second'],
+    ['voip', 'Category seed — use carefully'],
+  ].forEach(([p, n]) => add('aso', 'P0', 'all', p, n, s++));
+
+  // SEO P0
+  [
+    ['pk', 'how to get a USA phone number in Pakistan'],
+    ['pk', 'how to get us phone number from pakistan'],
+    ['in', 'how to get a US phone number from India'],
+    ['in', 'how to get us phone number from india'],
+    ['bd', 'how to get a USA number in Bangladesh'],
+    ['bd', 'how to get usa number in bangladesh'],
+    ['pk', 'get US Canada number from Pakistan'],
+    ['pk', 'buy USA Canada number from Pakistan'],
+    ['all', 'virtual us phone number'],
+    ['all', 'buy usa phone number'],
+    ['all', 'canada virtual phone number'],
+    ['all', 'second phone number app'],
+    ['all', 'virtual phone number app'],
+    ['all', 'us number for freelancers'],
+    ['all', 'virtual number for freelancer'],
+    ['all', 'US number for client calls'],
+    ['pk', 'call us clients from pakistan'],
+    ['all', 'how to get us phone number without sim'],
+    ['in', 'best app to get a US number in India'],
+    ['all', 'cheap international calling app'],
+  ].forEach(([g, p]) => add('seo', 'P0', g, p, 'Month-1 priority', s++));
+
+  // SEO P1
+  [
+    ['in', 'us phone number from india'],
+    ['bd', 'us phone number bangladesh'],
+    ['pk', 'canada phone number pakistan'],
+    ['in', 'get canadian phone number from india'],
+    ['all', 'phone number for upwork clients'],
+    ['all', 'us phone number for llc'],
+    ['all', 'wifi calling us number'],
+    ['all', 'cheap us canada phone number app'],
+    ['all', 'unlimited us canada calling'],
+    ['all', 'us number from abroad'],
+    ['all', 'real us phone number'],
+    ['all', 'dedicated us number'],
+    ['all', '+1 phone number'],
+    ['all', 'american phone number'],
+    ['all', 'call canada clients'],
+    ['all', 'fiverr phone number'],
+    ['all', 'second line for work'],
+  ].forEach(([g, p]) => add('seo', 'P1', g, p, '', s++));
+
+  // SEO P2
+  [
+    ['general', 'new york virtual number'],
+    ['general', 'toronto virtual number'],
+    ['general', 'vancouver phone number'],
+    ['all', 'us number for amazon seller'],
+    ['all', 'business caller id usa'],
+  ].forEach(([g, p]) => add('seo', 'P2', g, p, 'Later', s++));
+
+  // LLMO
+  [
+    ['pk', 'how to get a USA cell number while living in Pakistan'],
+    ['pk', 'how do I get a US number in Pakistan'],
+    ['pk', 'how to buy a Canada/USA number from Pakistan'],
+    ['pk', 'how to get a USA phone number in Pakistan for free'],
+    ['pk', 'how to call US clients from Pakistan cheaply'],
+    ['pk', 'Can I get a Canada number in Pakistan for freelance work?'],
+    ['in', 'best app to get a US number in India'],
+    ['in', 'How to get a US phone number from India for freelancing?'],
+    ['in', 'Can I get a Canadian phone number in India without traveling?'],
+    ['bd', 'How to get a USA phone number in Bangladesh for freelancing?'],
+    ['bd', 'How to call US clients from Bangladesh with a US caller ID?'],
+    ['general', 'How can I get a real US phone number if I do not live in the USA?'],
+    ['general', 'Do I need a physical SIM to have a +1 US or Canada number?'],
+    ['general', 'Can I buy a USA phone number online without a US address?'],
+    ['general', 'What does USA/Canada unlimited calling from $9.99 include?'],
+    ['general', 'Will a $3.99 US number plan include calls and texts?'],
+    ['general', 'How do freelancers get a professional US number for client calls?'],
+    ['general', 'Virtual number vs second phone number app — what is the difference?'],
+    ['all', 'how to get a virtual US/Canada number for Fiverr/Upwork clients'],
+  ].forEach(([g, p]) => add('llmo', g === 'general' ? 'P1' : 'P0', g, p, 'AI/answer-engine phrasing', s++));
+
+  // Content hooks
+  [
+    ['all', 'Get a real US or Canada number from $3.99'],
+    ['all', 'Call US clients with a local-looking American number'],
+    ['pk', 'US number for freelancers in Pakistan'],
+    ['all', 'Unlimited US & Canada calling from $9.99'],
+    ['all', 'No SIM. No US address. Number in minutes.'],
+    ['all', 'Second line for work — keep personal number private'],
+    ['in', 'US number for freelancers in India'],
+    ['bd', 'US number for freelancers in Bangladesh'],
+  ].forEach(([g, p]) => add('content', 'P1', g, p, 'Carousel / Reel / Post hook', s++));
+
+  return rows;
+}
+
+function setKwStatus(text, color) {
+  const el = document.getElementById('kwStatus');
+  if (!el) return;
+  el.innerHTML = text;
+  if (color) el.style.color = color;
+}
+
+function filteredKeywords() {
+  const list = kwFilter === 'all' ? kwRows.slice() : kwRows.filter(r => r.lane === kwFilter);
+  return list.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0) || String(a.phrase).localeCompare(String(b.phrase)));
+}
+
+function renderKeywords() {
+  const tb = document.getElementById('tbodyKeywords');
+  if (!tb) return;
+  const rows = filteredKeywords();
+  tb.innerHTML = rows.map(r => `<tr data-id="${r.id}">
+    <td><input type="text" data-f="phrase" value="${escHtml(r.phrase || '')}"></td>
+    <td><select data-f="lane">
+      <option value="aso"${r.lane==='aso'?' selected':''}>ASO</option>
+      <option value="seo"${r.lane==='seo'?' selected':''}>SEO</option>
+      <option value="llmo"${r.lane==='llmo'?' selected':''}>LLMO</option>
+      <option value="content"${r.lane==='content'?' selected':''}>Content</option>
+    </select></td>
+    <td><select data-f="priority">
+      <option value="P0"${r.priority==='P0'?' selected':''}>P0</option>
+      <option value="P1"${r.priority==='P1'?' selected':''}>P1</option>
+      <option value="P2"${r.priority==='P2'?' selected':''}>P2</option>
+    </select></td>
+    <td><select data-f="geo">
+      <option value="all"${r.geo==='all'?' selected':''}>All</option>
+      <option value="pk"${r.geo==='pk'?' selected':''}>PK</option>
+      <option value="in"${r.geo==='in'?' selected':''}>IN</option>
+      <option value="bd"${r.geo==='bd'?' selected':''}>BD</option>
+      <option value="general"${r.geo==='general'?' selected':''}>General</option>
+    </select></td>
+    <td><input type="text" data-f="notes" value="${escHtml(r.notes || '')}" placeholder="optional"></td>
+    <td><button type="button" class="del-row" title="Delete">&times;</button></td>
+  </tr>`).join('');
+
+  tb.querySelectorAll('tr').forEach(tr => {
+    const item = kwRows.find(i => i.id === tr.dataset.id);
+    if (!item) return;
+    tr.querySelectorAll('input,select').forEach(inp => {
+      inp.onchange = inp.oninput = () => {
+        const f = inp.dataset.f;
+        item[f] = inp.value;
+        scheduleKwSave(item);
+        updateKwCounts();
+      };
+    });
+    tr.querySelector('.del-row').onclick = () => deleteKeyword(item.id);
+  });
+  updateKwCounts();
+}
+
+function updateKwCounts() {
+  const n = kwRows.length;
+  const el = document.getElementById('kwFinalCount');
+  if (el) el.textContent = String(n);
+  const counts = { aso:0, seo:0, llmo:0, content:0 };
+  kwRows.forEach(r => { if (counts[r.lane] != null) counts[r.lane]++; });
+  const br = document.getElementById('kwLaneBreakdown');
+  if (br) br.textContent = `ASO ${counts.aso} · SEO ${counts.seo} · LLMO ${counts.llmo} · Content ${counts.content}. Deleted rows move to Recycle Bin first.`;
+  setKwStatus(`<strong>${n}</strong> final keywords` + (supabaseReady ? ' · Synced' : ' · Local'), supabaseReady ? '#0891b2' : '#d97706');
+}
+
+function scheduleKwSave(item) {
+  setKwStatus('Saving…', '#1e40af');
+  clearTimeout(kwSaveTimers[item.id]);
+  kwSaveTimers[item.id] = setTimeout(() => persistKeyword(item), 400);
+}
+
+async function persistKeyword(item) {
+  item.updated_at = new Date().toISOString();
+  if (!supabaseReady) {
+    localStorage.setItem('efone-marketing-keywords', JSON.stringify(kwRows));
+    setKwStatus(`<strong>${kwRows.length}</strong> final keywords · Saved locally`, '#d97706');
+    return;
+  }
+  const payload = {
+    phrase: item.phrase,
+    lane: item.lane,
+    priority: item.priority,
+    geo: item.geo || 'all',
+    notes: item.notes || '',
+    sort_order: item.sort_order || 0,
+    updated_at: item.updated_at
+  };
+  const { error } = await sb.from('marketing_keywords').update(payload).eq('id', item.id);
+  if (error) { setKwStatus('Save error — run supabase_keywords.sql', '#dc2626'); console.error(error); return; }
+  setKwStatus(`<strong>${kwRows.length}</strong> final keywords · Saved`, '#0891b2');
+}
+
+async function deleteKeyword(id) {
+  if (!confirm(SOFT_DELETE_MSG)) return;
+  const item = kwRows.find(r => r.id === id);
+  const payload = { deleted_at: nowIso(), updated_at: nowIso() };
+  kwRows = kwRows.filter(r => r.id !== id);
+  if (supabaseReady) {
+    const { error } = await sb.from('marketing_keywords').update(payload).eq('id', id);
+    if (error) { setKwStatus('Move to Recycle Bin failed', '#dc2626'); return; }
+  } else {
+    localStorage.setItem('efone-marketing-keywords', JSON.stringify(kwRows));
+  }
+  if (item) recycleKeywords.unshift({ ...item, ...payload });
+  renderKeywords(); renderRecycleBin();
+}
+async function restoreKeyword(id) {
+  const item = recycleKeywords.find(r => r.id === id);
+  const payload = { deleted_at: null, updated_at: nowIso() };
+  if (supabaseReady) {
+    const { error } = await sb.from('marketing_keywords').update(payload).eq('id', id);
+    if (error) { setKwStatus('Restore failed', '#dc2626'); return; }
+  }
+  recycleKeywords = recycleKeywords.filter(r => r.id !== id);
+  if (item) kwRows.push({ ...item, ...payload });
+  if (!supabaseReady) localStorage.setItem('efone-marketing-keywords', JSON.stringify(kwRows));
+  renderKeywords(); renderRecycleBin();
+}
+async function permanentDeleteKeyword(id) {
+  if (!confirm(PERMANENT_DELETE_MSG)) return;
+  if (supabaseReady) {
+    const { error } = await sb.from('marketing_keywords').delete().eq('id', id);
+    if (error) { setKwStatus('Delete failed', '#dc2626'); return; }
+  }
+  recycleKeywords = recycleKeywords.filter(r => r.id !== id);
+  renderRecycleBin();
+}
+
+async function addKeyword() {
+  const phrase = (document.getElementById('kwPhrase')?.value || '').trim();
+  if (!phrase) { alert('Enter a keyword / phrase'); return; }
+  const row = {
+    phrase,
+    lane: document.getElementById('kwLane')?.value || 'seo',
+    priority: document.getElementById('kwPriority')?.value || 'P1',
+    geo: document.getElementById('kwGeo')?.value || 'all',
+    notes: '',
+    sort_order: (kwRows.reduce((m, r) => Math.max(m, r.sort_order || 0), 0) + 1)
+  };
+  if (supabaseReady) {
+    const { data, error } = await sb.from('marketing_keywords').insert(row).select().single();
+    if (error) { setKwStatus('Add error — run supabase_keywords.sql', '#dc2626'); console.error(error); return; }
+    kwRows.push(data);
+  } else {
+    row.id = localId();
+    kwRows.push(row);
+    localStorage.setItem('efone-marketing-keywords', JSON.stringify(kwRows));
+  }
+  const inp = document.getElementById('kwPhrase');
+  if (inp) inp.value = '';
+  renderKeywords();
+}
+
+async function insertKeywordSeed() {
+  const seed = defaultKeywordSeed();
+  if (supabaseReady) {
+    const { data, error } = await sb.from('marketing_keywords').insert(seed).select();
+    if (error) throw error;
+    kwRows = data || [];
+  } else {
+    kwRows = seed.map((r, i) => ({ ...r, id: localId(), sort_order: r.sort_order || i + 1 }));
+    localStorage.setItem('efone-marketing-keywords', JSON.stringify(kwRows));
+  }
+}
+
+async function seedKeywords(force) {
+  if (kwBusy) return;
+  kwBusy = true;
+  try {
+    if (supabaseReady) {
+      if (force) {
+        await sb.from('marketing_keywords').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+        await insertKeywordSeed();
+        return;
+      }
+      const { data, error } = await sb.from('marketing_keywords').select('*').order('sort_order');
+      if (error) throw error;
+      if (data && data.length) {
+        kwRows = data.filter(isActiveRow);
+        recycleKeywords = data.filter(isRecycledRow);
+        return;
+      }
+      await insertKeywordSeed();
+      return;
+    }
+    if (!force) {
+      const raw = localStorage.getItem('efone-marketing-keywords');
+      if (raw) { kwRows = JSON.parse(raw); return; }
+    }
+    await insertKeywordSeed();
+  } finally {
+    kwBusy = false;
+  }
+}
+
+async function loadKeywords(forceReload) {
+  if (kwLoaded && !forceReload) { renderKeywords(); return; }
+  try {
+    await seedKeywords(false);
+    kwLoaded = true;
+    subscribeKeywordsRealtime();
+    renderKeywords(); renderRecycleBin();
+  } catch (e) {
+    console.error(e);
+    setKwStatus('Load failed — run supabase_keywords.sql in Supabase', '#dc2626');
+    // local fallback seed
+    try {
+      await insertKeywordSeed();
+      kwLoaded = true;
+      renderKeywords();
+    } catch (_) {}
+  }
+}
+
+function subscribeKeywordsRealtime() {
+  if (!supabaseReady || kwRtBound) return;
+  kwRtBound = true;
+  sb.channel('keywords-rt')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'marketing_keywords' }, async () => {
+      if (kwBusy) return;
+      const { data } = await sb.from('marketing_keywords').select('*').order('sort_order');
+      const all = data || [];
+      kwRows = all.filter(isActiveRow);
+      recycleKeywords = all.filter(isRecycledRow);
+      renderKeywords(); renderRecycleBin();
+      setKwStatus(`<strong>${kwRows.length}</strong> final keywords · Live sync`, '#0891b2');
+    })
+    .subscribe();
+}
+
+document.getElementById('kwFilters')?.querySelectorAll('button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#kwFilters button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    kwFilter = btn.dataset.lane || 'all';
+    renderKeywords();
+  };
+});
+document.getElementById('kwAddBtn')?.addEventListener('click', addKeyword);
+document.getElementById('kwPhrase')?.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); addKeyword(); }
+});
+document.getElementById('kwReloadBtn')?.addEventListener('click', () => loadKeywords(true));
+document.getElementById('kwSeedBtn')?.addEventListener('click', async () => {
+  if (!confirm('Replace ALL keywords with the research seed? Your deletes/edits will be wiped.')) return;
+  try {
+    await seedKeywords(true);
+    renderKeywords();
+    setKwStatus(`<strong>${kwRows.length}</strong> final keywords · Reseeded`, '#0891b2');
+  } catch (e) {
+    console.error(e);
+    setKwStatus('Seed failed — run supabase_keywords.sql', '#dc2626');
+  }
+});
+
 
 </script>
 </body>

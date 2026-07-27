@@ -58,8 +58,9 @@ ALTER PUBLICATION supabase_realtime ADD TABLE checklist;
 
 
 -- ============================================================
---  DONE (checklist). Also run supabase_costing.sql for Costing Calculator.
+--  DONE (checklist). Also run:
+--    supabase_tasks.sql      — team tasks + calendar
+--    supabase_keywords.sql   — keyword bank
+--    supabase_costing.sql    — costing calculator
+--    supabase_soft_delete.sql — recycle bin (deleted_at columns)
 -- ============================================================
-
--- See supabase_costing.sql for:
---   costing_scenarios + costing_items (RLS + realtime)
