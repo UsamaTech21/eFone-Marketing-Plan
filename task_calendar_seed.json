@@ -1,12 +1,12 @@
 [
   {
     "team_role": "seo_dev",
-    "title": "ASO: App title eFone US Phone Number + subtitle $3.99",
+    "title": "ASO: App Store + Play Store metadata ($3.99)",
     "task_type": "seo",
     "priority": "critical",
     "status": "todo",
     "week_number": 1,
-    "description": "GUIDE\n1. App Store Connect → title ≤30: eFone: US Phone Number\n2. Subtitle ≤30: Canada Call & Text $3.99\n3. Keyword field (no competitor brands): virtual,second,2nd,wifi,sms,freelancer,upwork,american,abroad,pakistan,india,bangladesh\n4. Do not repeat title/subtitle words in keyword field.\nCTA: Submit for review after screenshots."
+    "description": "GUIDE — paste from Audit → Ready to Paste\n\n🍎 APP STORE\n1. Title ≤30: eFone: US & Canada Number\n2. Subtitle ≤30: Call, SMS & OTP Verify (no price in subtitle — price in promo + description + SS2)\n3. Keywords (97 chars, commas, no spaces): virtual,second,2nd,sms,otp,verify,receive,wifi,voip,upwork,fiverr,client,pakistan,india,bangladesh\n4. Promo text + full description from portal\n5. Submit with new screenshots\n\n🤖 PLAY STORE\n1. Title: eFone: US/Canada Number\n2. Short desc ≤80: US/Canada number for calls, SMS & OTP. From $3.99/mo. Free eFone-to-eFone calls.\n3. Long description from portal (keyword-first opening)\n4. Category: Communication · update graphics to match Personal\nCTA: Both stores live before Week 2 content push."
   },
   {
     "team_role": "seo_dev",

@@ -121,8 +121,8 @@ SEO_BACKLINKS = [
 ]
 
 FOUNDATION = [
-    ("seo_dev", "ASO: App title eFone US Phone Number + subtitle $3.99", "seo", "critical", 1,
-     "GUIDE\n1. App Store Connect → title ≤30: eFone: US Phone Number\n2. Subtitle ≤30: Canada Call & Text $3.99\n3. Keyword field (no competitor brands): virtual,second,2nd,wifi,sms,freelancer,upwork,american,abroad,pakistan,india,bangladesh\n4. Do not repeat title/subtitle words in keyword field.\nCTA: Submit for review after screenshots."),
+    ("seo_dev", "ASO: App Store + Play Store metadata", "seo", "critical", 1,
+     "GUIDE\n1. App Store Connect → title ≤30: eFone: US & Canada Number\n2. Subtitle ≤30: Call, SMS & OTP Verify (no price in subtitle)\n3. Keyword field (97 chars, no competitor brands, no title/subtitle repeats):\n   virtual,second,2nd,sms,otp,verify,receive,wifi,voip,upwork,fiverr,client,pakistan,india,bangladesh\n4. Paste full long description from Audit → App Store ASO Pack.\n5. Promo text ($3.99) + mention free eFone-to-eFone + OTP in description + SS4.\nCTA: Submit for review after screenshots."),
     ("seo_dev", "ASO: Upload 5 iPhone screenshots (Hero → Setup)", "design", "critical", 1,
      "GUIDE — 5 screens\n1. Hero: Get a real US or Canada number\n2. Price: from $3.99\n3. Use case: Call US clients\n4. Features: Calls / SMS / Voicemail\n5. Setup in under 3 minutes\nAvoid: group call, Business tier pricing, enterprise features."),
     ("seo_dev", "Fix /personal page: $3.99 framing + strong CTA", "dev", "critical", 1,

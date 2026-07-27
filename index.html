@@ -1703,7 +1703,7 @@ body { overflow-x: hidden; }
     </div>
     <div class="ss-item ss-good">
       <img src="public/appstore-ss4-features.png" alt="App Store screenshot 4 features">
-      <div class="ss-cap">SS4 · P1 Features — Calls, SMS &amp; Voicemail</div>
+      <div class="ss-cap">SS4 · P1 Features — Calls, SMS, OTP &amp; Voicemail</div>
     </div>
     <div class="ss-item ss-good">
       <img src="public/appstore-ss5-setup.png" alt="App Store screenshot 5 setup">
@@ -1718,7 +1718,7 @@ body { overflow-x: hidden; }
       <tr><td>2</td><td><strong>"Designed for iPad. Not Verified for macOS" Label Visible</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>In App Store Connect, set the primary device target to iPhone. Submit all new screenshots in iPhone format exclusively. Remove the iPad primary SKU designation.</td></tr>
       <tr><td>3</td><td><strong>Screenshots Display the Wrong Product Features</strong></td><td><span class="sev-badge sev-p0">Critical · P0</span></td><td>Produce 5 new iPhone-only screenshots using the locked content brief below (Hero → Price → Use case → Features → Setup). Remove all iPad screenshots. First 3 screens drive most installs.</td></tr>
       <tr><td>4</td><td><strong>Developer Name: "Wireless Xperts Inc", Brand Mismatch</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Update the company display name in the Apple Developer account to align with the eFone or Onevision.io brand. Consistency across all platform-facing identifiers is required.</td></tr>
-      <tr><td>5</td><td><strong>App Title Contains No Search Keywords</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Title: "eFone: US &amp; Canada Number". Subtitle: "Freelancer Phone · No Ads". Keyword field: see ASO pack below. Do not repeat title/subtitle words in the keyword field.</td></tr>
+      <tr><td>5</td><td><strong>App Title Contains No Search Keywords</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Use locked ASO pack below: Title + Subtitle + Keyword field + Description. SEO + Web Dev updates in App Store Connect Week 1.</td></tr>
       <tr><td>6</td><td><strong>"Contains Advertising" Declaration Active</strong></td><td><span class="sev-badge sev-high">High · P1</span></td><td>Review and correct the advertising declaration in App Store Connect. If the app does not serve third-party ads, remove the declaration. If it does, consider eliminating ads from the paid subscription tier entirely.</td></tr>
       <tr><td>7</td><td><strong>Accessibility Features Not Declared</strong></td><td><span class="sev-badge sev-med">Medium · P2</span></td><td>Declare supported accessibility features in App Store Connect. This is a five-minute administrative action that ensures compliance and removes a negative signal from the listing.</td></tr>
     </tbody>
@@ -1741,8 +1741,8 @@ body { overflow-x: hidden; }
         <td><strong>2</strong></td>
         <td><span class="sev-badge sev-p0">P0</span></td>
         <td><strong>Pricing</strong><br><small>Trust + value</small></td>
-        <td><strong>US &amp; Canada Number Only $3.99</strong><br>Plus calling from $8.50/mo · No ads</td>
-        <td>Hero price $3.99 for dedicated US/CA number. Secondary: Base calling $8.50. Trust line: No ads · No VPN tricks · Cancel anytime.</td>
+        <td><strong>US &amp; Canada Number Only $3.99</strong><br>Unlimited US/CA calling from $9.99</td>
+        <td>Hero price $3.99 for dedicated US/CA number. Add-on: Unlimited US/CA calling from $9.99. Trust line: No ads · No VPN tricks · Cancel anytime.</td>
       </tr>
       <tr>
         <td><strong>3</strong></td>
@@ -1755,8 +1755,8 @@ body { overflow-x: hidden; }
         <td><strong>4</strong></td>
         <td><span class="sev-badge sev-high">P1</span></td>
         <td><strong>Features</strong><br><small>Product proof</small></td>
-        <td><strong>Calls, SMS &amp; Voicemail in One App</strong><br>Second number without a second SIM</td>
-        <td>3 mini panels: Calls · SMS · Voicemail. Bullets: forwarding, voicemail, international. Avoid: AI help desk, IVR.</td>
+        <td><strong>Calls, SMS, OTP &amp; Voicemail</strong><br>Free eFone-to-eFone when both have app</td>
+        <td>4 mini panels: Calls · SMS/OTP · Voicemail · Free eFone calls. Bullets: receive OTP codes, Wi‑Fi calling, visual VM. Avoid: AI help desk, IVR.</td>
       </tr>
       <tr>
         <td><strong>5</strong></td>
@@ -1770,16 +1770,95 @@ body { overflow-x: hidden; }
 
   <div class="info"><b>Visual rules:</b> iPhone 6.7" + 6.5" portrait only. Max 6–8 word headline. Blue #2563eb + cyan #0891b2 + white. First 3 screens are highest CTR. Generate AI images in this order: SS1 → SS2 → SS3 → SS4 → SS5.</div>
 
-  <h3>App Store ASO Pack (Locked Metadata)</h3>
+  <div class="audit-alert audit-alert--warning"><strong>Current listing problems (Jul 2026 screenshots):</strong> App Store title = <code>eFone</code> only · subtitle = <code>eFone</code> again (wasted) · description = old business/identity copy · screenshots = group call / encryption (wrong product) · category = Business · "Contains Advertising" on. Play Store = same wrong graphics + 3.9★ · developer still shows legacy brands. Replace everything below.</div>
+
+  <h3>🍎 App Store — Ready to Paste (SEO + Web Dev)</h3>
+  <div class="info"><b>Who updates:</b> App Store Connect · Week 1 · needs app review for title/subtitle/description · promo text anytime.</div>
+
   <div class="tbl-wrap"><table>
-    <thead><tr><th>Field</th><th>Locked copy</th><th>Limit</th></tr></thead>
+    <thead><tr><th>Field</th><th>Copy (paste as-is)</th><th>Chars</th></tr></thead>
     <tbody>
-      <tr><td><b>Title</b></td><td>eFone: US &amp; Canada Number</td><td>30 chars</td></tr>
-      <tr><td><b>Subtitle</b></td><td>Freelancer Phone · No Ads</td><td>30 chars</td></tr>
-      <tr><td><b>Keyword field</b></td><td><code>virtual,second,voip,Pakistan,Upwork,international,TextNow,verify,OTP,line,SMS,India,Bangladesh</code></td><td>100 chars, commas, no spaces, no title/subtitle repeats</td></tr>
-      <tr><td><b>Promo text</b></td><td>Get a real US or Canada number for only $3.99/mo. Call &amp; text US clients from Pakistan, India &amp; Bangladesh. No ads. eFone.app is the official app.</td><td>170 chars</td></tr>
+      <tr><td><b>Title</b></td><td><code>eFone: US &amp; Canada Number</code></td><td>25 / 30</td></tr>
+      <tr><td><b>Subtitle</b></td><td><code>Call, SMS &amp; OTP Verify</code></td><td>24 / 30</td></tr>
+      <tr><td><b>Keyword field</b></td><td><code>virtual,second,2nd,sms,otp,verify,receive,wifi,voip,upwork,fiverr,client,pakistan,india,bangladesh</code></td><td>97 / 100</td></tr>
+      <tr><td><b>Promotional text</b></td><td>Get a real US or Canada number from $3.99/mo. Calls, SMS, voicemail &amp; OTP on your +1 line. Free eFone-to-eFone calls worldwide. eFone.app — Official.</td><td>~155 / 170</td></tr>
     </tbody>
   </table></div>
+  <div class="info"><b>Subtitle note:</b> Features &amp; use-case only — <b>never put price in subtitle</b>. Price goes in promo text, description opening, and SS2 screenshot. Subtitle adds what title misses: OTP, SMS, calls.<br>
+  <b>Keyword field note:</b> Commas, <b>no spaces</b> after commas (saves characters). Hidden field — powers App Store search + relevance. No competitor brand names.</div>
+
+  <div class="audit-alert audit-alert--success" style="font-size:13.5px;line-height:1.65;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;"><strong>Description — full (App Store Connect → Description)</strong>
+
+Get your own US or Canada phone number — starting at $3.99/month.
+
+Make calls, send texts, receive OTP verification codes, and manage voicemail — all from one +1 line. No SIM card. No US or Canada address needed. Built for freelancers on Upwork and Fiverr, and anyone abroad who needs a real US or Canada number.
+
+KEY FEATURES
+• Real US &amp; Canada virtual numbers
+• Calls, SMS &amp; visual voicemail in one app
+• Receive OTP / SMS verification on your number
+• Unlimited US/Canada calling add-on from $9.99/month
+• Free eFone-to-eFone calls worldwide (both users on eFone)
+• HD Wi‑Fi calling — works from Pakistan, India &amp; Bangladesh
+• Web phone in your browser
+• Second line — keep your personal number private
+
+WHO IT'S FOR
+• Freelancers who need a professional +1 for US/Canada clients
+• Remote workers receiving OTP or SMS on a US/Canada number
+• Anyone who wants a second number without a second phone
+
+WHY eFONE
+Transparent pricing. No VPN tricks. eFone.app is the official app.
+
+Download eFone and get your number in minutes.</div>
+
+  <div class="info"><b>Description — first 3 lines only</b> (what users see before "more" — highest ASO weight):<br>
+  1) Get your own US or Canada phone number — starting at $3.99/month.<br>
+  2) Make calls, send texts, receive OTP codes, and manage voicemail — no SIM, no US/Canada address.<br>
+  3) Free eFone-to-eFone calls when both people have the app. Built for Upwork, Fiverr &amp; remote client work.</div>
+
+  <h3>🤖 Google Play Store — Ready to Paste (SEO + Web Dev)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Field</th><th>Copy (paste as-is)</th><th>Chars</th></tr></thead>
+    <tbody>
+      <tr><td><b>Title</b></td><td><code>eFone: US/Canada Number</code></td><td>22 / 30</td></tr>
+      <tr><td><b>Short description</b></td><td>US/Canada number for calls, SMS &amp; OTP. From $3.99/mo. Free eFone-to-eFone calls.</td><td>~72 / 80</td></tr>
+      <tr><td><b>Category</b></td><td>Communication (keep) · ensure NOT business-only messaging in text</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="info"><b>Play Store difference:</b> No separate keyword field — Google reads <b>title + short description + long description</b> for search. Repeat important terms naturally (US number, Canada number, OTP, virtual number, freelancer) in the long description without stuffing.</div>
+
+  <div class="audit-alert audit-alert--success" style="font-size:13.5px;line-height:1.65;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;"><strong>Long description — full (Play Console → Main store listing)</strong>
+
+Get your own US or Canada virtual phone number, starting at $3.99/month.
+
+eFone gives you a real US or Canada number for calls, texts, voicemail, and OTP verification — no SIM card, no US address, no extra phone needed.
+
+WHO USES eFONE
+• Freelancers on Upwork &amp; Fiverr who need a professional US/Canada number for clients
+• Anyone who needs to receive OTP/SMS verification on a US or Canada number
+• People who want a second number to keep their personal number private
+• Anyone calling the US or Canada regularly at low rates
+
+KEY FEATURES
+• Real US &amp; Canada virtual numbers
+• Calls, SMS &amp; voicemail — all in one app
+• Receive OTP verification codes on your +1 line
+• Unlimited US/Canada calling from $9.99/month
+• Free eFone-to-eFone calls anywhere in the world
+• HD calls over Wi‑Fi or mobile data
+• Web phone — call from your browser
+• Works from Pakistan, India, Bangladesh &amp; worldwide
+
+PRICING
+• US/Canada number from $3.99/month
+• Unlimited US/Canada calling add-on from $9.99/month
+• No hidden fees · cancel anytime
+
+Download eFone and get your US or Canada number in minutes. Official app: eFone.app</div>
+
+  <h3>App Store ASO Pack (strategy reference)</h3>
 
   <h3>ASO Keyword Research, Priority Map</h3>
   <div class="tbl-wrap audit-tbl"><table>
@@ -1788,21 +1867,40 @@ body { overflow-x: hidden; }
       <tr><td><strong>A</strong></td><td>US phone number</td><td>Core</td><td>High</td><td>Title</td></tr>
       <tr><td><strong>A</strong></td><td>second number / virtual number</td><td>Core</td><td>Medium</td><td>Keyword field</td></tr>
       <tr><td><strong>B</strong></td><td>US number Pakistan</td><td>Geo + intent</td><td>Low–Med</td><td>Keyword + SS3</td></tr>
-      <tr><td><strong>B</strong></td><td>freelancer phone / Upwork phone</td><td>ICP</td><td>Low</td><td>Subtitle + keyword</td></tr>
+      <tr><td><strong>B</strong></td><td>freelancer / Upwork / Fiverr</td><td>ICP</td><td>Low</td><td>Description + keyword field (not subtitle)</td></tr>
       <tr><td><strong>B</strong></td><td>Canada number / VoIP calling</td><td>Geo / category</td><td>Medium–High</td><td>Title / keyword</td></tr>
-      <tr><td><strong>C</strong></td><td>TextNow alternative</td><td>Displacement</td><td>Low</td><td>Keyword + description</td></tr>
-      <tr><td><strong>C</strong></td><td>international calling / second phone number</td><td>Feature / long-tail</td><td>Medium</td><td>Keyword field</td></tr>
-      <tr><td><strong>D</strong></td><td>2SIM (competitor)</td><td>Brand conquest</td><td>Low</td><td>Keyword field only</td></tr>
-      <tr style="background:#fff5f5"><td colspan="5"><strong>Out of scope:</strong> business phone system, PBX, cloud phone, team, seats, enterprise (Business product deferred).</td></tr>
+      <tr><td><strong>C</strong></td><td>OTP verification / SMS verify</td><td>Feature — receive codes on US/CA number</td><td>Medium</td><td>Keyword field + description + SS4</td></tr>
+      <tr><td><strong>C</strong></td><td>free eFone-to-eFone calls</td><td>Feature — both users on app = free worldwide</td><td>Low</td><td>Description + promo + Reels</td></tr>
+      <tr><td><strong>C</strong></td><td>wifi calling / visual voicemail</td><td>Feature / long-tail</td><td>Medium</td><td>Keyword field + SS4</td></tr>
+      <tr style="background:#fff5f5"><td colspan="5"><strong>Out of scope:</strong> business phone system, PBX, cloud phone, team, seats, enterprise · <strong>Not in keyword field:</strong> competitor brand names (no TextNow, 2SIM, etc.).</td></tr>
     </tbody>
   </table></div>
 
   <div class="audit-alert audit-alert--success">
-    <strong>Description first 3 lines (highest ASO weight):</strong><br>
-    eFone gives you a real US or Canada phone number for calls and SMS, built for freelancers on Upwork, Fiverr, and remote client work.<br><br>
-    Plans start at $8.50/month for US &amp; Canada calling. Add a dedicated US or Canada number for only $3.99/month. No ads. No VPN tricks.<br><br>
-    Use eFone as your second number: voicemail, call forwarding, and international calling in one app. eFone.app is the official app.
+    <strong>Quick copy-paste summary:</strong><br>
+    <b>🍎 App Store</b> — Title: eFone: US &amp; Canada Number · Subtitle: Call, SMS &amp; OTP Verify · Keywords: virtual,second,2nd,sms,otp,verify,receive,wifi,voip,upwork,fiverr,client,pakistan,india,bangladesh<br>
+    <b>🤖 Play Store</b> — Title: eFone: US/Canada Number · Short: US/Canada number for calls, SMS &amp; OTP. From $3.99/mo. Free eFone-to-eFone calls. · Long: see Ready to Paste block above
   </div>
+
+  <h3>eFone Personal — Verified Features (use in all content)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Feature</th><th>What it is</th><th>Where to mention</th></tr></thead>
+    <tbody>
+      <tr><td><b>US/Canada number</b></td><td>Dedicated +1 line from $3.99/mo (campaign framing)</td><td>Title, SS2, pricing, blogs</td></tr>
+      <tr><td><b>Unlimited US/CA calling</b></td><td>Add-on from $9.99/mo</td><td>Pricing, carousel, LLMO FAQ</td></tr>
+      <tr><td><b>Free eFone-to-eFone calls</b></td><td>If both caller &amp; receiver have eFone installed → call is free worldwide (does not use plan minutes)</td><td>Description, promo, Reels, FAQ</td></tr>
+      <tr><td><b>OTP / SMS verification</b></td><td>Receive verification codes &amp; incoming SMS on your US/CA number (incoming SMS on all plans)</td><td>Keyword field (otp, verify, sms), SS4, geo blogs</td></tr>
+      <tr><td><b>Outgoing SMS</b></td><td>Send texts when you have a US/CA number on plan</td><td>Feature posts, setup guides</td></tr>
+      <tr><td><b>Visual voicemail</b></td><td>Read/replay VM in app + voicemail-to-email</td><td>SS4, feature carousel</td></tr>
+      <tr><td><b>Wi‑Fi / data calling (HD)</b></td><td>No SIM needed — calls over internet</td><td>Keyword wifi, voip · PK/IN/BD hooks</td></tr>
+      <tr><td><b>Web phone</b></td><td>Call from browser, no extra install</td><td>Setup Reels, how-to blogs</td></tr>
+      <tr><td><b>Caller ID</b></td><td>Outgoing shows your verified US/CA number</td><td>Freelancer client-call content</td></tr>
+      <tr><td><b>Number porting</b></td><td>Bring existing number to eFone free</td><td>Later SEO / FAQ</td></tr>
+      <tr><td><b>International add-ons</b></td><td>Call home to PK, IN, BD etc. (separate add-ons)</td><td>Geo content Month 2+</td></tr>
+      <tr><td><b>No ads · no contract</b></td><td>Paid app, professional positioning</td><td>Subtitle, vs free-app angle (no competitor names)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="info"><b>Keyword field rule:</b> Only category + geo + feature terms. Do <b>not</b> repeat title/subtitle words (<code>freelancer</code>, <code>phone</code>, <code>number</code>, <code>canada</code>, <code>ads</code>). Do <b>not</b> put competitor brand names in the field.</div>
 
   <div class="info"><b>Week 1 ASO checklist:</b> (1) iPhone-primary, remove iPad shots (2) Title + subtitle + keywords (3) Upload 5 screens in order (4) Fix "Contains Advertising" if no ads (5) In-app review after 3rd successful call (6) Reply to all reviews (7) Wait 2–3 weeks for re-index (8) Week 3–4 A/B SS2 price-first vs benefit-first.</div>
 
@@ -1843,7 +1941,7 @@ body { overflow-x: hidden; }
     </div>
     <div class="ss-item ss-good">
       <img src="public/appstore-ss4-features.png" alt="Play Store screenshot 4 features">
-      <div class="ss-cap">SS4 · P1 Features — Calls, SMS &amp; Voicemail</div>
+      <div class="ss-cap">SS4 · P1 Features — Calls, SMS, OTP &amp; Voicemail</div>
     </div>
     <div class="ss-item ss-good">
       <img src="public/appstore-ss5-setup.png" alt="Play Store screenshot 5 setup">
@@ -2703,9 +2801,11 @@ body { overflow-x: hidden; }
     <table>
       <thead><tr><th>Element</th><th>Action</th><th>Week</th></tr></thead>
       <tbody>
-        <tr><td>Title</td><td><b>"eFone: US &amp; Canada Number"</b>, keyword + clarity</td><td>Week 1</td></tr>
-        <tr><td>Subtitle</td><td><b>"Freelancer Phone · No Ads"</b>, ICP + differentiator</td><td>Week 1</td></tr>
-        <tr><td>Short description</td><td>Price upfront ("from $3.99"), core benefit in one line, "eFone.app, Official"</td><td>Week 1</td></tr>
+        <tr><td>Title</td><td><b>"eFone: US &amp; Canada Number"</b> — brand + core search terms (25/30 chars)</td><td>Week 1</td></tr>
+        <tr><td>Subtitle</td><td><b>Call, SMS &amp; OTP Verify</b> — features only; no price in subtitle</td><td>Week 1</td></tr>
+        <tr><td>Keyword field</td><td>Hidden 100-char field for App Store search + relevance (see Audit ASO pack)</td><td>Week 1</td></tr>
+        <tr><td>Long description</td><td>Full locked copy in Audit section — lead with OTP, $3.99, free eFone-to-eFone</td><td>Week 1</td></tr>
+        <tr><td>Promo text</td><td>170-char promo above listing — updatable without app review</td><td>Week 1</td></tr>
         <tr><td>Screenshots (P0)</td><td>5 locked screens: Hero US number → Price from $3.99 → Call US clients → Calls/SMS/Voicemail → Setup in 3 minutes</td><td>Week 1–2</td></tr>
         <tr><td>In-app review prompt</td><td>Trigger after successful first call or purchase, currently weak/absent</td><td>Week 1</td></tr>
         <tr><td>Respond to all reviews</td><td>Every existing review responded to, shows active, builds trust</td><td>Week 1</td></tr>
@@ -2714,7 +2814,7 @@ body { overflow-x: hidden; }
       </tbody>
     </table>
   </div>
-  <div class="info"><b>ASO keywords (from Keyword Bank):</b> Title <code>eFone: US Phone Number</code> · Subtitle <code>Canada Call &amp; Text $3.99</code> · Keyword field: <code>virtual,second,2nd,wifi,sms,freelancer,upwork,american,abroad,pakistan,india,bangladesh</code>. Edit final list in Keyword Research section.</div>
+  <div class="info"><b>Locked ASO copy (Audit section = source of truth):</b> Title <code>eFone: US &amp; Canada Number</code> · Subtitle <code>Call, SMS &amp; OTP Verify</code> · Keyword field: <code>virtual,second,2nd,sms,otp,verify,receive,wifi,voip,upwork,fiverr,client,pakistan,india,bangladesh</code> · Lead features: <b>OTP/SMS</b> + <b>free eFone-to-eFone calls</b>.</div>
 
   <h2>B · SEO, On-page + Off-page + GEO/AEO/LLMO</h2>
   <h3>On-page priority (Month 1)</h3>
@@ -4922,11 +5022,18 @@ function defaultKeywordSeed() {
     ['canada number', 'Short ASO seed'],
     ['private number', 'Work/personal separation'],
     ['keep personal number private', 'Privacy-of-personal-line angle'],
-    ['freelancer', 'ICP seed for keyword field'],
-    ['upwork', 'ICP seed — client calls, not OTP promise'],
-    ['fiverr', 'ICP seed — client calls'],
-    ['sms', 'Feature seed'],
-    ['wifi', 'Feature seed'],
+    ['freelancer', 'ICP — title/subtitle only, not keyword field'],
+    ['upwork', 'ICP — client calls + OTP use cases in content'],
+    ['fiverr', 'ICP — client calls'],
+    ['sms', 'Feature — incoming SMS / OTP receive'],
+    ['otp verification', 'Feature — receive verification codes'],
+    ['sms verification', 'OTP / verify intent'],
+    ['verify', 'OTP keyword field seed'],
+    ['otp', 'OTP keyword field seed'],
+    ['free efone calls', 'eFone-to-eFone free calling'],
+    ['efone to efone', 'Free when both have app'],
+    ['wifi', 'Wi-Fi calling feature'],
+    ['voicemail', 'Visual voicemail feature'],
     ['pakistan', 'Geo seed'],
     ['india', 'Geo seed'],
     ['bangladesh', 'Geo seed'],
@@ -4958,6 +5065,8 @@ function defaultKeywordSeed() {
     ['all', 'how to get us phone number without sim'],
     ['in', 'best app to get a US number in India'],
     ['all', 'cheap international calling app'],
+    ['all', 'receive otp on us number'],
+    ['all', 'sms verification us number'],
   ].forEach(([g, p]) => add('seo', 'P0', g, p, 'Month-1 priority', s++));
 
   // SEO P1
@@ -4979,6 +5088,8 @@ function defaultKeywordSeed() {
     ['all', 'call canada clients'],
     ['all', 'fiverr phone number'],
     ['all', 'second line for work'],
+    ['all', 'free efone to efone calls'],
+    ['all', 'receive sms otp usa number'],
   ].forEach(([g, p]) => add('seo', 'P1', g, p, '', s++));
 
   // SEO P2
@@ -5008,6 +5119,8 @@ function defaultKeywordSeed() {
     ['general', 'Can I buy a USA phone number online without a US address?'],
     ['general', 'What does USA/Canada unlimited calling from $9.99 include?'],
     ['general', 'Will a $3.99 US number plan include calls and texts?'],
+    ['general', 'Can I receive OTP verification codes on a US virtual number?'],
+    ['general', 'Are calls free between two eFone users if both have the app?'],
     ['general', 'How do freelancers get a professional US number for client calls?'],
     ['general', 'Virtual number vs second phone number app — what is the difference?'],
     ['all', 'how to get a virtual US/Canada number for Fiverr/Upwork clients'],
@@ -5020,6 +5133,8 @@ function defaultKeywordSeed() {
     ['pk', 'US number for freelancers in Pakistan'],
     ['all', 'Unlimited US & Canada calling from $9.99'],
     ['all', 'No SIM. No US address. Number in minutes.'],
+    ['all', 'Free eFone-to-eFone calls worldwide'],
+    ['all', 'Receive OTP on your US/Canada number'],
     ['all', 'Second line for work — keep personal number private'],
     ['in', 'US number for freelancers in India'],
     ['bd', 'US number for freelancers in Bangladesh'],
