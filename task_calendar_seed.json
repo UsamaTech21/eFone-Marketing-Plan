@@ -862,5 +862,104 @@
     "status": "todo",
     "week_number": 12,
     "description": "GUIDE — Week 12\n1. Export Keyword Bank — which phrases have content live.\n2. Review App Store / Play Store rank movement (manual search).\n3. List top 5 blogs + top 3 Reels — propose Month 4 repeat.\n4. Present 3-month ROI: installs, link clicks, reviews gained."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer (Free): Build creator list + barter offer sheet",
+    "task_type": "task",
+    "priority": "high",
+    "status": "todo",
+    "week_number": 2,
+    "description": "GUIDE — Free barter setup (see portal → Influencer Marketing → Section A)\n\n1. BUILD LIST (50 creators minimum):\n   Columns: Name · Platform · Handle · Followers · Geo (PK/IN/BD) · Niche · Email/DM · Status\n   Sources: Instagram #UpworkPakistan #FreelancerPakistan #FreelancerIndia · TikTok same · YouTube \"freelance Pakistan\"\n   Filter: posted in last 30 days · tutorial/tool content · NOT meme-only accounts\n\n2. BARER OFFER SHEET (internal doc — copy from portal):\n   Tier 1: 1 month FREE US/Canada number ($3.99 value) → 1 Reel 30–60s\n   Tier 2: 1 month number + 1 month Unlimited US/CA calling ($9.99) → Reel + 3 Stories\n   Tier 3: 3 months (approval only) → YouTube or 2 Reels/month\n\n3. TRACKING SHEET headers: Creator · Tier · Account provisioned? · Video URL · Publish date · Views @7d · Notes\n\nCTA: Sheet live + shared with team before Week 3 outreach."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer (Free): Outreach first 20 creators",
+    "task_type": "task",
+    "priority": "high",
+    "status": "todo",
+    "week_number": 3,
+    "description": "GUIDE — DM / email wave 1\n\n1. Pick top 20 from list (10 PK · 5 IN · 5 BD) — micro 1k–25k preferred for free tier.\n\n2. PASTE outreach (portal → Influencer → Free brief template). Personalize first line with their last Reel topic.\n\n3. OFFER: Tier 1 default. Tier 2 only if 10k+ and engagement rate looks strong.\n\n4. LOG every message: Sent date · Reply Y/N · Tier offered · Next follow-up date\n\n5. FOLLOW-UP rule: if no reply in 3 days → 1 short follow-up. Max 2 touches then move on.\n\nTARGET: 5+ positive replies this week.\n\nRules: No competitor names · No fake OTP promises · Official app eFone.app only."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer (Free): Onboard first 3 creators + send video brief",
+    "task_type": "task",
+    "priority": "critical",
+    "status": "todo",
+    "week_number": 4,
+    "description": "GUIDE — Activate free accounts + brief\n\nFOR EACH AGREED CREATOR (goal: 3 this week):\n1. Collect: full name · email for eFone account · preferred US or Canada · platform handles\n2. Request comp account from ops/admin — 1 month number plan (Tier 1) or + unlimited (Tier 2)\n3. Confirm they installed app + number active — screenshot proof\n4. SEND VIDEO BRIEF:\n   Hook options (pick one):\n   · \"How I call US clients from [Pakistan/India/BD] with a +1\"\n   · \"US number for Upwork — no SIM setup\"\n   · \"Second line for freelance work\"\n   Must show: install → pick number → call OR SMS screen\n   Must say: \"Official eFone.app · from $3.99/mo after free month\"\n   Length: 30–60s · vertical · captions on\n5. Set publish deadline: within 14 days of activation\n6. Add to tracking sheet\n\nCTA: 3 creators live on free plan with signed brief (WhatsApp OK)."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer (Free): Follow up + onboard 3 more creators",
+    "task_type": "task",
+    "priority": "high",
+    "status": "todo",
+    "week_number": 5,
+    "description": "GUIDE — Wave 2 free onboarding\n\n1. Follow up all Week 3 outreach — target 3 additional YES replies (total pipeline 6+ active)\n\n2. Onboard same as Week 4 checklist (comp account + brief + deadline)\n\n3. CHASE Week 4 creators: remind publish date · offer hook help if stuck\n\n4. Prepare @efoneapp repost plan for when first video lands (Story reshare + caption credit)\n\nTARGET: 6 creators on free plan · at least 1 video submitted for review by end of week."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer (Free): Publish + repost first creator videos",
+    "task_type": "task",
+    "priority": "high",
+    "status": "todo",
+    "week_number": 6,
+    "description": "GUIDE — Go live with creator content\n\n1. REVIEW submitted videos before they post:\n   ✓ Shows real eFone app · ✓ Says eFone.app Official · ✓ Mentions $3.99 after free month\n   ✗ No competitor names · ✗ No \"free forever\" claim\n   Request edits if needed — max 1 revision round.\n\n2. After publish: save URL · screenshot views at 24h and 7d\n\n3. REPOST from @efoneapp:\n   · Story share with \"Creator spotlight\"\n   · Optional feed repost with credit line\n\n4. PIN best comment on creator post: \"Official app — eFone.app · US/Canada from $3.99/mo\"\n\n5. Update tracking sheet — mark WIN if 2k+ views @7d (nano) or 10k+ (micro)\n\nTARGET: 3–5 creator videos live · metrics logged."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer: Free pilot ROI review + paid rate card",
+    "task_type": "task",
+    "priority": "high",
+    "status": "todo",
+    "week_number": 7,
+    "description": "GUIDE — Decide who gets paid (portal Section B)\n\n1. SCORE each free video:\n   Views @7d · Saves · Comments quality · Did creator audience ask \"how to get?\"\n   Tag: RENEW (paid candidate) · FREE AGAIN · STOP\n\n2. BUILD PAID RATE CARD (internal):\n   Nano 1k–10k: $25–$75 / Reel\n   Micro 10k–50k: $75–$200 / Reel\n   Mid 50k–150k: $200–$500 + free plan\n   Rule: only pay creators who already published free video OR show 2+ similar brand Reels\n\n3. DRAFT 1-page paid agreement (WhatsApp acceptable):\n   Deliverable · fee · 50% on publish / 50% after 7d metrics · usage rights 90 days for Meta ads if fee ≥$100\n\n4. Shortlist top 3 for paid Week 8 outreach\n\nCTA: Rate card approved · top 3 list ready."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer (Paid): Close first 2 nano deals",
+    "task_type": "task",
+    "priority": "critical",
+    "status": "todo",
+    "week_number": 8,
+    "description": "GUIDE — First paid creator contracts\n\n1. Contact top 3 from Week 7 — offer paid nano package ($25–$75) using their FREE video script that worked\n\n2. NEGOTIATE:\n   · 1 Reel + 2 Stories · bio link eFone.app 7 days\n   · Payment: JazzCash/bank/PayPal as available · 50/50 split\n   · Ad usage rights if paying ≥$100\n\n3. Send paid brief add-ons (portal Section B): hook · demo · price · CTA · #ad disclosure required for paid\n\n4. Set publish window: Week 9\n\nTARGET: 2 signed paid deals · dates confirmed."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer (Paid): Wave 1 — creators publish",
+    "task_type": "task",
+    "priority": "high",
+    "status": "todo",
+    "week_number": 9,
+    "description": "GUIDE — Paid content goes live\n\n1. Remind creators 48h before publish — send final CTA line + link\n\n2. Review draft if they share pre-publish\n\n3. Day of publish: monitor · engage first 10 comments · Story reshare from @efoneapp\n\n4. Track: paid spend · views @24h/@7d · link clicks (if trackable) · store installs spike\n\n5. Compare to organic Reels baseline — tag WIN/KILL for paid scale decision\n\nTARGET: 2 paid Reels live · metrics in sheet."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer (Paid): Whitelist top video for Meta ads",
+    "task_type": "task",
+    "priority": "high",
+    "status": "todo",
+    "week_number": 10,
+    "description": "GUIDE — Turn best influencer clip into ad\n\n1. Pick #1 performer from free + paid (highest saves + completion rate)\n\n2. Get written permission for Meta whitelisting (should be in paid agreement)\n\n3. Hand off to ads lead: 9:16 file + caption + landing /personal\n\n4. Run small test: $10/day · PK 22–38 · Upwork/Fiverr interests · 5 days\n\n5. Kill if CPA > 2× target · scale if CPA < $1.50 number purchase\n\nCTA: Whitelist live OR documented reason not to run."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer: Wave 2 — expand geo (IN/BD paid + free)",
+    "task_type": "task",
+    "priority": "medium",
+    "status": "todo",
+    "week_number": 11,
+    "description": "GUIDE — Second market wave\n\n1. FREE: onboard 2 new creators (1 India · 1 Bangladesh) — Tier 1 barter\n\n2. PAID: 1 micro deal in India OR Bangladesh ($75–$150) using winning script translated/adapted\n\n3. Localize hook: Hindi/Urdu/Bengali optional for first 3 seconds — English captions rest\n\n4. Cross-post winning PK creator video to TikTok if not done yet\n\nTARGET: 2 new geo videos live · 1 paid IN/BD test."
+  },
+  {
+    "team_role": "marketer",
+    "title": "Influencer: 3-month report — renew / kill list",
+    "task_type": "task",
+    "priority": "medium",
+    "status": "todo",
+    "week_number": 12,
+    "description": "GUIDE — Influencer channel review\n\n1. EXPORT sheet: all creators · free vs paid · spend · best views · estimated installs\n\n2. RENEW list (Month 4): top 3 creators for repeat paid · preferred tier/fee\n\n3. KILL list: creators with <1k views or off-brand content — do not re-contact\n\n4. RECOMMEND budget: suggest Month 4 paid influencer budget based on best CPA\n\n5. Present 1-page summary to team with 2 example video links\n\nCTA: Report shared · renew/kill decisions documented."
   }
 ]

@@ -624,6 +624,179 @@ MARKETER_OPS = {
     12: "GUIDE — Week 12\n1. Export Keyword Bank — which phrases have content live.\n2. Review App Store / Play Store rank movement (manual search).\n3. List top 5 blogs + top 3 Reels — propose Month 4 repeat.\n4. Present 3-month ROI: installs, link clicks, reviews gained.",
 }
 
+# (week, title, priority, description) — marketer · see Influencer Marketing section in portal
+INFLUENCER_TASKS = [
+    (2, "Influencer (Free): Build creator list + barter offer sheet", "high", """GUIDE — Free barter setup (see portal → Influencer Marketing → Section A)
+
+1. BUILD LIST (50 creators minimum):
+   Columns: Name · Platform · Handle · Followers · Geo (PK/IN/BD) · Niche · Email/DM · Status
+   Sources: Instagram #UpworkPakistan #FreelancerPakistan #FreelancerIndia · TikTok same · YouTube "freelance Pakistan"
+   Filter: posted in last 30 days · tutorial/tool content · NOT meme-only accounts
+
+2. BARER OFFER SHEET (internal doc — copy from portal):
+   Tier 1: 1 month FREE US/Canada number ($3.99 value) → 1 Reel 30–60s
+   Tier 2: 1 month number + 1 month Unlimited US/CA calling ($9.99) → Reel + 3 Stories
+   Tier 3: 3 months (approval only) → YouTube or 2 Reels/month
+
+3. TRACKING SHEET headers: Creator · Tier · Account provisioned? · Video URL · Publish date · Views @7d · Notes
+
+CTA: Sheet live + shared with team before Week 3 outreach."""),
+
+    (3, "Influencer (Free): Outreach first 20 creators", "high", """GUIDE — DM / email wave 1
+
+1. Pick top 20 from list (10 PK · 5 IN · 5 BD) — micro 1k–25k preferred for free tier.
+
+2. PASTE outreach (portal → Influencer → Free brief template). Personalize first line with their last Reel topic.
+
+3. OFFER: Tier 1 default. Tier 2 only if 10k+ and engagement rate looks strong.
+
+4. LOG every message: Sent date · Reply Y/N · Tier offered · Next follow-up date
+
+5. FOLLOW-UP rule: if no reply in 3 days → 1 short follow-up. Max 2 touches then move on.
+
+TARGET: 5+ positive replies this week.
+
+Rules: No competitor names · No fake OTP promises · Official app eFone.app only."""),
+
+    (4, "Influencer (Free): Onboard first 3 creators + send video brief", "critical", """GUIDE — Activate free accounts + brief
+
+FOR EACH AGREED CREATOR (goal: 3 this week):
+1. Collect: full name · email for eFone account · preferred US or Canada · platform handles
+2. Request comp account from ops/admin — 1 month number plan (Tier 1) or + unlimited (Tier 2)
+3. Confirm they installed app + number active — screenshot proof
+4. SEND VIDEO BRIEF:
+   Hook options (pick one):
+   · "How I call US clients from [Pakistan/India/BD] with a +1"
+   · "US number for Upwork — no SIM setup"
+   · "Second line for freelance work"
+   Must show: install → pick number → call OR SMS screen
+   Must say: "Official eFone.app · from $3.99/mo after free month"
+   Length: 30–60s · vertical · captions on
+5. Set publish deadline: within 14 days of activation
+6. Add to tracking sheet
+
+CTA: 3 creators live on free plan with signed brief (WhatsApp OK)."""),
+
+    (5, "Influencer (Free): Follow up + onboard 3 more creators", "high", """GUIDE — Wave 2 free onboarding
+
+1. Follow up all Week 3 outreach — target 3 additional YES replies (total pipeline 6+ active)
+
+2. Onboard same as Week 4 checklist (comp account + brief + deadline)
+
+3. CHASE Week 4 creators: remind publish date · offer hook help if stuck
+
+4. Prepare @efoneapp repost plan for when first video lands (Story reshare + caption credit)
+
+TARGET: 6 creators on free plan · at least 1 video submitted for review by end of week."""),
+
+    (6, "Influencer (Free): Publish + repost first creator videos", "high", """GUIDE — Go live with creator content
+
+1. REVIEW submitted videos before they post:
+   ✓ Shows real eFone app · ✓ Says eFone.app Official · ✓ Mentions $3.99 after free month
+   ✗ No competitor names · ✗ No "free forever" claim
+   Request edits if needed — max 1 revision round.
+
+2. After publish: save URL · screenshot views at 24h and 7d
+
+3. REPOST from @efoneapp:
+   · Story share with "Creator spotlight"
+   · Optional feed repost with credit line
+
+4. PIN best comment on creator post: "Official app — eFone.app · US/Canada from $3.99/mo"
+
+5. Update tracking sheet — mark WIN if 2k+ views @7d (nano) or 10k+ (micro)
+
+TARGET: 3–5 creator videos live · metrics logged."""),
+
+    (7, "Influencer: Free pilot ROI review + paid rate card", "high", """GUIDE — Decide who gets paid (portal Section B)
+
+1. SCORE each free video:
+   Views @7d · Saves · Comments quality · Did creator audience ask "how to get?"
+   Tag: RENEW (paid candidate) · FREE AGAIN · STOP
+
+2. BUILD PAID RATE CARD (internal):
+   Nano 1k–10k: $25–$75 / Reel
+   Micro 10k–50k: $75–$200 / Reel
+   Mid 50k–150k: $200–$500 + free plan
+   Rule: only pay creators who already published free video OR show 2+ similar brand Reels
+
+3. DRAFT 1-page paid agreement (WhatsApp acceptable):
+   Deliverable · fee · 50% on publish / 50% after 7d metrics · usage rights 90 days for Meta ads if fee ≥$100
+
+4. Shortlist top 3 for paid Week 8 outreach
+
+CTA: Rate card approved · top 3 list ready."""),
+
+    (8, "Influencer (Paid): Close first 2 nano deals", "critical", """GUIDE — First paid creator contracts
+
+1. Contact top 3 from Week 7 — offer paid nano package ($25–$75) using their FREE video script that worked
+
+2. NEGOTIATE:
+   · 1 Reel + 2 Stories · bio link eFone.app 7 days
+   · Payment: JazzCash/bank/PayPal as available · 50/50 split
+   · Ad usage rights if paying ≥$100
+
+3. Send paid brief add-ons (portal Section B): hook · demo · price · CTA · #ad disclosure required for paid
+
+4. Set publish window: Week 9
+
+TARGET: 2 signed paid deals · dates confirmed."""),
+
+    (9, "Influencer (Paid): Wave 1 — creators publish", "high", """GUIDE — Paid content goes live
+
+1. Remind creators 48h before publish — send final CTA line + link
+
+2. Review draft if they share pre-publish
+
+3. Day of publish: monitor · engage first 10 comments · Story reshare from @efoneapp
+
+4. Track: paid spend · views @24h/@7d · link clicks (if trackable) · store installs spike
+
+5. Compare to organic Reels baseline — tag WIN/KILL for paid scale decision
+
+TARGET: 2 paid Reels live · metrics in sheet."""),
+
+    (10, "Influencer (Paid): Whitelist top video for Meta ads", "high", """GUIDE — Turn best influencer clip into ad
+
+1. Pick #1 performer from free + paid (highest saves + completion rate)
+
+2. Get written permission for Meta whitelisting (should be in paid agreement)
+
+3. Hand off to ads lead: 9:16 file + caption + landing /personal
+
+4. Run small test: $10/day · PK 22–38 · Upwork/Fiverr interests · 5 days
+
+5. Kill if CPA > 2× target · scale if CPA < $1.50 number purchase
+
+CTA: Whitelist live OR documented reason not to run."""),
+
+    (11, "Influencer: Wave 2 — expand geo (IN/BD paid + free)", "medium", """GUIDE — Second market wave
+
+1. FREE: onboard 2 new creators (1 India · 1 Bangladesh) — Tier 1 barter
+
+2. PAID: 1 micro deal in India OR Bangladesh ($75–$150) using winning script translated/adapted
+
+3. Localize hook: Hindi/Urdu/Bengali optional for first 3 seconds — English captions rest
+
+4. Cross-post winning PK creator video to TikTok if not done yet
+
+TARGET: 2 new geo videos live · 1 paid IN/BD test."""),
+
+    (12, "Influencer: 3-month report — renew / kill list", "medium", """GUIDE — Influencer channel review
+
+1. EXPORT sheet: all creators · free vs paid · spend · best views · estimated installs
+
+2. RENEW list (Month 4): top 3 creators for repeat paid · preferred tier/fee
+
+3. KILL list: creators with <1k views or off-brand content — do not re-contact
+
+4. RECOMMEND budget: suggest Month 4 paid influencer budget based on best CPA
+
+5. Present 1-page summary to team with 2 example video links
+
+CTA: Report shared · renew/kill decisions documented."""),
+]
+
 SEO_BACKLINKS = [
     (1, "Submit eFone to Product Hunt (Personal angle)", "high"),
     (2, "List on AlternativeTo + SaaSHub directories", "high"),
@@ -834,6 +1007,17 @@ def build_tasks():
             status="todo",
             week_number=w,
             description=MARKETER_OPS[w],
+        ))
+
+    for week, title, pri, desc in INFLUENCER_TASKS:
+        tasks.append(dict(
+            team_role="marketer",
+            title=title,
+            task_type="task",
+            priority=pri,
+            status="todo",
+            week_number=week,
+            description=desc,
         ))
 
     return tasks
