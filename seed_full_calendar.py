@@ -21,7 +21,7 @@ ROOT = Path(__file__).parent
 BLOGS = [
     # M1 W1-4
     ("How to Get a USA Phone Number in Pakistan (2026 Guide)", "how to get a USA phone number in Pakistan", "pk"),
-    ("Buy USA Canada Number from Pakistan — Step by Step", "buy USA Canada number from Pakistan", "pk"),
+    ("Receive OTP on US Number from Pakistan", "receive otp on us number", "pk"),
     ("Virtual Number for Freelancers: Complete Guide", "virtual number for freelancer", "all"),
     ("How to Call US Clients from Pakistan Cheaply", "call us clients from pakistan", "pk"),
     ("How to Get a US Phone Number from India", "how to get a US Phone Number from India", "in"),
@@ -37,7 +37,7 @@ BLOGS = [
     ("Canada Phone Number Pakistan — Freelancer Guide", "canada phone number pakistan", "pk"),
     ("Wifi Calling with a US Number from Abroad", "wifi calling us number", "all"),
     ("Phone Number for Upwork Clients (Calls & SMS)", "phone number for upwork clients", "all"),
-    ("US Number Bangladesh: Freelancer Setup Guide", "us phone number bangladesh", "bd"),
+    ("US Number Bangladesh: OTP & Client Calls Guide", "us phone number bangladesh", "bd"),
     ("Cheap International Calling App for US/CA", "cheap international calling app", "all"),
     ("Real US Phone Number from Abroad — Checklist", "real us phone number", "all"),
     ("Dedicated US Number for Remote Work", "dedicated us number", "all"),
@@ -46,18 +46,18 @@ BLOGS = [
     ("Call Canada Clients from Pakistan / India", "call canada clients", "all"),
     ("Second Line for Work: Keep Personal Number Private", "second line for work", "all"),
     # M3 W9-12
-    ("US Number from Abroad: Full 2026 Playbook", "us number from abroad", "all"),
-    ("+1 Phone Number App Guide for Freelancers", "+1 phone number", "all"),
-    ("How Do I Get a US Number in Pakistan? (FAQ)", "how do I get a US number in Pakistan", "pk"),
-    ("How to Buy Canada/USA Number from Pakistan", "how to buy a Canada/USA number from Pakistan", "pk"),
+    ("Free eFone-to-eFone Calls Worldwide — How It Works", "free efone to efone calls", "all"),
+    ("Business Caller ID USA — Look Professional on Client Calls", "business caller id usa", "all"),
+    ("Can You Receive OTP on a Virtual US Number? (FAQ)", "sms verification us number", "all"),
+    ("New York Virtual Number for Freelancers", "new york virtual number", "all"),
     ("Virtual US Phone Number — Features That Matter", "virtual us phone number", "all"),
-    ("Canada Virtual Phone Number for Freelancers", "canada virtual phone number", "all"),
-    ("US Number for Freelancers in India — Pricing & Setup", "us number for freelancers", "in"),
-    ("Get US Canada Number from Pakistan (Quick Start)", "get US Canada number from Pakistan", "pk"),
-    ("How to Get USA Cell Number While Living in Pakistan", "how to get a USA cell number while living in Pakistan", "pk"),
-    ("Freelancer Phone Number: US Presence Without Moving", "freelancer phone number", "all"),
+    ("Toronto Virtual Number for Remote Client Calls", "toronto virtual number", "all"),
+    ("OTP & SMS on US Number from India — Setup Guide", "receive sms otp usa number", "in"),
+    ("US Number for Amazon Sellers from Abroad", "us number for amazon seller", "all"),
+    ("US Number in Pakistan: 7 Mistakes Freelancers Make", "how to get a USA cell number while living in Pakistan", "pk"),
     ("Receive SMS on USA Number from Overseas", "receive sms usa", "all"),
-    ("Cheap US Canada Phone Number App — Plans from $3.99", "cheap us canada phone number app", "all"),
+    ("Vancouver +1 Number for Canada Client Calls", "vancouver phone number", "all"),
+    ("eFone Plans Explained: $3.99 Number vs $9.99 Unlimited", "cheap us canada phone number app", "all"),
 ]
 
 CAROUSEL_DATA = [
